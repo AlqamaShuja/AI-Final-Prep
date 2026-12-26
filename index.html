@@ -264,6 +264,51 @@ Change the values to 20, 30 | 1, 400 (same order): B = 0.9×20 + 0.1×30 = 21, C
 <div class="ans">
 A subtree is pruned only when its value cannot affect the root. At a MIN node with value ≤ α, MAX above already has an option worth α, so it will never choose this node; the exact value below α does not matter. Similarly for MAX ≥ β. So the root value is unchanged; only irrelevant nodes are skipped.
 </div></details>
+
+<h3>More chance-node exercises from the book (3rd ed., Ch 5)</h3>
+
+<details><summary>Ex 5.18 — Prove: a positive linear transformation (x → ax + b, a &gt; 0) of the leaves does not change the move, even with chance nodes <span class="tag imp">proof</span></summary>
+<div class="ans">
+Show that <b>every node's value</b> changes in the same way, v → av + b. Work up from the leaves:
+<ul>
+<li><b>Leaves:</b> x → ax + b (given).</li>
+<li><b>MAX node:</b> max(av₁+b, av₂+b, …) = a·max(v₁, v₂, …) + b, because a &gt; 0 keeps the order.</li>
+<li><b>MIN node:</b> min(av₁+b, …) = a·min(v₁, …) + b (same reason).</li>
+<li><b>Chance node:</b> Σ pᵢ(avᵢ + b) = a·Σ pᵢvᵢ + b·Σ pᵢ = a·v + b, because Σ pᵢ = 1.</li>
+</ul>
+So every child of the root becomes av + b. With a &gt; 0, the child that was biggest is still biggest → <b>the same move is chosen</b>. ∎<br>
+(Compare Figure 5.12: 1, 2, 3, 4 → 1, 20, 30, 400 keeps the order but is <i>not</i> linear, so the move changed there.)
+</div></details>
+
+<details><summary>Ex 5.19 — Sample 50 dice-roll sequences, solve each (now deterministic) tree with alpha–beta, and average. Will this work well?</summary>
+<div class="ans">
+<b>No, it won't work well.</b>
+<ul>
+<li>In each sampled tree, the dice are fixed and known, so both players choose moves <b>as if they already knew the future rolls</b>. A real player doesn't know them, so these values are too optimistic and don't match real play.</li>
+<li>Mathematically, this assumes averaging can be swapped with max/min (average of maxes = max of averages), which is <b>false</b>.</li>
+<li>Also, 50 samples are tiny compared to the huge number of possible roll sequences, so the estimate is noisy.</li>
+</ul>
+</div></details>
+
+<details><summary>Ex 5.20 — When is pruning possible in a "max" tree vs an "expectimax" tree? <span class="tag imp">important</span></summary>
+<div class="ans">
+"Max" tree = only MAX nodes. "Expectimax" tree = MAX root, then alternating chance and MAX layers. To prune under a MAX parent we need an <b>upper limit</b> on the unseen leaves, so we can say "this can't beat what we already have".
+<table>
+<tr><th>Leaf values</th><th>Max tree</th><th>Expectimax tree</th></tr>
+<tr><td>(a), (b) finite but unbounded</td><td><span class="no">No</span>: any unseen leaf could be bigger than the best so far</td><td><span class="no">No</span>: any unseen leaf could be huge and lift the average</td></tr>
+<tr><td>(c), (d) all nonnegative (≥ 0)</td><td><span class="no">No</span>: a lower limit doesn't help MAX, since an unseen leaf could still be bigger</td><td><span class="no">No</span>: same, there is still no upper limit</td></tr>
+<tr><td>(e), (f) all in [0, 1]</td><td><span class="ok">Yes</span>: once a leaf = 1 is found, nothing can be bigger, so skip the rest</td><td><span class="ok">Yes</span>: e.g. the first branch is worth 0.9; at the next chance node (0.5/0.5) the first child is 0, so the node ≤ 0.5×0 + 0.5×1 = 0.5 &lt; 0.9 → skip the rest</td></tr>
+</table>
+<b>(g) Best order at a chance node: (ii) highest probability first.</b> The biggest share of the average is then known early, so the leftover (unknown) probability is small and the node's possible range shrinks fastest → pruning comes sooner.
+</div></details>
+
+<details><summary>Ex 5.21 — True or false (a), (b), and (c) "A perfectly rational backgammon agent never loses"</summary>
+<div class="ans">
+(a) Fully observable, turn-taking, zero-sum game, both perfectly rational: knowing the opponent's strategy does not help → <span class="ok">True</span>. A rational opponent plays optimally anyway, which is exactly what minimax already assumes.<br>
+(b) Same, but <b>partially observable</b> → <span class="no">False</span>. Knowing the opponent's move tells you something about the hidden state (e.g. which cards they hold).<br>
+(c) A perfectly rational backgammon agent never loses → <span class="no">False</span>. Backgammon has <b>dice (chance)</b>. Playing optimally maximises the <i>expected</i> outcome, but bad rolls can still make it lose.
+</div></details>
+<p style="color:var(--muted);font-size:13.5px">Ex 5.17 and 5.22 ask you to implement the algorithms in code, so they can't come as written exam questions.</p>
 </section>
 
 <!-- ============================================================ -->
