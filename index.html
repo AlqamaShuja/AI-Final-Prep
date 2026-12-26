@@ -213,7 +213,7 @@ M=9, N=48: C(48,10) + C(48,8) = 6,540,715,896 + 377,348,994 = <b>6,918,064,890 �
 <!-- ============================================================ -->
 <section class="tab" data-title="🎮 Step-by-Step">
 <h2>Step-by-Step Visualiser — Alpha–Beta · Chance Nodes · DPLL</h2>
-<p style="color:var(--muted);margin:4px 0 10px;font-size:14px">Press <b>Next →</b> to watch each step: the α/β values, every prune check, and the exam answer at the end. It includes the sample paper Q1 tree (with and without bounds), the book's Figure 5.2 and 5.12 trees, and DPLL on Exercises 7.20 / 7.17 / 7.18. You can also enter your own tree or clauses. <a href="visual/index.html" target="_blank" rel="noopener" style="color:var(--accent)">Open in a new tab ↗</a></p>
+<p style="color:var(--muted);margin:4px 0 10px;font-size:14px">Book examples only: Figure 5.2/5.5 (alpha–beta), <b>Exercise 5.16 = Sample Q1</b> (chance nodes, with and without bounds), Figure 5.12, and DPLL on Exercises 7.20 / 7.17 / 7.18. Press <b>Next →</b> to go step by step. The <b>full calculation</b> for each example is shown below the steps. <a href="visual/index.html" target="_blank" rel="noopener" style="color:var(--accent)">Open in a new tab ↗</a></p>
 <iframe src="visual/index.html" title="Step-by-step visualiser" loading="lazy"
   style="width:100%;height:calc(100vh - 130px);min-height:560px;border:1px solid var(--border);border-radius:10px;background:var(--bg)"></iframe>
 </section>
@@ -235,7 +235,7 @@ M=9, N=48: C(48,10) + C(48,8) = 6,540,715,896 + 377,348,994 = <b>6,918,064,890 �
 </ul>
 </div>
 
-<details><summary>Q1. Run minimax and alpha–beta on the tree: MAX root → 3 MIN nodes with leaves [3,12,8], [2,4,6], [14,5,2] <span class="tag imp">likely</span></summary>
+<details><summary>Q1. Book Figure 5.2: run minimax and alpha–beta (MAX root → 3 MIN nodes, leaves [3,12,8], [2,4,6], [14,5,2]) <span class="tag imp">likely</span></summary>
 <div class="ans">
 <b>Minimax:</b> MIN values = 3, 2, 2 → root = <b>3</b> (move to the first child).<br>
 <b>Alpha–beta (left to right):</b>
@@ -247,67 +247,21 @@ M=9, N=48: C(48,10) + C(48,8) = 6,540,715,896 + 377,348,994 = <b>6,918,064,890 �
 Root = 3, and 2 leaves are pruned. With better ordering (2 first under MIN₃) we would prune more.
 </div></details>
 
-<details><summary>Q2. Alpha–beta on a depth-3 tree: MAX → 2 MIN → each 2 MAX → leaves [3,5] [6,9] | [1,2] [0,−1]</summary>
-<div class="ans">
-Minimax: MAX nodes = 5, 9, 2, 0 → MIN nodes = 5, 0 → <b>root = 5 (LEFT)</b>.<br>
-Alpha–beta trace:
-<ul>
-<li>MAX(a): 3, 5 → 5. MIN₁ β = 5.</li>
-<li>MAX(b) (α=−∞, β=5): leaf 6 ≥ β → <b>prune 9</b>. MIN₁ = 5 → root α = 5.</li>
-<li>MIN₂ (α=5): MAX(c) sees 1, 2 → 2. MIN₂ ≤ 2 ≤ α = 5 → <b>prune the whole MAX(d) subtree (0, −1)</b>.</li>
-</ul>
-Pruned leaves: 9, 0, −1.
-</div></details>
-
-<details><summary>Q3. Expectiminimax: compute the value (and why pruning is harder)</summary>
+<details><summary>Q2. Expectiminimax: compute the value (and why pruning is harder)</summary>
 <div class="ans">
 Value(chance) = Σ<sub>outcomes</sub> P(r)·Value(child). Example: outcomes 0.5/0.5 with MIN values 2 and 1 → 1.5.<br>
 Pruning is harder because the average depends on <b>every</b> child. One very large or very small leaf can change it, so we cannot bound a chance node without bounds on the leaf values. With bounds [L, U]: after seeing some children,
 value ∈ [Σ seen + L·(remaining prob), Σ seen + U·(remaining prob)].
 </div></details>
 
-<details><summary>Practice C1 (sample-paper style): chance nodes, probabilities 0.5 / 0.5 <span class="tag imp">exam pattern</span></summary>
-<div class="ans">
-<pre>                MAX (A)
-           /              \
-      CHANCE B          CHANCE C
-     0.5/   \0.5       0.5/   \0.5
-    MIN D   MIN E     MIN F   MIN G
-    /  \    /  \      /  \    /  \
-   3    1  4    4    0    3  2    4
-   L1  L2  L3  L4    L5  L6  L7  L8</pre>
-<b>(a) Values and best move.</b> D = min(3,1) = 1, E = 4, F = 0, G = 2. B = 0.5·1 + 0.5·4 = <b>2.5</b>. C = 0.5·0 + 0.5·2 = <b>1</b>. Root = max(2.5, 1) = <b>2.5 → best move B (left)</b>.<br><br>
-<b>(b) No bounds. Need L7 and L8 after 6 leaves?</b> After L1–L6, C = 0.5·0 + 0.5·G, and G is still unknown and could be huge, so <b>L7 is needed</b>. After L7 = 2: G ≤ 2, so C ≤ 0.5·0 + 0.5·2 = 1 &lt; 2.5. <b>L8 is not needed.</b><br><br>
-<b>(c) Leaves in [0, 4]: range of B after the first 2 leaves.</b> D = 1, and E ∈ [0, 4] → B ∈ [0.5·1 + 0.5·0, 0.5·1 + 0.5·4] = <b>[0.5, 2.5]</b>.<br><br>
-<b>(d) Leaves that need not be evaluated (bounds [0, 4]).</b> B = 2.5 (L1–L4 needed). At F, L5 = 0 → F ≤ 0. Then C ≤ 0.5·0 + 0.5·4 = 2 &lt; 2.5. So C can never beat B → <b>L6, L7, L8 are not needed</b>.<br>
-<span class="w">Try it:</span> 🎮 Step-by-Step tab → Chance nodes → "Practice 1" (both versions).
-</div></details>
-
-<details><summary>Practice C2: chance nodes with unequal probabilities 0.6 / 0.4</summary>
-<div class="ans">
-<pre>                MAX (A)
-           /              \
-      CHANCE B          CHANCE C
-     0.6/   \0.4       0.6/   \0.4
-    MIN D   MIN E     MIN F   MIN G
-    /  \    /  \      /  \    /  \
-   4    5  2    3    1    4  3    0
-   L1  L2  L3  L4    L5  L6  L7  L8</pre>
-<b>(a)</b> D = 4, E = 2, F = 1, G = 0. B = 0.6·4 + 0.4·2 = 2.4 + 0.8 = <b>3.2</b>. C = 0.6·1 + 0.4·0 = <b>0.6</b>. Root = <b>3.2 → best move B</b>.<br><br>
-<b>(b) No bounds.</b> After 6 leaves, <b>L7 is needed</b> (G is unbounded). After L7 = 3: G ≤ 3, so C ≤ 0.6·1 + 0.4·3 = 1.8 &lt; 3.2 → <b>L8 is not needed</b>.<br><br>
-<b>(c) Leaves in [0, 5]: B after the first 2 leaves.</b> D = 4 → B ∈ [0.6·4 + 0.4·0, 0.6·4 + 0.4·5] = <b>[2.4, 4.4]</b>.<br><br>
-<b>(d) Bounds [0, 5].</b> L5 = 1 → F ≤ 1 → C ≤ 0.6·1 + 0.4·5 = 2.6 &lt; 3.2 → <b>L6, L7, L8 are not needed</b>.<br>
-<span class="w">Watch out:</span> with unequal probabilities, multiply each child by <i>its own</i> probability, and use the remaining probability (0.4 here) for the unseen part.
-</div></details>
-
-<details><summary>Q4. Why must EVAL be a positive linear transform of utility when there are chance nodes?</summary>
+<details><summary>Q3. Why must EVAL be a positive linear transform of utility when there are chance nodes?</summary>
 <div class="ans">
 Minimax only compares values, so any order-preserving transform gives the same move. Expectiminimax <b>averages</b> values, and a nonlinear change can flip the decision.<br>
-Example (0.5/0.5 chance nodes): left leaves {2, 2} → avg 2; right leaves {0, 3.5} → avg 1.75 → choose <b>left</b>.<br>
-Square every value (order kept, but not linear): left {4, 4} → 4; right {0, 12.25} → 6.125 → choose <b>right</b>. The decision flips.
+Book Figure 5.12 (probabilities 0.9 / 0.1): leaves 2, 3 | 1, 4 → B = 0.9×2 + 0.1×3 = <b>2.1</b>, C = 0.9×1 + 0.1×4 = 1.3 → choose <b>a₁</b>.<br>
+Change the values to 20, 30 | 1, 400 (same order): B = 0.9×20 + 0.1×30 = 21, C = 0.9×1 + 0.1×400 = <b>40.9</b> → choose <b>a₂</b>. The decision flips.
 </div></details>
 
-<details><summary>Q5. Prove alpha–beta returns the same value as minimax (short)</summary>
+<details><summary>Q4. Prove alpha–beta returns the same value as minimax (short)</summary>
 <div class="ans">
 A subtree is pruned only when its value cannot affect the root. At a MIN node with value ≤ α, MAX above already has an option worth α, so it will never choose this node; the exact value below α does not matter. Similarly for MAX ≥ β. So the root value is unchanged; only irrelevant nodes are skipped.
 </div></details>
@@ -600,18 +554,6 @@ Each constant → one of D objects: D<sup>c</sup>. A k-ary predicate is any subs
 Add the axiom: <code>∀x,y,z Spouse(x,z) ∧ Spouse(y,z) ⇒ x=y</code>. Then Spouse(George,Laura) would force George=Jim, which contradicts Jim≠George. So ¬Spouse(George,Laura) follows.
 </div></details>
 
-<details><summary>Extra practice: quick translations (exam style)</summary>
-<div class="ans">
-<table>
-<tr><td>Every student who takes AI passes.</td><td><code>∀x Student(x) ∧ Takes(x,AI) ⇒ Passes(x)</code></td></tr>
-<tr><td>Some student failed every course.</td><td><code>∃s Student(s) ∧ ∀c [Course(c) ⇒ Failed(s,c)]</code></td></tr>
-<tr><td>Nobody likes a liar.</td><td><code>∀x,y Liar(y) ⇒ ¬Likes(x,y)</code></td></tr>
-<tr><td>Everyone has a mother.</td><td><code>∀x ∃y Mother(y,x)</code> (or with a function: Mother(x))</td></tr>
-<tr><td>Only one student failed.</td><td><code>∃x Student(x) ∧ Failed(x) ∧ ∀y [Student(y) ∧ Failed(y) ⇒ y=x]</code></td></tr>
-<tr><td>Brothers are siblings.</td><td><code>∀x,y Brother(x,y) ⇒ Sibling(x,y)</code></td></tr>
-<tr><td>Sibling is symmetric.</td><td><code>∀x,y Sibling(x,y) ⇔ Sibling(y,x)</code></td></tr>
-</table>
-</div></details>
 </section>
 
 <!-- ============================================================ -->
