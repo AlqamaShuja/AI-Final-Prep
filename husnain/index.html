@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS-860 AI Final Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky tab bar over one reading column; each tab is a chapter or study mode */
+:root{
+  --bg:#f2f4f1; --surface:#ffffff; --fg:#1a201c; --muted:#5a665e; --line:#d6ddd7;
+  --accent:#1f6b4f; --accent-soft:#e0efe8; --warm:#8c5a10; --warm-soft:#f7ecd9;
+  --ok:#1d7a44; --bad:#b0342f; --code:#ecefeb;
+  --display:"Literata",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101512; --surface:#18201b; --fg:#e4eae5; --muted:#98a59c; --line:#2a352e;
+  --accent:#6cc79f; --accent-soft:#17302a; --warm:#e6b066; --warm-soft:#33281a;
+  --ok:#64cc8d; --bad:#ef8a85; --code:#202a24; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101512; --surface:#18201b; --fg:#e4eae5; --muted:#98a59c; --line:#2a352e;
+  --accent:#6cc79f; --accent-soft:#17302a; --warm:#e6b066; --warm-soft:#33281a;
+  --ok:#64cc8d; --bad:#ef8a85; --code:#202a24; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:840px;margin:0 auto}
+header.top{padding-block:28px 6px}
+.eyebrow{font-size:.78rem;letter-spacing:.04em;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-size:2.2rem;line-height:1.15;margin:6px 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.6rem;line-height:1.2;margin:34px 0 6px;text-wrap:balance}
+h3{font-size:1.15rem;margin:26px 0 6px;text-wrap:balance}
+h4{font-size:1rem;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--fg);font-weight:600;font-size:.93rem;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view[hidden]{display:none}
+.eq{font-family:var(--mono);font-size:.86rem;background:var(--code);border-radius:8px;padding:11px 14px;margin:6px 0 12px;overflow-x:auto;white-space:pre;line-height:1.65}
+code,.m{font-family:var(--mono);font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0 14px}
+.why{border-left:3px solid var(--warm);background:var(--warm-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0 14px}
+.why > b:first-child,.note > b:first-child{display:block;font-size:.85rem;margin-bottom:2px}
+.why > b:first-child{color:var(--warm)} .note > b:first-child{color:var(--accent)}
+.ctx{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0 18px}
+.ctx > b:first-child{display:block;font-family:var(--display);font-size:1.15rem;margin-bottom:6px}
+.tbl{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted)}
+ul,ol{margin:0 0 10px;padding-left:22px} li{margin-bottom:4px}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.jump a{font-size:.88rem;text-decoration:none;padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--fg)}
+details.card,.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+details.card > summary{cursor:pointer;font-weight:700;list-style:none}
+details.card > summary::-webkit-details-marker{display:none}
+details.card > summary .tag{margin-right:8px}
+details.sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.sol > summary{cursor:pointer;color:var(--accent);font-weight:700}
+details.try{background:var(--warm-soft);border-radius:10px;padding:10px 14px;margin:10px 0 16px}
+details.try > summary{cursor:pointer;font-weight:700;color:var(--warm)}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:2px}
+.tag.hot{background:var(--warm-soft);color:var(--warm)}
+figure{margin:10px 0 16px;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:4px}
+svg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .nd{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}
+svg .pr{stroke:var(--bad);stroke-width:2}
+svg text{fill:var(--fg);font-family:var(--body);font-size:13px}
+svg .val{fill:var(--accent);font-weight:700}
+svg .cut{fill:var(--bad);font-weight:700}
+svg .sm{font-size:11px;fill:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:420px;margin:8px 0 14px}
+.grid4 div{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px;min-height:68px;font-size:.8rem;line-height:1.3}
+.grid4 div b{display:block;font-family:var(--mono);font-size:.72rem;color:var(--muted);font-weight:500}
+.search{width:100%;font-family:var(--body);font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);margin:10px 0}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.def b{display:block}
+.def span{color:var(--muted);font-size:.8rem}
+.empty{color:var(--muted);text-align:center;padding:20px 0}
+@media (max-width:480px){h1{font-size:1.8rem} body{font-size:16px}}
+
+.bookfig{margin:14px 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.bookfig a{display:block}
+.bookfig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.bookfig figcaption{margin-top:8px;color:var(--fg)}
+.bookfig figcaption .src{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.added{border:1px dashed var(--warm);border-radius:12px;padding:4px 16px 8px;margin:16px 0}
+.added > .lbl{display:inline-block;font-size:.74rem;font-weight:700;color:var(--warm);margin-top:8px}
+td.y{color:var(--bad);font-weight:700} td.n{color:var(--muted)}
+.credit{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">CS-860 Artificial Intelligence · Final exam · Russell &amp; Norvig, 3rd edition</div>
+  <h1>Final exam preparation</h1>
+  <p class="lede">Scope exactly as given: chapter 5 (adversarial search), chapter 6 with exercises 6.1–6.7, chapter 7 with exercises 7.12–7.22, chapter 8 with exercises 8.1–8.11. The sample paper's three questions are textbook exercises (5.16, 8.11 and 7.22), so the exercises in this range are what to master.</p>
+<p class="credit">Notes by <b>Husnain</b> (AIMA 3rd edition). Book figures and the step-by-step alpha–beta explainer were added on top; everything else is unchanged and in the original order. Click any figure to open it full size.</p>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#plan">Plan</a><a href="#sample">Sample paper solved</a><a href="#ch5">Ch 5 Games</a><a href="#ch6">Ch 6 CSP</a><a href="#ch7">Ch 7 Logic</a><a href="#ch8">Ch 8 First-order logic</a><a href="#defs">Definitions</a>
+</nav>
+<section class="view" id="v-plan"><h2>How the paper works</h2>
+<div class="tbl"><table>
+<tr><th>Question</th><th>Marks</th><th>In the sample paper</th><th>Book source</th></tr>
+<tr><td>Q1</td><td>30</td><td>Pruning in a game tree with chance nodes</td><td>Exercise 5.16</td></tr>
+<tr><td>Q2</td><td>30</td><td>Translating first-order logic to English and back</td><td>Exercise 8.11</td></tr>
+<tr><td>Q3</td><td>40</td><td>Minesweeper as propositional logic, CNF and DPLL</td><td>Exercise 7.22</td></tr>
+</table></div>
+<p>Three questions, 100 marks, 3 hours, no formula sheet. Every question is a textbook exercise, sometimes with small changes. In the sample, Q3 uses square [1,4] of a 6 × 8 board instead of the book's [1,1], and asks for the formula with M = 9 and N = 48. So expect <b>exercises from your listed ranges, possibly with changed numbers</b>. Learn the method behind each one, not just the answer.</p>
+
+<h3>What to expect, chapter by chapter</h3>
+<div class="tbl"><table>
+<tr><th>Chapter</th><th>Most likely question type</th><th>What you must be able to do by hand</th></tr>
+<tr><td>5 Adversarial search</td><td>A game tree to evaluate and prune (your teacher has stressed alpha–beta)</td><td>Minimax values, alpha–beta with α and β at every node, which leaves are pruned, expectiminimax with chance nodes, pruning with bounded leaf values</td></tr>
+<tr><td>6 CSP (6.1–6.7)</td><td>Formulate a problem as a CSP, or solve one by hand</td><td>Variables, domains, constraints; counting map colourings; cryptarithmetic with MRV and forward checking; turning a ternary constraint into binary ones; the zebra puzzle</td></tr>
+<tr><td>7 Logic (7.12–7.22)</td><td>Resolution proof, CNF conversion, DPLL trace, encoding a puzzle in logic</td><td>Convert any sentence to CNF, resolve to the empty clause, trace DPLL, encode "exactly k of n", the wumpus world with coordinates</td></tr>
+<tr><td>8 First-order logic (8.1–8.11)</td><td>Translate English ↔ FOL, judge whether a translation is correct, explain entailment</td><td>Quantifiers (∀ with ⇒, ∃ with ∧), nested quantifiers, equality, defining predicates and constants</td></tr>
+</table></div>
+
+<h3>How to write answers that get full marks</h3>
+<ul>
+<li><b>Game trees:</b> redraw the tree, write each node's value next to it, show α and β where pruning happens, cross out pruned branches, and draw an arrow for the best move. Then write one sentence per pruning decision saying <i>why</i> (for example, "MIN can already force 2, which is below the 3 MAX has guaranteed, so MAX will never choose this branch").</li>
+<li><b>Logic proofs:</b> number every clause, and for each new clause say which two clauses it came from. End with the empty clause and the sentence "so KB ∧ ¬α is unsatisfiable, hence KB ⊨ α".</li>
+<li><b>Translations to FOL:</b> first list every predicate, function and constant with its meaning (the sample paper explicitly asks for this), then write the sentence.</li>
+<li><b>"Explain" parts:</b> two or three plain sentences using the book's terms (entailment, model, sound, complete, satisfiable).</li>
+</ul>
+
+<h3>Two-day plan (exam Monday)</h3>
+<div class="tbl"><table>
+<tr><th>When</th><th>Work</th></tr>
+<tr><td>Saturday evening</td><td>Sample paper tab: read all three solutions slowly. Then chapter 5: read the explanation, redo the two alpha–beta traces on paper without looking, then exercises 5.16, 5.20, 5.21, 5.8, 5.9.</td></tr>
+<tr><td>Sunday morning</td><td>Chapter 7: the wumpus world, CNF, resolution, DPLL. Then exercises 7.12–7.22, writing out the resolution and DPLL ones yourself first.</td></tr>
+<tr><td>Sunday afternoon</td><td>Chapter 8: quantifier rules, then exercises 8.1–8.11. Chapter 6: explanation, then 6.1–6.7.</td></tr>
+<tr><td>Sunday night</td><td>Definitions tab, twice. Redo the sample paper Q1 tree and the Q3(a), (b) and (d) formulas from memory. Sleep.</td></tr>
+<tr><td>Monday before the paper</td><td>Definitions tab, the alpha–beta rules, the CNF conversion steps, and the "exactly k of n" clause formula.</td></tr>
+</table></div>
+<div class="note"><b>Coordinates warning</b>The book's wumpus world writes squares as [x, y] = [column, row], with [1,1] at the bottom left. The sample paper's Minesweeper writes [row, column]. Always check which convention the question states and use exactly that one.</div>
+</section>
+<section class="view" id="v-sample" hidden><h2>The sample paper, fully solved</h2>
+<p class="lede">Each answer is written the way you should write it in the exam, with the reasoning behind each step. If a term is new, the chapter tabs explain it from zero.</p>
+
+<h3 id="s-q1">Question 1 (30 marks): pruning with chance nodes (exercise 5.16)</h3>
+<p><b>Reading the tree.</b> The triangle at the top is MAX (you), choosing between two moves. Each move leads to a <b>chance node</b> (circle), a coin flip with probability 0.5 each way. After the flip, MIN (the opponent, upside-down triangles) picks the smaller of two leaf values. Leaves from left to right: 2, 2, 1, 2, 0, 2, −1, 0.</p>
+<figure>
+<svg viewBox="0 0 640 270" role="img" aria-label="Game tree with chance nodes and computed values">
+<line class="ln" x1="320" y1="34" x2="170" y2="100"/><line class="ln" x1="320" y1="34" x2="470" y2="100"/>
+<line class="ln" x1="170" y1="100" x2="95" y2="170"/><line class="ln" x1="170" y1="100" x2="245" y2="170"/>
+<line class="ln" x1="470" y1="100" x2="395" y2="170"/><line class="ln" x1="470" y1="100" x2="545" y2="170"/>
+<line class="ln" x1="95" y1="170" x2="70" y2="232"/><line class="ln" x1="95" y1="170" x2="120" y2="232"/>
+<line class="ln" x1="245" y1="170" x2="220" y2="232"/><line class="ln" x1="245" y1="170" x2="270" y2="232"/>
+<line class="ln" x1="395" y1="170" x2="370" y2="232"/><line class="ln" x1="395" y1="170" x2="420" y2="232"/>
+<line class="ln" x1="545" y1="170" x2="520" y2="232"/><line class="ln" x1="545" y1="170" x2="570" y2="232"/>
+<polygon class="nd" points="320,14 338,44 302,44"/>
+<circle class="nd" cx="170" cy="100" r="14"/><circle class="nd" cx="470" cy="100" r="14"/>
+<polygon class="nd" points="80,160 110,160 95,186"/><polygon class="nd" points="230,160 260,160 245,186"/>
+<polygon class="nd" points="380,160 410,160 395,186"/><polygon class="nd" points="530,160 560,160 545,186"/>
+<text x="346" y="36" class="val">1.5</text><text x="140" y="96" class="val">1.5</text><text x="490" y="96" class="val">−0.5</text>
+<text x="64" y="172" class="val">2</text><text x="266" y="172" class="val">1</text><text x="370" y="172" class="val">0</text><text x="566" y="172" class="val">−1</text>
+<text x="112" y="140" class="sm">0.5</text><text x="210" y="140" class="sm">0.5</text><text x="412" y="140" class="sm">0.5</text><text x="510" y="140" class="sm">0.5</text>
+<text x="64" y="252">2</text><text x="115" y="252">2</text><text x="215" y="252">1</text><text x="265" y="252">2</text><text x="365" y="252">0</text><text x="415" y="252">2</text><text x="512" y="252">−1</text><text x="566" y="252">0</text>
+<text x="210" y="62" class="val">← best move</text>
+</svg>
+<figcaption>Values in green: MIN nodes take the minimum, chance nodes the probability-weighted average, MAX the maximum.</figcaption>
+</figure>
+<p><b>(a) Values of the internal nodes.</b> Work from the bottom up.</p>
+<div class="eq">MIN nodes (take the smaller leaf):  min(2,2) = 2,  min(1,2) = 1,  min(0,2) = 0,  min(−1,0) = −1
+chance nodes (average, each branch 0.5):
+  left  = 0.5 × 2 + 0.5 × 1    = 1.5
+  right = 0.5 × 0 + 0.5 × (−1) = −0.5
+MAX root = max(1.5, −0.5) = 1.5   → best move: the LEFT branch (arrow on the left edge)</div>
+
+<p><b>(b) Do we need the 7th and 8th leaves? Then, given seven leaves, the 8th?</b></p>
+<p>After six leaves we know the left chance node exactly (1.5), and on the right the first MIN node is 0. The second MIN node on the right is still completely unknown. Because leaf values are unbounded (−∞ to ∞), that MIN node could be any number, for example 1000, which would make the right chance node 0.5 × 0 + 0.5 × 1000 = 500, far better than 1.5. So <b>yes, the 7th leaf must be evaluated.</b></p>
+<p>After the 7th leaf (−1), the second MIN node is at most −1, because MIN can always choose −1. So the right chance node is at most 0.5 × 0 + 0.5 × (−1) = −0.5, which is below the 1.5 MAX already has on the left. Whatever the 8th leaf is, MAX will choose left. <b>No, the 8th leaf need not be evaluated.</b></p>
+<div class="why"><b>The idea to state in words</b>With chance nodes we can only prune when we can bound the average. Without limits on leaf values, an unseen branch can always pull the average anywhere, so nothing can be pruned until each chance child has at least one bound (here, the MIN node's "at most −1").</div>
+
+<p><b>(c) Leaves known to lie in [−2, 2]. After the first two leaves, what is the range of the left chance node?</b></p>
+<div class="eq">first MIN node = min(2, 2) = 2   (known exactly)
+second MIN node: not seen yet, but every leaf is in [−2, 2], so its value is in [−2, 2]
+left chance node = 0.5 × 2 + 0.5 × [−2, 2] = 1 + [−1, 1] = [0, 2]</div>
+
+<p><b>(d) Which leaves need not be evaluated under the assumption in (c)?</b></p>
+<ul>
+<li>Leaves 3 and 4 must be evaluated: the left chance node is only known to be in [0, 2], and the right side could reach 2, so we need the exact left value. Result: 1.5.</li>
+<li>Leaf 5 = 0, so the first right MIN node is at most 0. The second right MIN node is at most 2 (the bound). So the right chance node is at most 0.5 × 0 + 0.5 × 2 = 1, which is already less than 1.5.</li>
+<li>So <b>leaves 6, 7 and 8 need not be evaluated</b> (circle them). MAX chooses left without looking further.</li>
+</ul>
+
+<h3 id="s-q2">Question 2 (30 marks): first-order logic sentences (exercise 8.11)</h3>
+<p><b>(a) Translate into natural English.</b> The sentence says: for any two people x and y and any language l, if both speak l, then each understands the other.</p>
+<div class="note"><b>Answer</b>"Any two people who speak the same language understand each other."</div>
+<p><b>(b) Why is it entailed by ∀x, y, l SpeaksLanguage(x, l) ∧ SpeaksLanguage(y, l) ⇒ Understands(x, y)?</b></p>
+<p>Call the shorter sentence S1. Because S1 holds for <b>all</b> x and y, it also holds with the roles swapped. Substituting y for x and x for y gives SpeaksLanguage(y, l) ∧ SpeaksLanguage(x, l) ⇒ Understands(y, x). The two "speaks" conditions are the same pair joined by ∧, and the order does not matter (A ∧ B ≡ B ∧ A). So whenever both speak l, S1 gives Understands(x, y) and its swapped version gives Understands(y, x). Together that is exactly the consequent of the longer sentence. In terms of models: every model in which S1 is true also makes the longer sentence true, which is the definition of entailment.</p>
+<p><b>(c) Translate into first-order logic, defining all symbols.</b></p>
+<div class="eq">Predicates:
+  Understands(x, y): person x understands person y
+  Friend(x, y):      person x is a friend of person y
+(i)  Understanding leads to friendship:
+     ∀x, y  Understands(x, y) ⇒ Friend(x, y)
+(ii) Friendship is transitive:
+     ∀x, y, z  Friend(x, y) ∧ Friend(y, z) ⇒ Friend(x, z)</div>
+<p>A stricter reading of (i), equally acceptable if you state it, is "mutual understanding leads to friendship": ∀x, y Understands(x, y) ∧ Understands(y, x) ⇒ Friend(x, y). Use ∀ with ⇒ for "every... is/leads to", and never ∀ with ∧, which would claim everyone understands everyone.</p>
+
+<h3 id="s-q3">Question 3 (40 marks): Minesweeper (exercise 7.22, changed to [1,4] on a 6 × 8 board)</h3>
+<p><b>Setup.</b> X[i,j] means "square [i,j] has a mine". Square [1,4] shows 2, and its neighbours are [1,3], [1,5], [2,3], [2,4], [2,5]. Write them A, B, C, D, E to save space: A = X[1,3], B = X[1,5], C = X[2,3], D = X[2,4], E = X[2,5].</p>
+<p><b>(a) Exactly two mines among the five neighbours.</b> "Exactly two" means some pair has mines and the other three don't. There are C(5,2) = 10 possible pairs, so the sentence is a disjunction of 10 conjunctions:</p>
+<div class="eq">(A ∧ B ∧ ¬C ∧ ¬D ∧ ¬E) ∨ (A ∧ C ∧ ¬B ∧ ¬D ∧ ¬E) ∨ (A ∧ D ∧ ¬B ∧ ¬C ∧ ¬E) ∨ (A ∧ E ∧ ¬B ∧ ¬C ∧ ¬D)
+∨ (B ∧ C ∧ ¬A ∧ ¬D ∧ ¬E) ∨ (B ∧ D ∧ ¬A ∧ ¬C ∧ ¬E) ∨ (B ∧ E ∧ ¬A ∧ ¬C ∧ ¬D)
+∨ (C ∧ D ∧ ¬A ∧ ¬B ∧ ¬E) ∨ (C ∧ E ∧ ¬A ∧ ¬B ∧ ¬D) ∨ (D ∧ E ∧ ¬A ∧ ¬B ∧ ¬C)</div>
+<p><b>(b) A CNF sentence saying k of n neighbours have mines.</b> Split "exactly k" into "at least k" and "at most k":</p>
+<ul>
+<li><b>At least k:</b> if at least k of n are mines, then any n − k + 1 of them must contain at least one mine (otherwise n − k + 1 safe squares leave at most k − 1 for mines). So for <b>every subset of n − k + 1 squares</b>, write one clause that ORs their positive literals. That gives C(n, n − k + 1) clauses.</li>
+<li><b>At most k:</b> any k + 1 of them cannot all be mines. So for <b>every subset of k + 1 squares</b>, write one clause that ORs their negated literals. That gives C(n, k + 1) clauses.</li>
+<li>The CNF is the conjunction of all these clauses: C(n, n − k + 1) + C(n, k + 1) clauses in total.</li>
+</ul>
+<div class="eq">for [1,4]: n = 5, k = 2
+at least 2: every 4 of the 5 contain a mine → C(5,4) = 5 clauses, e.g. (A ∨ B ∨ C ∨ D)
+at most 2:  no 3 of the 5 are all mines   → C(5,3) = 10 clauses, e.g. (¬A ∨ ¬B ∨ ¬C)
+total: 15 clauses</div>
+<p><b>(c) Using DPLL to decide whether [4,6] has a mine.</b> DPLL answers one question: is a set of clauses satisfiable? To use it for proof, use the refutation principle: KB ⊨ α exactly when KB ∧ ¬α is unsatisfiable.</p>
+<ol>
+<li>Build the KB in CNF: for each probed square, add ¬X for that square (it is safe), plus the clauses from part (b) for the number it shows.</li>
+<li>To prove [4,6] <b>has</b> a mine: run DPLL on KB ∧ ¬X[4,6]. If DPLL returns <b>unsatisfiable</b>, then KB ⊨ X[4,6]: it definitely has a mine.</li>
+<li>To prove [4,6] is <b>safe</b>: run DPLL on KB ∧ X[4,6]. If this is <b>unsatisfiable</b>, then KB ⊨ ¬X[4,6]: it is safe to probe.</li>
+<li>If both are satisfiable, the clues so far do not decide [4,6], so the agent should probe a square that has been proven safe instead.</li>
+</ol>
+<p>Inside DPLL, the clauses for squares far away simply become irrelevant, while unit propagation quickly fixes neighbouring squares. This is why it is efficient here.</p>
+<p><b>(d) The global constraint "exactly M of the N squares are mines".</b> Using the method from (b) with k = M and n = N:</p>
+<div class="eq">number of clauses = C(N, N − M + 1) + C(N, M + 1)
+M = 9, N = 48:
+  at least 9: C(48, 40) = C(48, 8) = 377,348,994
+  at most 9:  C(48, 10)            = 6,540,715,896
+  total                            = 6,918,064,890 clauses (about 6.9 billion)</div>
+<p>That is far too many to write down. <b>Modification:</b> don't encode the constraint as clauses. Instead, have DPLL keep two counters during search: the number of squares assigned "mine" so far, and the number still unassigned. Backtrack immediately if mines so far &gt; M, or if mines so far + unassigned &lt; M. This checks "exactly M" procedurally in constant time per step (a cardinality constraint), instead of through billions of clauses.</p>
+</section>
+<section class="view" id="v-ch5" hidden><h2>Chapter 5: Adversarial search</h2>
+<p class="lede">Story example: a two-player board game such as chess or tic-tac-toe, where you plan your move while assuming the opponent will reply as well as possible.</p>
+<div class="jump"><a href="#c5-games">Games</a><a href="#c5-minimax">Minimax</a><a href="#c5-ab">Alpha–beta</a><a href="#c5-rt">Real-time decisions</a><a href="#c5-chance">Chance</a><a href="#c5-po">Partially observable</a><a href="#c5-ex">Exercises solved</a></div>
+
+<div class="ctx">
+<b>Before you start: what this chapter builds on</b>
+<p><b>Search (chapter 3).</b> A problem has states, actions that move between states, and a goal. Search builds a <b>tree</b>: the start state is the root, each action creates a child, and we look for a path to a goal. <b>Depth-first</b> search goes down one branch completely before trying the next.</p>
+<p><b>Tree words.</b> A <b>node</b> is a state in the tree; its <b>children</b> are the states one move later; a <b>leaf</b> (terminal) has no children. The <b>branching factor b</b> is the number of children per node, and the <b>depth m</b> is the length of the longest path. A tree with branching b and depth m has about b<sup>m</sup> leaves, which grows explosively: 35<sup>100</sup> for chess.</p>
+<p><b>Big-O.</b> O(b<sup>m</sup>) means "grows like b<sup>m</sup>". Halving the exponent, O(b<sup>m/2</sup>), means searching twice as deep for the same effort.</p>
+<p><b>Expected value.</b> With chance, the average outcome weighted by probability: a coin flip paying 2 or 1 has expected value 0.5 × 2 + 0.5 × 1 = 1.5.</p>
+</div>
+
+<h3 id="c5-games">1. What makes a game different from ordinary search</h3>
+<p>In chapter 3 the world only changed when you acted. In a game, an <b>opponent</b> moves in between, trying to defeat you. You can't plan one fixed path; you need a <b>strategy</b>: a move for every reply the opponent might make. The book calls this <b>adversarial search</b>.</p>
+<p>The chapter focuses on <b>deterministic, turn-taking, two-player, zero-sum games of perfect information</b>, such as chess:</p>
+<ul>
+<li><b>Deterministic:</b> no dice; each move has one result.</li>
+<li><b>Perfect information (fully observable):</b> both players see the whole board.</li>
+<li><b>Zero-sum:</b> one player's gain is the other's loss. The book notes "constant-sum" would be a better name: the total payoff to all players is the same in every outcome (in chess, 1 + 0, 0 + 1 or ½ + ½).</li>
+</ul>
+<p>The two players are called <b>MAX</b> (moves first, wants high values) and <b>MIN</b> (wants low values). A game is defined formally by six parts:</p>
+<div class="tbl"><table>
+<tr><th>Part</th><th>Meaning</th><th>Tic-tac-toe</th></tr>
+<tr><td>S₀</td><td>initial state</td><td>empty board</td></tr>
+<tr><td>PLAYER(s)</td><td>whose turn it is in state s</td><td>X or O</td></tr>
+<tr><td>ACTIONS(s)</td><td>legal moves in s</td><td>the empty squares</td></tr>
+<tr><td>RESULT(s, a)</td><td>transition model: the state after move a</td><td>board with the mark added</td></tr>
+<tr><td>TERMINAL-TEST(s)</td><td>is the game over?</td><td>three in a row or board full</td></tr>
+<tr><td>UTILITY(s, p)</td><td>final payoff to player p in terminal state s</td><td>+1 win, 0 draw, −1 loss</td></tr>
+</table></div>
+<p>S₀, ACTIONS and RESULT together define the <b>game tree</b>. Tic-tac-toe has fewer than 9! = 362,880 terminal nodes. Chess has about 35<sup>100</sup> ≈ 10<sup>154</sup> nodes in its tree (about 10<sup>40</sup> distinct positions), far too many to search fully.</p>
+
+<h3 id="c5-minimax">2. Minimax: assume the opponent plays perfectly</h3>
+<p>One <b>ply</b> is one move by one player, so "two-ply" means MAX moves and then MIN replies. Think backwards from the end of the game. At a leaf, the value is the utility. At a MIN node, the opponent will pick the child that is worst for you, so the node's value is the <b>minimum</b> of its children. At a MAX node, you pick the best, so it is the <b>maximum</b>.</p>
+<figure class="bookfig"><a href="figs/fig_5_2.png" target="_blank" rel="noopener"><img src="figs/fig_5_2.png" alt="AIMA 3rd edition Figure 5.2" loading="lazy"></a><figcaption><b>Book Figure 5.2:</b> Minimax on a small tree: the MIN nodes get B = 3, C = 2, D = 2, so the root (MAX) = 3 and the best move is a₁. The alpha–beta example below uses this same tree.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 5.2, page 164</span></figcaption></figure>
+
+<div class="eq">MINIMAX(s) = UTILITY(s)                          if s is terminal
+           = max over actions a of MINIMAX(RESULT(s, a))   if PLAYER(s) = MAX
+           = min over actions a of MINIMAX(RESULT(s, a))   if PLAYER(s) = MIN</div>
+<p><b>Figure 5.2 example.</b> MAX's three moves lead to MIN nodes B, C, D with leaves (3, 12, 8), (2, 4, 6), (14, 5, 2). B = 3, C = 2, D = 2, root = max(3, 2, 2) = 3, so MAX plays the move to B. This is the <b>minimax decision</b>: the best move assuming an opponent who also plays optimally.</p>
+<p><b>Properties.</b> Minimax is a complete depth-first exploration: time O(b<sup>m</sup>), space O(bm) (or O(m) if moves are generated one at a time). If MIN plays badly, MAX does at least as well as the minimax value (exercise 5.7).</p>
+<p><b>More than two players.</b> Each node stores a <b>vector</b> of utilities, one per player, such as (1, 2, 6) for players A, B, C. The player to move picks the child whose vector is best for <i>them</i>. Alliances can form naturally, for example two weaker players ganging up on the leader.</p>
+
+<h3 id="c5-ab">3. Alpha–beta pruning: get the same answer while looking at less</h3>
+<p><b>The problem:</b> minimax looks at every leaf, b<sup>m</sup> of them. <b>The insight:</b> in Figure 5.2, after B = 3 we know MAX can get at least 3. At C, the first leaf is 2, so MIN can force C down to 2 or less. MAX would never choose C over B, so the other two leaves of C (4 and 6) <b>can't change the decision</b>. We skip them. That is <b>pruning</b>.</p>
+<p>To do this systematically, carry two numbers down the tree:</p>
+<ul>
+<li><b>α (alpha)</b> = the best value MAX can already guarantee on the path to this node. It starts at −∞ and only goes up.</li>
+<li><b>β (beta)</b> = the best (lowest) value MIN can already guarantee on the path. It starts at +∞ and only goes down.</li>
+</ul>
+<div class="eq">At a MAX node: after each child, v = max(v, child value)
+                if v ≥ β  → PRUNE the remaining children (MIN above will never let play reach here)
+                else α = max(α, v)
+At a MIN node:  after each child, v = min(v, child value)
+                if v ≤ α  → PRUNE the remaining children (MAX above will never choose this)
+                else β = min(β, v)
+α and β are passed DOWN to children; values are passed UP.</div>
+<div class="added" id="c5-ab-steps">
+<span class="lbl">ADDED · STEP BY STEP</span>
+<h4>Alpha–beta from zero: how to build the table</h4>
+
+<p><b>Think of it like this:</b></p>
+<ul>
+<li><b>α (alpha) = MAX's guaranteed floor.</b> "MAX already has a move worth at least α somewhere above." It starts at −∞ and only goes <b>up</b>.</li>
+<li><b>β (beta) = MIN's guaranteed ceiling.</b> "MIN already has a move worth at most β somewhere above." It starts at +∞ and only goes <b>down</b>.</li>
+<li>If at some node <b>α ≥ β</b>, the floor has met the ceiling. One of the players will never let the game reach this node, so <b>stop looking at its remaining children (prune)</b>.</li>
+</ul>
+
+<div class="eq">THE 5 RULES (this is all you need)
+1. Root starts with  α = −∞,  β = +∞.
+2. Going DOWN: a child gets a COPY of its parent's α and β.
+3. A leaf just returns its number.
+4. At a MIN node, after each child value c:
+      v = min(v, c)          (MIN starts with v = +∞)
+      if v ≤ α  → PRUNE the rest, return v
+      else      β = min(β, v)
+5. At a MAX node, after each child value c:
+      v = max(v, c)          (MAX starts with v = −∞)
+      if v ≥ β  → PRUNE the rest, return v
+      else      α = max(α, v)
+   Going UP: a node returns its v to its parent, and the parent applies rule 4 or 5.</div>
+
+<p><b>Memory trick:</b> a <b>MIN</b> node compares its value with <b>α</b> (the MAX value above it). A <b>MAX</b> node compares its value with <b>β</b> (the MIN value above it). Each node checks against the <i>other</i> player's number.</p>
+
+<p><b>The book's example (Figure 5.2 tree):</b> root A is MAX. B, C, D are MIN nodes with leaves B: 3, 12, 8 · C: 2, 4, 6 · D: 14, 5, 2.</p>
+<figure class="bookfig"><a href="figs/fig_5_5.png" target="_blank" rel="noopener"><img src="figs/fig_5_5.png" alt="AIMA 3rd edition Figure 5.5" loading="lazy"></a><figcaption><b>Book Figure 5.5:</b> Each [low, high] pair is the range that node's value can still be in. In (d), C is already ≤ 2 while MAX is sure of 3 from B, so C's other two leaves are never looked at.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 5.5, page 168</span></figcaption></figure>
+
+<p><b>Building the table:</b> write one row each time you <b>visit a node or see a leaf</b>. The columns are: where you are, what value you saw, the node's v, its α and β, and the check from rule 4/5.</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>At node</th><th>What happens</th><th>v</th><th>α</th><th>β</th><th>Check</th><th>Book panel</th></tr>
+<tr><td>1</td><td>A (MAX)</td><td>Start at root</td><td>−∞</td><td>−∞</td><td>+∞</td><td class="n">—</td><td></td></tr>
+<tr><td>2</td><td>B (MIN)</td><td>Go down, copy α, β from A</td><td>+∞</td><td>−∞</td><td>+∞</td><td class="n">—</td><td></td></tr>
+<tr><td>3</td><td>B</td><td>Leaf 3 → v = min(+∞, 3)</td><td>3</td><td>−∞</td><td><b>3</b></td><td class="n">3 ≤ −∞? No → β = 3</td><td>(a) B ≤ 3</td></tr>
+<tr><td>4</td><td>B</td><td>Leaf 12 → v = min(3, 12)</td><td>3</td><td>−∞</td><td>3</td><td class="n">3 ≤ −∞? No</td><td>(b)</td></tr>
+<tr><td>5</td><td>B</td><td>Leaf 8 → v = min(3, 8). Done, return 3</td><td>3</td><td>−∞</td><td>3</td><td class="n">3 ≤ −∞? No</td><td>(c) B = 3</td></tr>
+<tr><td>6</td><td>A (MAX)</td><td>B returned 3 → v = max(−∞, 3)</td><td>3</td><td><b>3</b></td><td>+∞</td><td class="n">3 ≥ +∞? No → α = 3</td><td>(c) A ≥ 3</td></tr>
+<tr><td>7</td><td>C (MIN)</td><td>Go down, copy α = 3, β = +∞</td><td>+∞</td><td>3</td><td>+∞</td><td class="n">—</td><td></td></tr>
+<tr><td>8</td><td>C</td><td>Leaf 2 → v = min(+∞, 2)</td><td>2</td><td>3</td><td>+∞</td><td class="y">2 ≤ 3? YES → PRUNE 4 and 6</td><td>(d) C ≤ 2</td></tr>
+<tr><td>9</td><td>A (MAX)</td><td>C returned 2 → v = max(3, 2)</td><td>3</td><td>3</td><td>+∞</td><td class="n">α stays 3</td><td></td></tr>
+<tr><td>10</td><td>D (MIN)</td><td>Go down, copy α = 3, β = +∞</td><td>+∞</td><td>3</td><td>+∞</td><td class="n">—</td><td></td></tr>
+<tr><td>11</td><td>D</td><td>Leaf 14 → v = 14</td><td>14</td><td>3</td><td><b>14</b></td><td class="n">14 ≤ 3? No → β = 14</td><td>(e) D ≤ 14</td></tr>
+<tr><td>12</td><td>D</td><td>Leaf 5 → v = min(14, 5)</td><td>5</td><td>3</td><td><b>5</b></td><td class="n">5 ≤ 3? No → β = 5</td><td></td></tr>
+<tr><td>13</td><td>D</td><td>Leaf 2 → v = min(5, 2). Return 2</td><td>2</td><td>3</td><td>5</td><td class="n">2 ≤ 3? Yes, but no children left</td><td>(f) D = 2</td></tr>
+<tr><td>14</td><td>A (MAX)</td><td>D returned 2 → v = max(3, 2). <b>Done</b></td><td><b>3</b></td><td>3</td><td>+∞</td><td class="n">—</td><td>(f) A = 3</td></tr>
+</table></div>
+<p><b>Answer:</b> root = 3, best move = towards B. The leaves 4 and 6 under C were pruned, so 7 leaves were looked at instead of 9. This matches minimax exactly.</p>
+
+<div class="note"><b>Why was pruning at C allowed? (write this reason in the exam)</b>
+MAX can already get 3 by choosing B. At C, MIN found a 2, so C's value will be ≤ 2, whatever the other leaves are (MIN only goes lower). MAX will never choose something ≤ 2 over 3, so the rest of C can't change the decision.</div>
+
+<div class="why"><b>Book's [low, high] vs α, β</b>
+Figure 5.5 writes a <i>range</i> [low, high] next to each node: the values it can still end up with. For a MIN node, "high" is its current v (e.g. C = [−∞, 2]). For the root, "low" is α (e.g. A = [3, +∞]). In the exam you can use either style. The α/β table above is the one teachers usually expect for "show α and β at every node".</div>
+
+<p><b>How to do it in the exam (with a 3-level tree):</b> go strictly <b>depth-first, left to right</b>, the same way you'd read the leaves. Every time you go down, copy α, β. Every time you come back up, apply rule 4 (MIN) or 5 (MAX) at the parent. Write α, β next to each node on your tree and cross out (✕) pruned branches. The longer practice tree right below follows exactly these rules.</p>
+</div>
+<p><b>Trace of Figure 5.2</b> (root MAX; B, C, D are MIN nodes):</p>
+<div class="tbl"><table>
+<tr><th>Step</th><th>Node</th><th>What happens</th><th>α, β after</th></tr>
+<tr><td>1</td><td>B, leaf 3</td><td>MIN's v = 3, β = 3</td><td>B: α = −∞, β = 3</td></tr>
+<tr><td>2</td><td>B, leaves 12, 8</td><td>v stays 3. B returns 3</td><td>root: α = 3</td></tr>
+<tr><td>3</td><td>C, leaf 2</td><td>v = 2 ≤ α = 3 → <b>prune</b> leaves 4 and 6</td><td>C returns ≤ 2</td></tr>
+<tr><td>4</td><td>D, leaf 14</td><td>v = 14, β = 14</td><td>D: α = 3, β = 14</td></tr>
+<tr><td>5</td><td>D, leaf 5</td><td>v = 5, β = 5</td><td>D: α = 3, β = 5</td></tr>
+<tr><td>6</td><td>D, leaf 2</td><td>v = 2 ≤ α = 3 → would prune, but no leaves are left. D returns 2</td><td>root stays α = 3</td></tr>
+</table></div>
+<p>Root = 3, the same as minimax, after 7 leaves instead of 9. Had D's leaves come in the order 2, 5, 14, the first leaf would already have pruned the other two.</p>
+
+<p><b>A three-level practice tree</b> (MAX → MIN → MAX → leaves). Do this on paper first, then check:</p>
+<figure>
+<svg viewBox="0 0 720 280" role="img" aria-label="Three-level alpha-beta tree with pruned branches marked">
+<line class="ln" x1="360" y1="30" x2="120" y2="100"/><line class="ln" x1="360" y1="30" x2="360" y2="100"/><line class="ln" x1="360" y1="30" x2="600" y2="100"/>
+<line class="ln" x1="120" y1="100" x2="60" y2="170"/><line class="ln" x1="120" y1="100" x2="180" y2="170"/>
+<line class="ln" x1="360" y1="100" x2="300" y2="170"/><line class="pr" x1="360" y1="100" x2="420" y2="170"/>
+<line class="ln" x1="600" y1="100" x2="540" y2="170"/><line class="ln" x1="600" y1="100" x2="660" y2="170"/>
+<line class="ln" x1="60" y1="170" x2="30" y2="236"/><line class="ln" x1="60" y1="170" x2="90" y2="236"/>
+<line class="ln" x1="180" y1="170" x2="150" y2="236"/><line class="pr" x1="180" y1="170" x2="210" y2="236"/>
+<line class="ln" x1="300" y1="170" x2="270" y2="236"/><line class="ln" x1="300" y1="170" x2="330" y2="236"/>
+<line class="pr" x1="420" y1="170" x2="390" y2="236"/><line class="pr" x1="420" y1="170" x2="450" y2="236"/>
+<line class="ln" x1="540" y1="170" x2="510" y2="236"/><line class="ln" x1="540" y1="170" x2="570" y2="236"/>
+<line class="ln" x1="660" y1="170" x2="630" y2="236"/><line class="pr" x1="660" y1="170" x2="690" y2="236"/>
+<polygon class="nd" points="360,12 378,42 342,42"/>
+<polygon class="nd" points="105,90 135,90 120,116"/><polygon class="nd" points="345,90 375,90 360,116"/><polygon class="nd" points="585,90 615,90 600,116"/>
+<polygon class="nd" points="60,158 74,182 46,182"/><polygon class="nd" points="180,158 194,182 166,182"/><polygon class="nd" points="300,158 314,182 286,182"/><polygon class="nd" points="420,158 434,182 406,182"/><polygon class="nd" points="540,158 554,182 526,182"/><polygon class="nd" points="660,158 674,182 646,182"/>
+<text x="386" y="36" class="val">6</text>
+<text x="80" y="104" class="val">4</text><text x="318" y="104" class="val">≤1</text><text x="620" y="104" class="val">6</text>
+<text x="28" y="176" class="val">4</text><text x="198" y="176" class="val">≥6</text><text x="262" y="176" class="val">1</text><text x="438" y="176" class="cut">pruned</text><text x="512" y="176" class="val">6</text><text x="676" y="176" class="val">≥9</text>
+<text x="25" y="256">0</text><text x="85" y="256">4</text><text x="145" y="256">6</text><text x="205" y="256" class="cut">6✕</text><text x="265" y="256">1</text><text x="325" y="256">0</text><text x="383" y="256" class="cut">9✕</text><text x="443" y="256" class="cut">9✕</text><text x="505" y="256">0</text><text x="565" y="256">6</text><text x="625" y="256">9</text><text x="685" y="256" class="cut">5✕</text>
+<text x="400" y="66" class="val">best move →</text>
+</svg>
+<figcaption>Leaves left to right: 0, 4, 6, 6, 1, 0, 9, 9, 0, 6, 9, 5. Red = pruned. Root value 6; best move is the right-hand MIN node.</figcaption>
+</figure>
+<div class="eq">Left MIN node (start α = −∞, β = +∞):
+  first MAX child: leaves 0, 4 → 4.  MIN's v = 4, β = 4
+  second MAX child gets α = −∞, β = 4. Leaf 6: v = 6 ≥ β = 4 → PRUNE its other leaf
+     (MIN already has 4; this MAX node will be ≥ 6, so MIN won't pick it)
+  left MIN node = 4.  Root α = 4
+
+Middle MIN node (α = 4, β = +∞):
+  first MAX child: leaves 1, 0 → 1.  MIN's v = 1 ≤ α = 4 → PRUNE the whole second MAX child (9, 9)
+     (MIN can force 1 here, worse for MAX than the 4 it already has)
+  middle MIN node ≤ 1.  Root α stays 4
+
+Right MIN node (α = 4, β = +∞):
+  first MAX child: leaves 0, 6 → 6.  MIN's v = 6 > α, so β = 6
+  second MAX child gets α = 4, β = 6. Leaf 9: v = 9 ≥ β = 6 → PRUNE its other leaf (5)
+  right MIN node = 6.  Root = max(4, ≤1, 6) = 6 → best move: right</div>
+<p>Four of the twelve leaves are never looked at, and the answer is still exactly the minimax answer.</p>
+
+<p><b>Move ordering decides how much is pruned.</b> If the best moves are examined first, alpha–beta looks at only O(b<sup>m/2</sup>) nodes instead of O(b<sup>m</sup>). The <b>effective branching factor</b> drops from b to √b (for chess, about 6 instead of 35), so it can search <b>twice as deep</b> in the same time. With random ordering it is about O(b<sup>3m/4</sup>). Practical tricks: try captures first, then threats; reuse the best moves from the previous search (<b>killer moves</b>, often found with iterative deepening); and keep a <b>transposition table</b>, a hash table of positions already evaluated, because the same position is often reached by different move orders (transpositions).</p>
+<details class="try"><summary>Try it</summary><p>A MAX root has two MIN children. The first has leaves 5, 7. The second has leaves 3, 9. Which leaf is pruned?</p><details class="sol"><summary>Answer</summary><p>First MIN = 5, so root α = 5. At the second MIN node, leaf 3 gives v = 3 ≤ α = 5, so leaf 9 is pruned. Root = 5.</p></details></details>
+
+<h3 id="c5-rt">4. Imperfect real-time decisions: when you can't search to the end</h3>
+<p>Even with alpha–beta, chess can't be searched to the end. Shannon (1950) proposed: <b>cut off the search early</b> and estimate positions with a <b>heuristic evaluation function EVAL</b>. TERMINAL-TEST is replaced by a <b>CUTOFF-TEST</b> (for example, a depth limit) and UTILITY by EVAL. This is H-MINIMAX.</p>
+<ul>
+<li><b>A good EVAL</b> orders terminal states the same way as the true utility, is fast to compute, and on non-terminal states is strongly correlated with the chance of winning.</li>
+<li><b>Weighted linear function:</b> EVAL(s) = w₁f₁(s) + w₂f₂(s) + … + wₙfₙ(s), such as material values (pawn 1, knight or bishop 3, rook 5, queen 9). It assumes the features contribute independently, which is not always true (two bishops are worth a bit more than twice one bishop).</li>
+<li><b>Expected-value view:</b> group positions into categories by their features. If 72% of positions in a category are wins (+1), 20% losses (0) and 8% draws (½), the category's value is 0.72 + 0.04 = 0.76.</li>
+<li><b>Quiescence search:</b> only apply EVAL to <b>quiescent</b> positions, ones unlikely to swing wildly soon. If a capture is pending, search a bit further before evaluating.</li>
+<li><b>Horizon effect:</b> the program pushes an unavoidable loss beyond its search depth (its "horizon") with delaying moves and wrongly believes it has avoided it. <b>Singular extensions</b> (searching a clearly best move deeper) help.</li>
+<li><b>Forward pruning:</b> skip some moves without considering them at all, as in beam search, or ProbCut, which uses statistics. This is risky because the best move may be skipped. Alpha–beta pruning, in contrast, is always safe.</li>
+<li><b>Lookup instead of search:</b> opening books, and endgame tables built by <b>retrograde</b> analysis (working backwards from checkmates), give the perfect move instantly.</li>
+</ul>
+
+<h3 id="c5-chance">5. Games with chance: expectiminimax</h3>
+<p>In backgammon a dice roll decides which moves are allowed. The tree now has <b>chance nodes</b> between MAX and MIN layers, one branch per dice outcome, each labelled with its probability. Two dice give 36 ordered outcomes, but only 21 distinct rolls (6-5 is the same as 5-6). A double like 6-6 has probability 1/36; each of the other 15 rolls has 1/18.</p>
+<figure class="bookfig"><a href="figs/fig_5_11.png" target="_blank" rel="noopener"><img src="figs/fig_5_11.png" alt="AIMA 3rd edition Figure 5.11" loading="lazy"></a><figcaption><b>Book Figure 5.11:</b> Chance nodes (circles) sit between the MAX and MIN layers. Each branch below a chance node is a dice roll with its probability.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 5.11, page 178</span></figcaption></figure>
+<figure class="bookfig"><a href="figs/fig_5_12.png" target="_blank" rel="noopener"><img src="figs/fig_5_12.png" alt="AIMA 3rd edition Figure 5.12" loading="lazy"></a><figcaption><b>Book Figure 5.12:</b> The leaf values are changed but their order is kept, and the best move still flips. So with chance nodes, EVAL must be a positive linear transform of the expected utility.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 5.12, page 179</span></figcaption></figure>
+
+<p>We can't know a chance node's exact result, so we use its <b>expected value</b>: the probability-weighted average of its children.</p>
+<div class="eq">EXPECTIMINIMAX(s) = UTILITY(s)                         if terminal
+                  = max over a of EXPECTIMINIMAX(RESULT(s,a))   if MAX's turn
+                  = min over a of EXPECTIMINIMAX(RESULT(s,a))   if MIN's turn
+                  = Σ over outcomes r of P(r) × EXPECTIMINIMAX(RESULT(s,r))   if chance node
+time: O(bᵐ nᵐ), where n is the number of distinct chance outcomes</div>
+<div class="why"><b>Why the evaluation function must be scaled carefully</b>With chance nodes, only the <b>order</b> of values is not enough. Figure 5.12: leaves (1, 2, 3, 4) make move a₁ best, but rescaling them to (1, 20, 30, 400), which keeps the same order, makes a₂ best, because averages are affected by size. The evaluation must be a <b>positive linear transformation</b> of the probability of winning (exercise 5.18 shows such a transformation never changes the decision).</div>
+<p><b>Pruning with chance nodes</b> is possible only if leaf values are <b>bounded</b>. Without bounds, one unseen outcome can pull the average anywhere. With bounds, a chance node's value can be bracketed before all its children are seen. This is exactly the sample paper's Q1. Alternatively, <b>Monte Carlo simulation</b> evaluates a position by playing thousands of random games from it (<b>rollouts</b>) and using the win rate.</p>
+
+<h3 id="c5-po">6. Partially observable games, and the state of the art</h3>
+<p>In <b>Kriegspiel</b> (chess where you can't see the opponent's pieces) and in card games, you don't know the true state. You keep a <b>belief state</b>, the set of positions consistent with what you've seen, and look for strategies that win in every possible state (a guaranteed checkmate) or with high probability. In card games, one idea is to average over every possible deal of the hidden cards (<b>averaging over clairvoyance</b>). It is flawed because it assumes you'll learn the hidden cards before you must act, so it never values information-gathering or bluffing.</p>
+<p><b>State of the art (2010 edition):</b> Deep Blue beat Kasparov (1997) using alpha–beta, about 200 million evaluations per second, with singular extensions. Checkers was solved by Chinook (a draw with perfect play). Othello and backgammon programs (TD-GAMMON, which learned its evaluation by self-play) are stronger than humans. Go was still hard at the time because of its huge branching factor, and Monte Carlo tree search (UCT) led progress. Bridge: GIB, using Monte Carlo over deals.</p>
+
+<div class="card"><b>Chapter 5 in six lines</b>
+<ol style="margin-top:6px">
+<li>A game is defined by S₀, PLAYER, ACTIONS, RESULT, TERMINAL-TEST and UTILITY.</li>
+<li>Minimax: MAX takes the max of its children, MIN the min; time O(bᵐ).</li>
+<li>Alpha–beta gives the same answer by pruning: a MAX node is cut when v ≥ β, a MIN node when v ≤ α.</li>
+<li>With perfect move ordering, alpha–beta is O(b<sup>m/2</sup>): twice the depth for the same work.</li>
+<li>Real programs cut off at a depth and use EVAL, with quiescence search against the horizon effect.</li>
+<li>Chance nodes average their children (expectiminimax); EVAL must then be a positive linear transform of win probability, and pruning needs bounded values.</li>
+</ol></div>
+
+<h2 id="c5-ex">Chapter 5 exercises, solved</h2>
+<p class="lede">Programming exercises (5.4, 5.5, 5.11, 5.17, 5.22) are left out, since they can't be set in a written paper. Try each one before opening the solution.</p>
+
+<details class="card" open><summary><span class="tag hot">Sample Q1</span>5.16 Pruning with chance nodes</summary><p>Solved in full in the <a href="#s-q1">sample paper tab</a>: values 2, 1, 0, −1 at the MIN nodes, 1.5 and −0.5 at the chance nodes, root 1.5 (move left). Without bounds the 7th leaf is needed and the 8th is not. With leaves in [−2, 2], the left chance node is in [0, 2] after two leaves, and leaves 6, 7 and 8 need not be evaluated.</p></details>
+
+<details class="card"><summary>5.1 Turning a game into single-agent search, using an oracle</summary>
+<details class="sol"><summary>Solution</summary>
+<p>If an oracle O<sub>M</sub>(s) tells us exactly what the opponent will do in any state, the opponent is no longer a decision-maker; it is just part of the environment's transition. Define the search problem: <b>states</b> are positions with MAX to move; <b>actions</b> are MAX's legal moves; <b>RESULT(s, a)</b> = apply a, then apply the opponent's move O<sub>M</sub>(RESULT(s, a)); <b>goal / path cost</b>: reach a terminal state, scored by UTILITY. Any standard search, such as depth-first or A*, then finds the action sequence leading to the highest-utility terminal state. The first action of that sequence is the optimal move.</p></details></details>
+
+<details class="card"><summary>5.2 Solving two 8-puzzles</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> State: a pair (configuration of puzzle 1, configuration of puzzle 2). Initial state: the two given configurations. Actions: move the blank Up, Down, Left or Right in either puzzle (where legal). Goal: both puzzles in the goal configuration. Path cost: 1 per move.</p>
+<p><b>(b)</b> Each 8-puzzle has 9!/2 = 181,440 reachable configurations, so the pair has 181,440² = 32,920,473,600 reachable states.</p>
+<p><b>(c)</b> There is a chance element (the coin decides which puzzle is moved), so use <b>expectiminimax</b>: chance nodes for the coin flip with probability 0.5 each, between MAX and MIN layers.</p>
+<p><b>(d)</b> Informal argument: a player who plays perfectly always moves the selected puzzle closer to its solution when that helps them, and the coin gives each puzzle a fair share of moves. From any state there is a finite sequence of flips and moves that solves a puzzle, and with random flips such a sequence eventually occurs with probability 1. So the game ends with a winner with probability 1.</p></details></details>
+
+<details class="card"><summary>5.3 Pursuit–evasion game (Figure 5.16)</summary>
+<details class="sol"><summary>Solution approach</summary>
+<p>The payoff to the pursuer P is minus the total time, so P (MAX) wants the game short and E (MIN) wants it long. <b>(a, b)</b> Terminal nodes are those where P and E share a node; their value is −(number of moves so far). Internal nodes get the max (P to move) or min (E to move) of their children; where children are unexplored, write a bound such as "≤ −4" instead of a number. <b>(d)</b> A bound for an unexplored node: P needs at least the shortest-path distance between the two positions to catch E, so the value is at most −(moves already made + that distance). An unexplored subtree therefore has an <b>upper bound</b>. <b>(e)</b> With those bounds, a "?" node whose upper bound is already worse for P than an alternative P has can be pruned without expansion, using alpha–beta reasoning. <b>(f)</b> On a map that is a tree, the pursuer always wins: P walks towards E, E can only retreat into a branch, and every branch ends at a leaf, so E is eventually cornered.</p></details></details>
+
+<details class="card"><summary>5.6 Games in continuous physical spaces (tennis, pool, croquet)</summary>
+<details class="sol"><summary>Solution</summary>
+<p>The standard approach assumes discrete states and a small set of moves. In these games the state (ball positions, velocities) is continuous and so are the actions (angle, force), so the branching factor is infinite, and outcomes are uncertain due to imperfect execution and physics. It can be adapted by discretising the actions (a set of candidate shots), simulating each shot's physics with sampled noise (Monte Carlo) to get expected values, and using expectimax-style search over a few shots. Pool fits best (turn-taking, static between shots). Tennis is real-time and simultaneous, so game-tree search applies poorly.</p></details></details>
+
+<details class="card"><summary>5.7 Minimax against a suboptimal MIN</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>Claim:</b> if MAX plays minimax, the utility against any MIN is at least the utility against an optimal MIN. <b>Proof by induction on the tree</b>: at a terminal node both are the utility. At a MIN node, an optimal MIN picks the child of smallest value; a suboptimal MIN picks some child whose value (by induction, at least its minimax value) is ≥ that minimum. At a MAX node, MAX picks the same child as minimax would, whose value by induction is at least its minimax value. So the outcome is always ≥ the minimax value.</p>
+<p><b>Can MAX do better with a suboptimal strategy against a suboptimal MIN?</b> Yes. Example: move a₁ leads to a MIN node with leaves (1, 1), so minimax value 1. Move a₂ leads to a MIN node with leaves (0, 10), so minimax value 0. Minimax picks a₁ and gets 1. If MIN is known to blunder and choose 10 at a₂'s node, then a₂, the "suboptimal" move, gives 10.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>5.8 The four-square game (Figure 5.17)</summary>
+<details class="sol"><summary>Solution</summary>
+<p>A starts on square 1, B on square 4, and A moves first. A wins (+1) by reaching 4; B wins (−1, value to A) by reaching 1. States are written (s<sub>A</sub>, s<sub>B</sub>).</p>
+<div class="eq">(1,4) A to move                          value +1
+└─ (2,4) B to move                       value +1
+   └─ (2,3) A to move                    value +1
+      ├─ (1,3) B to move                 value −1
+      │  ├─ (1,2) A to move              value −1
+      │  │  └─ (3,2) B to move           value −1
+      │  │     ├─ (3,1) A to move  TERMINAL −1   (B reached 1)
+      │  │     └─ (3,4) A to move        value ?
+      │  │        └─ (2,4) B to move  LOOP ?
+      │  └─ (1,4) A to move  LOOP ?      (repeats the root)
+      └─ (4,3) B to move  TERMINAL +1    (A jumped over B to 4)</div>
+<p><b>(a)</b> Draw the tree as above: terminal states boxed with their value circled, and loop states (repeating a state on the path from the root) double-boxed with "?".</p>
+<p><b>(b) Handling "?".</b> Treat ? as "unknown, not a win for anyone". The rule: max(+1, ?) = +1, because a guaranteed win beats any unknown; min(−1, ?) = −1, for the same reason. Where a node's only child is "?", its value stays "?". Here (3,2) = min(−1, ?) = −1, (1,2) = −1, (1,3) = min(−1, ?) = −1, (2,3) = max(−1, +1) = +1, and the root = +1. <b>A wins with correct play</b>, by moving to 2 and then jumping over B to 4 when B steps to 3.</p>
+<p><b>(c)</b> Standard minimax is depth-first and would loop forever on cycles such as (1,4) → (2,4) → (2,3) → (1,3) → (1,4). Fix: keep the states on the current path; when a state repeats, return "?" and combine as in (b). This is not optimal for all games with loops: if both players can only win by forcing play around a cycle, or if the "?" values matter (repetition counting as a draw, say), the rule can give wrong answers. Games with cycles in general need more careful fixed-point (retrograde) analysis.</p>
+<p><b>(d) n squares, A wins if n is even.</b> Sketch: the players walk towards each other until adjacent, and the player who gets to jump first wins the race. For n = 3, A moves to 2; B on 3 must jump over A to 1 and wins, so A loses (odd). For n = 4, A wins (shown above). General argument: moving backwards only helps the opponent, so both players move forward. After each has made k moves, A is on 1 + k and B is on n − k. They first stand next to each other when (n − k) − (1 + k) = 1, that is k = (n − 2)/2. If n is even, k is a whole number and it is A's turn at that moment, so A jumps over B first and wins the race to the end. If n is odd, the tokens become adjacent right after A's move, so B gets the first jump and wins. (Computing the game for n = 3 to 9 confirms −1, +1, −1, +1, −1, +1, −1.)</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>5.9 Tic-tac-toe: game tree to depth 2, evaluation, minimax, alpha–beta</summary>
+<details class="sol"><summary>Solution</summary>
+<p>Eval(s) = 3X₂ + X₁ − (3O₂ + O₁), where Xₙ is the number of lines (rows, columns, diagonals) with exactly n X's and no O's, and Oₙ likewise for O.</p>
+<p><b>(a)</b> At most 9! = 362,880 move sequences (fewer, because games end early; the exact count of games is 255,168).</p>
+<p><b>(b, c)</b> By symmetry X has only 3 distinct first moves: corner, edge (side) or centre. The distinct O replies and their evaluations:</p>
+<div class="tbl"><table>
+<tr><th>X's first move</th><th>O reply (distinct by symmetry)</th><th>Eval of each depth-2 position</th><th>MIN's choice</th></tr>
+<tr><td>Centre</td><td>corner, edge</td><td>+1, +2</td><td><b>+1</b></td></tr>
+<tr><td>Corner</td><td>adjacent edge, far corner on same side, centre, far edge, opposite corner</td><td>+1, 0, −1, +1, 0</td><td><b>−1</b></td></tr>
+<tr><td>Edge</td><td>adjacent corner, edge next to it, centre, far corner, opposite edge</td><td>−1, 0, −2, −1, 0</td><td><b>−2</b></td></tr>
+</table></div>
+<p>Example evaluation: X in centre, O in a corner. X has lines with one X and no O: the middle row, middle column, and the diagonal not containing O, so X₁ = 3; X₂ = 0. O has lines with one O and no X: the top row and left column (for a top-left O), so O₁ = 2. Eval = 3 − 2 = 1.</p>
+<p><b>(d)</b> Backed-up values: centre = +1, corner = −1, edge = −2. Root = max = +1, so <b>X should start in the centre</b>.</p>
+<p><b>(e) Alpha–beta with optimal ordering</b> (best moves first): evaluate the centre first. Both O replies must be seen (+1, +2), giving α = 1 at the root. At the corner move, take O's best reply (centre, −1) first: −1 ≤ α = 1, so its other 4 replies are pruned. At the edge move, take O's centre reply (−2) first, and prune its other 4. <b>Circle 8 of the 12 depth-2 nodes</b> as not evaluated.</p></details></details>
+
+<details class="card"><summary>5.10 Generalised tic-tac-toe</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> Upper bound: at most N choices for the first move, N − 1 for the second, and so on, so at most N! complete move sequences. Counting all nodes, the bound is N! + N!/1! + … ≤ e·N!, still O(N!).</p>
+<p><b>(b)</b> If W = { } nobody can ever win, so every game fills all N squares. The tree then has exactly N! leaves, and N! is a lower bound for the worst case.</p>
+<p><b>(c)</b> Generalise exercise 5.9: for each winning set w in W that contains no O mark, add a weight that grows with how many X marks w already has (for example 3<sup>k</sup> for k marks); subtract the same for O. This works for any S and W.</p>
+<p><b>(d)</b> 2 GHz = 2 × 10⁹ instructions per second; at 100N instructions per node, that's 2 × 10⁷/N nodes per second. Alpha–beta with perfect ordering visits about √(N!) nodes. Solving √(N!) ≤ budget gives roughly <b>N ≈ 15 in a second, N ≈ 17 in a minute, N ≈ 20 in an hour</b>. The growth of N! makes extra time buy very little.</p></details></details>
+
+<details class="card"><summary>5.12 Minimax and alpha–beta for non-zero-sum games</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>Minimax changes:</b> each terminal node holds a pair (U<sub>A</sub>, U<sub>B</sub>). At a node where A moves, A picks the child with the largest U<sub>A</sub>; at B's nodes, B picks the largest U<sub>B</sub>. The whole pair is passed up. This is the multiplayer vector method from section 5.2.2.</p>
+<p><b>Alpha–beta</b> relies on zero-sum: "what is good for MIN is bad for MAX", so MIN's bound limits MAX's value. With unconstrained utilities that link is gone: an unexplored leaf could be excellent for both players, so neither can rule it out, and <b>no node can be pruned</b>.</p>
+<p><b>Utilities differing by at most k</b> (almost cooperative): what's good for B is now nearly good for A, so the game behaves like a cooperative "max–max" game, where B's choices give A value within k of B's. Pruning becomes possible only in the way it is in a tree of max nodes: if utilities are bounded above, a branch can be cut once a leaf at (or within k of) the maximum possible value is found. With no upper bound on utilities, there is still no pruning (compare exercise 5.20a–e).</p></details></details>
+
+<details class="card"><summary>5.13 Proof of correctness of alpha–beta (Figure 5.18)</summary>
+<details class="sol"><summary>Solution sketch</summary>
+<p><b>(a)</b> n₁ is a MIN node: n₁ = min(n₂, n₂₁, …, n₂b₂). n₂ is a MAX node: n₂ = max(n₃, n₃₁, …, n₃b₃). Continuing down the path, n₁ is a nested min/max expression containing nⱼ.</p>
+<p><b>(b)</b> Group siblings: let lᵢ be the min (or max) of the already-explored siblings to the left of nᵢ, and rᵢ that of the unexplored siblings to the right. Then n₁ = min(l₂, n₂, r₂), with n₂ = max(l₃, n₃, r₃), and so on down to nⱼ.</p>
+<p><b>(c)</b> For nⱼ (a MAX node) to affect n₁, its value must get through every MIN node above it, so it must be smaller than every l at a MIN level: nⱼ ≤ min(l₂, l₄, …). It must also survive the MAX levels, which needs nⱼ ≥ max(l₃, l₅, …). The first bound is β (the best MIN can force on the path). So once nⱼ's value reaches β, it can't affect n₁, and its remaining children can be pruned. That is exactly the rule "cut when v ≥ β".</p>
+<p><b>(d)</b> If nⱼ is a MIN node, the argument is symmetric: it can only affect n₁ if it is ≥ every l at the MAX levels (that bound is α), so prune once v ≤ α.</p></details></details>
+
+<details class="card"><summary>5.14 Alpha–beta is O(2<sup>m/2</sup>) with optimal ordering (binary tree)</summary>
+<details class="sol"><summary>Solution sketch</summary>
+<p>With perfect ordering, the first child examined at each node is the best one. To establish a node's exact value you must fully examine its best child, and for each other child you only need enough of it to prove it is worse, which takes just <b>one</b> of its children (the one that refutes it). Two levels down from a node, its first child contributes all of its children while every other child contributes only one, so the number of nodes grows by a factor of about b every <b>two</b> levels instead of every level. That gives about b<sup>m/2</sup> nodes in total, which is O(2<sup>m/2</sup>) for b = 2. (Knuth and Moore's exact count is b<sup>⌈m/2⌉</sup> + b<sup>⌊m/2⌋</sup> − 1.)</p></details></details>
+
+<details class="card"><summary>5.15 Transposition table size for chess</summary>
+<details class="sol"><summary>Solution</summary>
+<p>Compact state: 64 squares × 4 bits (13 possible contents fit in 4 bits) = 256 bits = 32 bytes, plus a few bytes for value, depth and side to move. Call it about 32–40 bytes. A 2 GB table holds roughly 2³¹ / 2⁵ ≈ <b>67 million</b> entries (≈ 50 million at 40 bytes).</p>
+<p>Three minutes at 10 million nodes per second = 1.8 × 10⁹ nodes, about 25–35 times more than the table holds, so it is <b>not enough</b> to store everything; a replacement policy is needed.</p>
+<p>One evaluation takes 1/10⁷ s = 100 ns. A hashed memory lookup takes on the order of 10 ns, so about <b>10 lookups per evaluation</b>. A disk seek takes about 10 ms = 10⁻² s, the time of about <b>100,000 evaluations</b>, so a disk-based table is useless at this speed.</p></details></details>
+
+<details class="card"><summary>5.18 A positive linear transformation never changes the move</summary>
+<details class="sol"><summary>Solution</summary>
+<p>Let every leaf value x become ax + b with a &gt; 0. Show by induction from the leaves that every node's value v becomes av + b. Leaves: by definition. MAX node: max(av₁ + b, av₂ + b, …) = a·max(vᵢ) + b, because a &gt; 0 keeps the order. MIN node: same with min. Chance node: Σ pᵢ(avᵢ + b) = aΣpᵢvᵢ + bΣpᵢ = a(Σpᵢvᵢ) + b, since the probabilities add up to 1. So every node's value is transformed the same increasing way, the ordering among the root's children is unchanged, and the chosen move is the same. A transformation that keeps the order but is <b>not</b> linear (Figure 5.12) can change the move, because averages are not preserved.</p></details></details>
+
+<details class="card"><summary>5.19 Solving sampled dice sequences with alpha–beta</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>It does not work well.</b> Fixing a dice sequence and solving the deterministic tree assumes the player knows all future rolls when choosing each move. Averaging those answers values each move as if you'll later act with perfect knowledge of the dice, which you won't. It overestimates risky moves that are only good with lucky rolls known in advance, and it can't value moves that keep options open or hedge against bad rolls. This is the same flaw as "averaging over clairvoyance" in card games. Also, 50 samples are few compared with 21⁸ possible roll sequences, so the estimates are noisy. Expectiminimax, or Monte Carlo rollouts that choose each move without seeing future rolls, are correct.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>5.20 When is pruning possible in max and expectimax trees?</summary>
+<details class="sol"><summary>Solution</summary>
+<div class="tbl"><table>
+<tr><th>Part</th><th>Answer</th><th>Why</th></tr>
+<tr><td>(a) max tree, unbounded values</td><td>No</td><td>Any unseen leaf might be larger than everything seen so far, so all must be examined.</td></tr>
+<tr><td>(b) expectimax, unbounded</td><td>No</td><td>An unseen outcome can pull a chance node's average arbitrarily high or low.</td></tr>
+<tr><td>(c) max tree, values ≥ 0</td><td>No</td><td>A lower bound doesn't help: an unseen leaf can still be larger than anything seen.</td></tr>
+<tr><td>(d) expectimax, values ≥ 0</td><td>No</td><td>Same reason: there is no upper bound, so an average can always be pushed higher.</td></tr>
+<tr><td>(e) max tree, values in [0, 1]</td><td>Yes</td><td>Once a leaf with value 1 is found at a max node, nothing can beat it, so the remaining children are pruned.</td></tr>
+<tr><td>(f) expectimax, values in [0, 1]</td><td>Yes</td><td>Example: root MAX has a child worth 0.9. At another chance node with outcomes 0.5/0.5, the first outcome is 0.2. That node is at most 0.5 × 0.2 + 0.5 × 1 = 0.6 &lt; 0.9, so its second outcome is pruned.</td></tr>
+<tr><td>(g) evaluation order at chance nodes</td><td>(ii) highest probability first</td><td>High-probability outcomes narrow the chance node's bounds the most, so pruning happens sooner.</td></tr>
+</table></div></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>5.21 True or false, with brief explanations</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a) True.</b> In a fully observable, turn-taking, zero-sum game between perfectly rational players, the second player's strategy is the minimax strategy, which the first player already assumes when computing minimax. Knowing it adds nothing.</p>
+<p><b>(b) False.</b> With partial observability, knowing the opponent's move tells the first player something about hidden information (and the opponent's choice may depend on information the first player lacks), so it can help.</p>
+<p><b>(c) False.</b> Backgammon involves dice, so even a perfectly rational agent can lose because of bad rolls. Rationality maximises expected outcome; it doesn't guarantee winning.</p></details></details>
+</section>
+<section class="view" id="v-ch6" hidden><h2>Chapter 6: Constraint satisfaction problems</h2>
+<p class="lede">Story example: you are colouring a map so that no two neighbouring regions share a colour. You don't care about the path you took, only that the final answer obeys every rule. That kind of problem is a CSP.</p>
+<div class="jump"><a href="#c6-def">What a CSP is</a><a href="#c6-prop">Constraint propagation and AC-3</a><a href="#c6-bt">Backtracking search</a><a href="#c6-heur">MRV, degree, LCV</a><a href="#c6-fc">Forward checking and MAC</a><a href="#c6-ls">Min-conflicts</a><a href="#c6-struct">Tree CSPs and cutsets</a><a href="#c6-ex">Exercises 6.1–6.7</a></div>
+
+<div class="ctx">
+<b>Before you start: words you need</b>
+<p><b>Variable:</b> something you must choose a value for, e.g. the colour of Western Australia (WA). <b>Domain:</b> the values a variable may take, e.g. {red, green, blue}. <b>Constraint:</b> a rule about which combinations are allowed, e.g. WA ≠ NT ("WA and NT must be different colours").</p>
+<p><b>The Australia map (Figure 6.1)</b> used throughout: seven regions WA, NT (Northern Territory), SA (South Australia), Q (Queensland), NSW (New South Wales), V (Victoria), T (Tasmania, an island with no neighbours). SA touches all five other mainland regions. The neighbour pairs are WA–NT, WA–SA, NT–SA, NT–Q, SA–Q, SA–NSW, SA–V, Q–NSW, NSW–V.</p>
+<p><b>d</b> = the size of the largest domain, <b>n</b> = number of variables, <b>c</b> = number of constraints. "O(d<sup>n</sup>)" means "grows like d multiplied by itself n times".</p>
+</div>
+
+<h3 id="c6-def">1. What a CSP is</h3>
+<p>A CSP has three parts: a set of <b>variables</b> X = {X₁, …, Xₙ}, a set of <b>domains</b> D = {D₁, …, Dₙ}, one per variable, and a set of <b>constraints</b> C, each saying which combinations of values are allowed for some variables.</p>
+<figure class="bookfig"><a href="figs/fig_6_1.png" target="_blank" rel="noopener"><img src="figs/fig_6_1.png" alt="AIMA 3rd edition Figure 6.1" loading="lazy"></a><figcaption><b>Book Figure 6.1:</b> Variables = regions, domain = {red, green, blue}, each edge = "must be different colours". SA touches every mainland region, and Tasmania touches none.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 6.1, page 204</span></figcaption></figure>
+<figure class="bookfig"><a href="figs/fig_6_2.png" target="_blank" rel="noopener"><img src="figs/fig_6_2.png" alt="AIMA 3rd edition Figure 6.2" loading="lazy"></a><figcaption><b>Book Figure 6.2:</b> Cryptarithmetic: each column adds up with a carry variable. The square box on top is the Alldiff constraint (all letters different digits).<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 6.2, page 207</span></figcaption></figure>
+
+<div class="eq">Map colouring:  X = {WA, NT, Q, NSW, V, SA, T}
+                Di = {red, green, blue}
+                C = {SA ≠ WA, SA ≠ NT, SA ≠ Q, SA ≠ NSW, SA ≠ V, WA ≠ NT, NT ≠ Q, Q ≠ NSW, NSW ≠ V}
+one solution:   WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red</div>
+<ul>
+<li>An <b>assignment</b> gives values to some variables. It is <b>consistent</b> (legal) if it breaks no constraint, <b>complete</b> if every variable has a value, and a <b>solution</b> if it is both. A <b>partial assignment</b> covers only some variables.</li>
+<li><b>Constraint graph:</b> one node per variable, an edge between two variables that share a constraint. For Australia, SA sits in the middle connected to five nodes, and T is isolated.</li>
+<li><b>Why CSPs beat plain search:</b> once you know {SA = blue}, none of the five neighbours can be blue. Plain search would consider 3⁵ = 243 assignments for them; with the constraint it's 2⁵ = 32. A whole chunk of the search space is cut at once.</li>
+</ul>
+<p><b>Types of variables and constraints.</b> Domains can be <b>discrete and finite</b> (colours), <b>discrete and infinite</b> (integers, e.g. job start dates; needs a constraint language like StartJob₁ + 5 ≤ StartJob₃), or <b>continuous</b> (linear programming).</p>
+<ul>
+<li><b>Unary</b> constraint: one variable, e.g. SA ≠ green.</li>
+<li><b>Binary</b> constraint: two variables, e.g. SA ≠ NSW. A <b>binary CSP</b> has only these.</li>
+<li><b>Global</b> constraint: any number of variables, e.g. <b>Alldiff</b> (all different), as in Sudoku rows.</li>
+<li><b>Preference</b> (soft) constraints, e.g. "Prof R prefers mornings", give a <b>constraint optimisation problem</b>.</li>
+</ul>
+<p><b>Cryptarithmetic (Figure 6.2):</b> TWO + TWO = FOUR, each letter a different digit, no leading zero. Variables F, T, U, W, R, O plus <b>auxiliary carry variables</b> C₁, C₂, C₃ (0 or 1). Constraints: Alldiff(F, T, U, W, R, O); O + O = R + 10·C₁; C₁ + W + W = U + 10·C₂; C₂ + T + T = O + 10·C₃; C₃ = F. Several of these involve three or more variables, so its <b>constraint hypergraph</b> has square nodes for these n-ary constraints.</p>
+<p><b>Job-shop scheduling</b> (the car assembly example): variables are start times of tasks; <b>precedence constraints</b> say task A must end before task B starts: T_A + d_A ≤ T_B, where d_A is A's duration; <b>disjunctive constraints</b> say two tasks using the same tool can't overlap: either one ends before the other starts.</p>
+
+<h3 id="c6-prop">2. Constraint propagation: inference inside CSPs</h3>
+<p>Before (or during) search, use the constraints to shrink domains. This is <b>constraint propagation</b>.</p>
+<figure class="bookfig"><a href="figs/fig_6_3.png" target="_blank" rel="noopener"><img src="figs/fig_6_3.png" alt="AIMA 3rd edition Figure 6.3" loading="lazy"></a><figcaption><b>Book Figure 6.3:</b> AC-3 keeps a queue of arcs. When REVISE removes a value from Xᵢ's domain, all arcs (Xₖ, Xᵢ) are put back in the queue.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 6.3, page 209</span></figcaption></figure>
+
+<ul>
+<li><b>Node consistency:</b> every value in a variable's domain satisfies its unary constraints. Example: if SA ≠ green, remove green from SA's domain.</li>
+<li><b>Arc consistency:</b> Xᵢ is arc-consistent with Xⱼ if for <b>every</b> value in Dᵢ there is <b>some</b> value in Dⱼ satisfying the binary constraint. Example: Y = X², both domains {0..9}. Making X consistent with Y leaves X ∈ {0,1,2,3}; making Y consistent with X leaves Y ∈ {0,1,4,9}.</li>
+<li><b>Path consistency:</b> for every consistent pair {Xᵢ = a, Xⱼ = b}, a third variable Xₘ has a value consistent with both. Example: Australia with only 2 colours is arc consistent (every value has a different neighbour value), but path consistency on WA, SA, NT shows no 2-colouring exists.</li>
+<li><b>k-consistency:</b> any consistent assignment to k − 1 variables can be extended to any k-th variable. 1-consistency is node consistency, 2 is arc, 3 is path. A CSP that is <b>strongly n-consistent</b> can be solved with no backtracking, but establishing it costs exponential time in the worst case.</li>
+<li><b>Global constraint tricks:</b> Alldiff with m variables and fewer than m values in total is impossible. <b>Bounds propagation</b> for resource constraints keeps just the lower and upper bounds of each domain.</li>
+</ul>
+<p><b>AC-3</b>, the standard arc-consistency algorithm:</p>
+<div class="eq">queue ← all arcs (Xi, Xj) in the CSP (each binary constraint gives two arcs)
+while queue not empty:
+    take (Xi, Xj) from queue
+    REVISE: delete every x in Di that has no value y in Dj satisfying the constraint
+    if Di was changed:
+        if Di is empty → return false (inconsistent)
+        add (Xk, Xi) to queue for every other neighbour Xk of Xi
+return true</div>
+<p>Why re-add the neighbours: shrinking Dᵢ may remove the only support for a value in a neighbour's domain. Complexity: c arcs, each re-added at most d times (once per deleted value), each REVISE costs d², so <b>O(cd³)</b>.</p>
+
+<h3 id="c6-bt">3. Backtracking search</h3>
+<p>Assign one variable at a time; after each assignment check the constraints; if a variable has no legal value left, undo the last choice (<b>backtrack</b>) and try the next value. This is depth-first search with two key observations:</p>
+<figure class="bookfig"><a href="figs/fig_6_6.png" target="_blank" rel="noopener"><img src="figs/fig_6_6.png" alt="AIMA 3rd edition Figure 6.6" loading="lazy"></a><figcaption><b>Book Figure 6.6:</b> Backtracking search: each level of the tree assigns one more variable. When no value works, go back up one level.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 6.6, page 216</span></figcaption></figure>
+
+<ul>
+<li><b>Commutativity:</b> the order of assignment doesn't change the final result (WA = red then NT = green is the same as the reverse). So only <b>one variable</b> is considered at each node, giving dⁿ leaves instead of n!·dⁿ.</li>
+<li>Plain backtracking is <b>uninformed</b>; the improvements below come from general-purpose heuristics that need no domain knowledge. The questions to ask are: which variable next? In what order to try its values? What inference to do after each step? How to back up smartly on failure?</li>
+</ul>
+
+<h3 id="c6-heur">4. Choosing variables and values</h3>
+<ul>
+<li><b>Minimum-remaining-values (MRV)</b>, also called "most constrained variable" or "fail-first": choose the variable with the <b>fewest legal values</b> left. Example: after WA = red and NT = green, SA has only blue left, so pick SA next. If a variable has zero values, MRV picks it immediately and the failure is found at once.</li>
+<li><b>Degree heuristic:</b> choose the variable involved in the <b>most constraints with unassigned variables</b>. Used to break MRV ties, and to choose the first variable: SA has degree 5, the highest, so start with SA.</li>
+<li><b>Least-constraining-value (LCV):</b> once the variable is chosen, try first the value that <b>rules out the fewest values</b> in neighbouring variables. Example: WA = red, NT = green, and Q next. Q = blue would remove SA's last value; Q = red leaves options open, so try red first.</li>
+</ul>
+<div class="why"><b>Why "most constrained variable" but "least constraining value"?</b>Every variable must be assigned eventually, so picking the hardest one first fails fast and prunes big subtrees early. But we only need one solution, so for values we try the most promising, the one leaving the most room, first. Exercise 6.9 asks exactly this.</div>
+
+<h3 id="c6-fc">5. Interleaving search and inference: forward checking and MAC</h3>
+<p><b>Forward checking:</b> whenever variable X is assigned, delete from each unassigned neighbour Y's domain any value inconsistent with X's value. Trace on Australia (Figure 6.7):</p>
+<figure class="bookfig"><a href="figs/fig_6_7.png" target="_blank" rel="noopener"><img src="figs/fig_6_7.png" alt="AIMA 3rd edition Figure 6.7" loading="lazy"></a><figcaption><b>Book Figure 6.7:</b> Read row by row: after each assignment, forward checking crosses out that value in the neighbours' domains. After V = blue, SA has no values left → backtrack at once.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 6.7, page 218</span></figcaption></figure>
+
+<div class="tbl"><table>
+<tr><th>Step</th><th>WA</th><th>NT</th><th>Q</th><th>NSW</th><th>V</th><th>SA</th><th>T</th></tr>
+<tr><td>start</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td></tr>
+<tr><td>WA = red</td><td><b>R</b></td><td>GB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>GB</td><td>RGB</td></tr>
+<tr><td>Q = green</td><td><b>R</b></td><td>B</td><td><b>G</b></td><td>RB</td><td>RGB</td><td>B</td><td>RGB</td></tr>
+<tr><td>V = blue</td><td><b>R</b></td><td>B</td><td><b>G</b></td><td>R</td><td><b>B</b></td><td><b>empty</b></td><td>RGB</td></tr>
+</table></div>
+<p>After V = blue, SA has no value left, so the search backtracks at once. Note what forward checking missed: after Q = green, NT and SA were both forced to blue, yet they are neighbours. Forward checking doesn't look ahead that far.</p>
+<p><b>MAC (Maintaining Arc Consistency):</b> after assigning Xᵢ, run AC-3 starting with only the arcs (Xⱼ, Xᵢ) for unassigned neighbours Xⱼ, and let it propagate as far as it goes. MAC would have spotted the NT–SA blue conflict right after Q = green. MAC is strictly more powerful than forward checking.</p>
+<p><b>Smarter backtracking.</b> Chronological backtracking undoes the most recent choice even if it wasn't to blame. <b>Backjumping</b> jumps back to the most recent variable in the <b>conflict set</b> (the assigned variables that caused the failure). <b>Conflict-directed backjumping</b> passes conflict sets up the tree. <b>Constraint learning</b> records the minimal conflicting set (a <b>no-good</b>) so the same failure isn't repeated.</p>
+
+<h3 id="c6-ls">6. Local search: min-conflicts</h3>
+<p>Start with a complete assignment (probably breaking some constraints). Repeatedly pick a <b>conflicted variable</b> at random and give it the value that breaks the <b>fewest constraints</b> (ties broken randomly). It is surprisingly effective: it solves the million-queens problem in about 50 steps on average, and it adapts well when the problem changes (e.g. rescheduling flights after bad weather). Plateaus are handled by <b>tabu search</b> (don't revisit recent states) or <b>constraint weighting</b> (raise the weight of constraints that stay broken).</p>
+
+<h3 id="c6-struct">7. The structure of problems: tree CSPs and cutsets</h3>
+<figure class="bookfig"><a href="figs/fig_6_12.png" target="_blank" rel="noopener"><img src="figs/fig_6_12.png" alt="AIMA 3rd edition Figure 6.12" loading="lazy"></a><figcaption><b>Book Figure 6.12:</b> Tree-structured CSP: pick a root, order the variables so each parent comes before its children, make the arcs consistent from the leaves up, then assign from the root down. Total time O(nd²).<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 6.12, page 224</span></figcaption></figure>
+
+<ul>
+<li><b>Independent subproblems:</b> Tasmania isn't connected to the mainland, so solve it separately. Splitting n variables into groups of c turns dⁿ work into (n/c)·d<sup>c</sup>, which is linear in n.</li>
+<li><b>Tree-structured CSP:</b> the constraint graph has no loops, so any two variables are linked by at most one path. Solvable in <b>O(nd²)</b>, linear in n:
+<ol><li>Pick any variable as the root and order the variables so each comes after its parent (a <b>topological sort</b>).</li>
+<li>For j = n down to 2, make the arc (Parent(Xⱼ), Xⱼ) arc-consistent, removing values from the <b>parent</b>. This is <b>directed arc consistency</b>.</li>
+<li>For j = 1 to n, assign Xⱼ any value consistent with its parent's value. No backtracking is ever needed.</li></ol>
+Going leaves-to-root in step 2 guarantees every remaining parent value has support in its child, so step 3 never gets stuck (exercise 6.14).</li>
+<li><b>Cycle cutset:</b> a set of variables S whose removal leaves a tree. Australia: remove SA and the rest is a tree. <b>Cutset conditioning:</b> for each consistent assignment to S, prune the neighbours' domains and solve the remaining tree. Time O(d<sup>c</sup> · (n − c)d²), where c = |S|.</li>
+<li><b>Tree decomposition:</b> group variables into overlapping subproblems arranged in a tree; the <b>tree width</b> w (largest subproblem minus one) gives time O(n d<sup>w+1</sup>).</li>
+<li><b>Value symmetry:</b> any permutation of colours in a solution is also a solution (d! symmetric copies). A <b>symmetry-breaking constraint</b> such as NSW &lt; SA &lt; WA (alphabetical colours) removes the duplicates.</li>
+</ul>
+
+<div class="card"><b>Chapter 6 in five lines</b>
+<ol style="margin-top:6px">
+<li>CSP = variables + domains + constraints; a solution is a complete, consistent assignment.</li>
+<li>Propagation: node, arc (AC-3, O(cd³)), path, k-consistency.</li>
+<li>Backtracking + MRV (and degree as tie-breaker) for variables, LCV for values.</li>
+<li>Forward checking prunes neighbours; MAC propagates fully; backjumping goes back to the real cause.</li>
+<li>Tree CSPs take O(nd²); cutset conditioning reduces general graphs to trees; min-conflicts is fast local search.</li>
+</ol></div>
+
+<h2 id="c6-ex">Exercises 6.1–6.7, solved</h2>
+
+<details class="card" open><summary><span class="tag hot">Likely</span>6.1 How many colourings of the Australia map with 3, 4 and 2 colours?</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>3 colours: 18.</b> Start with SA, which touches every other mainland region: 3 choices. The other five mainland regions form a chain WA – NT – Q – NSW – V (each touches the next; V does not touch WA). None can use SA's colour, so each has 2 colours left. WA has 2 choices; then NT must differ from WA (1 choice), Q from NT (1), NSW from Q (1), V from NSW (1). So the mainland has 3 × 2 = 6 colourings. Tasmania has no neighbours: 3 choices. Total 6 × 3 = <b>18</b>.</p>
+<p><b>4 colours: 768.</b> SA: 4 choices. The chain WA – NT – Q – NSW – V must avoid SA's colour, so 3 colours are available: WA has 3, and each next region has 2 (anything except the previous region's colour): 3 × 2 × 2 × 2 × 2 = 48. Mainland 4 × 48 = 192. Tasmania 4. Total 192 × 4 = <b>768</b>.</p>
+<p><b>2 colours: 0.</b> WA, NT and SA all touch each other (a triangle), so they need 3 different colours.</p>
+<p>All three counts were checked by brute-force enumeration.</p></details></details>
+
+<details class="card"><summary>6.2 k non-attacking knights on an n × n board</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a) Variables:</b> X₁, …, X<sub>k</sub>, one per knight, giving its square. <b>(b) Values:</b> the n² squares, written (row, column). <b>(c) Constraints:</b> for every pair of knights i, j: Xᵢ ≠ Xⱼ (different squares) and the two squares are not a knight's move apart: not (|rᵢ − rⱼ| = 1 and |cᵢ − cⱼ| = 2) and not (|rᵢ − rⱼ| = 2 and |cᵢ − cⱼ| = 1). Every pair of variables is constrained, so the graph is complete. (An alternative: one Boolean variable per square, "knight here?", with a binary constraint between any two squares a knight's move apart and a global constraint that exactly k are true.)</p>
+<p><b>(d) Local search for the maximum.</b> State: any set of knights on the board. ACTIONS(s): add a knight on an empty square, remove a knight, or move a knight to an empty square. RESULT applies the change. Objective function: (number of knights) − (a large penalty) × (number of attacking pairs), to maximise. Alternatively, use min-conflicts to solve the k-knight CSP; when it succeeds, increase k by one and repeat; the last k solved is the answer.</p></details></details>
+
+<details class="card"><summary>6.3 Constructing crossword puzzles</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a) As search.</b> Initial state: the empty grid. Action: write a dictionary word into an empty slot (a horizontal or vertical run of blank squares) where it fits the letters already there. Goal test: every square filled and every run spells a word. Path cost: irrelevant (every solution has the same depth). Use <b>depth-first search</b> (backtracking), since all solutions lie at the same known depth and DFS needs little memory. Heuristic for choosing which slot to fill: the most constrained slot first (the one with fewest fitting words). <b>Word at a time is better:</b> filling one letter at a time creates many partial states that can never become words, while each word move is checked against the dictionary at once.</p>
+<p><b>(b) As a CSP.</b> <b>Variables = word slots</b>, domain = dictionary words of the right length, constraints: where two slots cross, they must have the same letter at the crossing square (binary constraints), and optionally all words different. With <b>letters</b> as variables (domain a–z), each constraint says the letters of a whole run form a word: n-ary constraints that are much harder to propagate. Words are the better choice.</p>
+<p><b>Which is better?</b> The CSP formulation, because general methods (MRV, forward checking, arc consistency) apply without extra work and prune strongly.</p></details></details>
+
+<details class="card"><summary>6.4 Floor-planning, class scheduling, Hamiltonian tour as CSPs</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a) Rectilinear floor-planning.</b> For each small rectangle i (width wᵢ, height hᵢ) a variable Pᵢ = (xᵢ, yᵢ), its lower-left corner. Domain: all grid positions where it fits inside the big rectangle (W × H): 0 ≤ xᵢ ≤ W − wᵢ, 0 ≤ yᵢ ≤ H − hᵢ. Constraint for each pair i, j (no overlap): xᵢ + wᵢ ≤ xⱼ or xⱼ + wⱼ ≤ xᵢ or yᵢ + hᵢ ≤ yⱼ or yⱼ + hⱼ ≤ yᵢ. (If rotation is allowed, add an orientation variable.)</p>
+<p><b>(b) Class scheduling.</b> For each class c three variables: Time<sub>c</sub> (domain: time slots), Room<sub>c</sub> (domain: classrooms), Prof<sub>c</sub> (domain: professors who can teach c, which is a unary constraint built into the domain). Constraints for each pair of classes c ≠ d: if Time<sub>c</sub> = Time<sub>d</sub> then Room<sub>c</sub> ≠ Room<sub>d</sub> and Prof<sub>c</sub> ≠ Prof<sub>d</sub>.</p>
+<p><b>(c) Hamiltonian tour.</b> Variables X₁, …, Xₙ, where Xᵢ is the city visited at step i. Domain: the n cities. Constraints: Alldiff(X₁, …, Xₙ) (no city repeated, so every city visited once), and for each i, Xᵢ and Xᵢ₊₁ are joined by a road (plus Xₙ and X₁, if the tour must return to the start).</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>6.5 Solve TWO + TWO = FOUR with backtracking, forward checking, MRV and LCV</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>Set-up.</b> Letters F, T, U, W, R, O ∈ {0..9}, all different, F ≠ 0, T ≠ 0. Carries C₁, C₂, C₃ ∈ {0,1}. Column by column, right to left:</p>
+<div class="eq">ones:      O + O = R + 10·C1
+tens:      C1 + W + W = U + 10·C2
+hundreds:  C2 + T + T = O + 10·C3
+thousands: C3 = F</div>
+<ol>
+<li><b>MRV picks C₃</b> (domain size 2, tied with the other carries; the degree heuristic and the F link favour it). C₃ = F and F ≠ 0, so C₃ = 0 is impossible: <b>C₃ = 1</b>.</li>
+<li>Forward checking: F's domain shrinks to {1}. <b>F = 1</b>. Remove 1 from every other letter's domain (Alldiff).</li>
+<li><b>Choose C₂</b> (2 values). LCV: C₂ = 0 or 1 leave similar options; try <b>C₂ = 0</b>. Forward checking on the hundreds column: 2T = O + 10, so T ≥ 5 and O = 2T − 10 is even: O ∈ {0, 2, 4, 6, 8}, T ∈ {5, 6, 7, 8, 9}.</li>
+<li><b>Choose C₁</b>, try <b>C₁ = 0</b>. Ones column: R = 2O, which must be less than 10, so O ≤ 4. O = 0 would give R = 0 = O (not allowed). So O ∈ {2, 4}. Tens column: U = 2W, so W ≤ 4.</li>
+<li><b>MRV picks O</b> (only 2 values). Try <b>O = 2</b>: forward checking forces R = 4 and T = 6. Now W ∈ {0, 3} (≤ 4, not 1, 2 or 4). W = 0 gives U = 0 = W (clash); W = 3 gives U = 6 = T (clash). W's domain empties, so <b>backtrack</b>.</li>
+<li>Try <b>O = 4</b>: R = 8, T = 7. W ∈ {0, 3}, avoiding 1, 4, 7, 8. W = 0 gives U = 0 (clash). <b>W = 3</b> gives <b>U = 6</b>, which is free.</li>
+</ol>
+<div class="eq">T = 7, W = 3, O = 4, F = 1, U = 6, R = 8
+   7 3 4
+ + 7 3 4
+ ───────
+ 1 4 6 8      ✓</div>
+<p>(This puzzle has 7 solutions in total, e.g. 938 + 938 = 1876 and 836 + 836 = 1672. Any one is a full answer; the marks are for showing MRV, forward checking and backtracking.)</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>6.6 Turning a ternary constraint into binary ones</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>A + B = C.</b> Add an auxiliary variable Y whose domain is all pairs (a, b) with a ∈ D<sub>A</sub>, b ∈ D<sub>B</sub> and a + b ∈ D<sub>C</sub>. Then three binary constraints:</p>
+<div class="eq">between Y and A:  A = first(Y)
+between Y and B:  B = second(Y)
+between Y and C:  C = first(Y) + second(Y)</div>
+<p>Any assignment satisfying all three satisfies A + B = C, and the reverse, so the CSPs are equivalent. (One can also let Y range over triples (a, b, c) with a + b = c and use C = third(Y).)</p>
+<p><b>More than three variables.</b> For a constraint on X₁, …, X<sub>k</sub>, make Y range over every k-tuple (x₁, …, x<sub>k</sub>) that satisfies the constraint, and add k binary constraints "Xᵢ = the i-th element of Y". The same argument works for any k.</p>
+<p><b>Unary constraints.</b> Delete from the variable's domain every value that violates it (e.g. SA ≠ green: remove green from D<sub>SA</sub>), then drop the constraint. So every CSP can be turned into one with only binary constraints.</p></details></details>
+
+<details class="card"><summary>6.7 The zebra puzzle: representations and answer</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>Representation 1 (best): one variable per attribute value, domain = house number.</b> 25 variables: Red, Green, Ivory, Yellow, Blue; English, Spanish, Norwegian, Ukrainian, Japanese; Hershey, KitKat, Smarties, Snickers, MilkyWay; Coffee, Tea, Milk, OJ, Water; Dog, Snails, Fox, Horse, Zebra. Each has domain {1, 2, 3, 4, 5}. Constraints: Alldiff within each group of five; then the clues become short constraints:</p>
+<div class="eq">English = Red          Spanish = Dog          Norwegian = 1
+Green = Ivory + 1      |Hershey − Fox| = 1    KitKat = Yellow
+|Norwegian − Blue| = 1 Smarties = Snails      Snickers = OJ
+Ukrainian = Tea        Japanese = MilkyWay    |KitKat − Horse| = 1
+Coffee = Green         Milk = 3</div>
+<p><b>Representation 2: one variable per house per attribute type</b> (House1Colour, House1Nation, …, 25 variables), domain = the five values of that type. The clue "English lives in the red house" then becomes a constraint over many variables: for every i, Houseᵢ Nation = English ⇔ Houseᵢ Colour = Red. Clumsier.</p>
+<p><b>Representation 3: one variable per house</b>, domain = 5-tuples (colour, nationality, candy, drink, pet): 5⁵ = 3,125 values per variable. Few variables but huge domains and awkward constraints.</p>
+<p><b>Why prefer representation 1:</b> each clue is a simple unary or binary constraint, positions make "next to" and "right of" easy to state as arithmetic, domains are small, and the standard heuristics (MRV, forward checking, arc consistency) work directly. Unary clues (Norwegian = 1, Milk = 3) can be applied at once by node consistency.</p>
+<p><b>Answer:</b> the <b>Japanese</b> owns the zebra and lives in <b>house 5</b>; the <b>Norwegian</b> drinks water in <b>house 1</b>.</p>
+<div class="tbl"><table>
+<tr><th>House</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>Colour</td><td>yellow</td><td>blue</td><td>red</td><td>ivory</td><td>green</td></tr>
+<tr><td>Nation</td><td>Norwegian</td><td>Ukrainian</td><td>English</td><td>Spanish</td><td>Japanese</td></tr>
+<tr><td>Candy</td><td>Kit Kat</td><td>Hershey</td><td>Smarties</td><td>Snickers</td><td>Milky Way</td></tr>
+<tr><td>Drink</td><td>water</td><td>tea</td><td>milk</td><td>orange juice</td><td>coffee</td></tr>
+<tr><td>Pet</td><td>fox</td><td>horse</td><td>snails</td><td>dog</td><td>zebra</td></tr>
+</table></div>
+<p>This was checked by a program that searched every possibility; it is the only solution.</p></details></details>
+</section>
+<section class="view" id="v-ch7" hidden><h2>Chapter 7: Logical agents</h2>
+<p class="lede">Story example: an explorer in a dark cave who can't see the dangers, only feel clues, and must <i>reason</i> about where it is safe to step. This is the wumpus world, the example the whole chapter uses.</p>
+<div class="jump"><a href="#c7-kb">Knowledge-based agents</a><a href="#c7-wumpus">Wumpus world</a><a href="#c7-logic">Models and entailment</a><a href="#c7-pl">Propositional logic</a><a href="#c7-eq">Equivalence, validity</a><a href="#c7-rules">Inference rules</a><a href="#c7-res">Resolution and CNF</a><a href="#c7-horn">Horn clauses and chaining</a><a href="#c7-dpll">DPLL and WalkSAT</a><a href="#c7-agents">Logical agents over time</a><a href="#c7-asg">Assignment 7.4–7.6</a><a href="#c7-ex">Exercises 7.12–7.22</a></div>
+
+<div class="ctx">
+<b>Before you start: what logic is, from zero</b>
+<p><b>A proposition</b> is a statement that is either true or false: "there is a pit in square [2,2]". In propositional logic each such statement gets a short name, a <b>symbol</b>, like P₂,₂. Symbols are combined with five connectives:</p>
+<div class="tbl"><table>
+<tr><th>Symbol</th><th>Name</th><th>Read as</th><th>True when</th></tr>
+<tr><td>¬P</td><td>negation</td><td>not P</td><td>P is false</td></tr>
+<tr><td>P ∧ Q</td><td>conjunction</td><td>P and Q</td><td>both are true</td></tr>
+<tr><td>P ∨ Q</td><td>disjunction</td><td>P or Q (or both)</td><td>at least one is true</td></tr>
+<tr><td>P ⇒ Q</td><td>implication</td><td>if P then Q</td><td>always, <b>except</b> when P is true and Q is false</td></tr>
+<tr><td>P ⇔ Q</td><td>biconditional</td><td>P if and only if Q</td><td>P and Q have the same value</td></tr>
+</table></div>
+<p><b>The implication trap:</b> P ⇒ Q is <i>true</i> whenever P is false. "If it rains, the road is wet" isn't broken on a dry day. So P ⇒ Q is the same as ¬P ∨ Q.</p>
+<p><b>A truth assignment</b> gives every symbol true or false. With n symbols there are 2ⁿ assignments (3 symbols give 8). The book calls each assignment a <b>model</b>, a "possible world".</p>
+<p><b>Sets.</b> M(α) means "the set of models in which sentence α is true". A ⊆ B means "every member of A is also in B". The empty set ∅ is a subset of every set.</p>
+<p><b>Literal and clause.</b> A literal is a symbol or its negation (P or ¬P). A clause is literals joined by ∨, such as (¬A ∨ B ∨ E).</p>
+</div>
+
+<h3 id="c7-kb">1. Knowledge-based agents</h3>
+<p>Earlier agents chose actions with fixed rules or search. A <b>knowledge-based agent</b> keeps a <b>knowledge base (KB)</b>: a set of <b>sentences</b> in a <b>knowledge representation language</b> stating what it knows. Two operations: <b>TELL</b> adds a sentence (a new percept, a fact), and <b>ASK</b> queries what follows. Answering an ASK uses <b>inference</b>: deriving new sentences from old ones. Sentences given at the start, not derived, are <b>axioms</b>.</p>
+<p>Each step: TELL the KB what was perceived, ASK it what action to take, TELL it the action was taken. This is the <b>declarative</b> approach: you tell the agent <i>what</i> is true and it works out what to do. The <b>procedural</b> approach codes the behaviour directly.</p>
+
+<h3 id="c7-wumpus">2. The wumpus world, square by square</h3>
+<p>A 4 × 4 cave. Squares are written <b>[x, y]</b>, where x is the <b>column</b> (left to right) and y is the <b>row</b> (bottom to top). The agent starts at <b>[1,1], bottom-left</b>, facing right.</p>
+<figure class="bookfig"><a href="figs/fig_7_2.png" target="_blank" rel="noopener"><img src="figs/fig_7_2.png" alt="AIMA 3rd edition Figure 7.2" loading="lazy"></a><figcaption><b>Book Figure 7.2:</b> Wumpus world: a breeze is felt next to a pit, a stench next to the wumpus, and glitter in the gold's square.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.2, page 238</span></figcaption></figure>
+<figure class="bookfig"><a href="figs/fig_7_3.png" target="_blank" rel="noopener"><img src="figs/fig_7_3.png" alt="AIMA 3rd edition Figure 7.3" loading="lazy"></a><figcaption><b>Book Figure 7.3:</b> First move: [1,1] has no breeze and no stench, so [1,2] and [2,1] are OK (safe). The agent moves to [2,1] and feels a breeze.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.3, page 239</span></figcaption></figure>
+
+<p>Somewhere is the <b>wumpus</b>, a beast that eats anyone entering its square. Some squares have bottomless <b>pits</b>. One square has <b>gold</b>. The agent can't see; it only gets five <b>percepts</b>, written as a list [Stench, Breeze, Glitter, Bump, Scream]:</p>
+<ul>
+<li><b>Stench</b> in the wumpus's square and the squares directly next to it (not diagonal).</li>
+<li><b>Breeze</b> in squares directly next to a pit.</li>
+<li><b>Glitter</b> in the gold's square.</li>
+<li><b>Bump</b> when walking into a wall.</li>
+<li><b>Scream</b> (heard anywhere) when the wumpus is killed.</li>
+</ul>
+<p><b>PEAS.</b> <b>Performance:</b> +1000 for climbing out with the gold, −1000 for death, −1 per action, −10 for using the single arrow. <b>Environment:</b> the 4 × 4 grid. <b>Actuators:</b> Forward, TurnLeft, TurnRight, Grab, Shoot, Climb. <b>Sensors:</b> the five percepts. The environment is discrete, static, single-agent and deterministic, but <b>partially observable</b> (you only sense your own square), and the agent doesn't know where the dangers are at the start.</p>
+<p><b>The world of Figure 7.2</b> (row 4 at the top, as in the book):</p>
+<div class="grid4" role="img" aria-label="Wumpus world grid">
+<div><b>[1,4]</b>Stench</div><div><b>[2,4]</b></div><div><b>[3,4]</b>Breeze</div><div><b>[4,4]</b>PIT</div>
+<div><b>[1,3]</b>WUMPUS</div><div><b>[2,3]</b>Stench, Breeze, GOLD</div><div><b>[3,3]</b>PIT</div><div><b>[4,3]</b>Breeze</div>
+<div><b>[1,2]</b>Stench</div><div><b>[2,2]</b></div><div><b>[3,2]</b>Breeze</div><div><b>[4,2]</b></div>
+<div><b>[1,1]</b>START</div><div><b>[2,1]</b>Breeze</div><div><b>[3,1]</b>PIT</div><div><b>[4,1]</b>Breeze</div>
+</div>
+<p><b>How the agent reasons (Figures 7.3 and 7.4).</b> Mark squares OK (safe), B (breeze), S (stench), P? (possible pit), W? (possible wumpus).</p>
+<ol>
+<li><b>At [1,1]:</b> percept [None, None, None, None, None]. No breeze means no pit next door; no stench means no wumpus next door. So the neighbours [1,2] and [2,1] are <b>OK</b>.</li>
+<li><b>Move to [2,1]:</b> Breeze. A pit is in a neighbour: [1,1] is known safe, so the pit is in [2,2] or [3,1]. Mark both P?. Too risky to go on, so return to [1,1] and try [1,2].</li>
+<li><b>At [1,2]:</b> Stench, no breeze. The wumpus is next to [1,2]: in [1,3] or [2,2] ([1,1] is safe). But [2,1] had no stench, so the wumpus is not in [2,2] (which is next to [2,1]). So the <b>wumpus is in [1,3]</b>. No breeze at [1,2] means no pit in [2,2] or [1,3]. Combined with step 2, the <b>pit is in [3,1]</b>. And [2,2] is <b>OK</b> (no pit, no wumpus).</li>
+<li><b>Move to [2,2],</b> then on to [2,3], where it senses Glitter: grab the gold.</li>
+</ol>
+<div class="why"><b>The point</b>Each conclusion is <b>guaranteed</b> by the rules and the percepts, not guessed. That guarantee is exactly what the rest of the chapter makes precise: entailment.</div>
+
+<h3 id="c7-logic">3. Logic: syntax, semantics, models and entailment</h3>
+<ul>
+<li><b>Syntax:</b> which sentences are well formed ("x + y = 4" is fine; "x4y+ =" is not).</li>
+<li><b>Semantics:</b> what sentences mean, that is, when each is true in each possible world (model).</li>
+<li><b>m is a model of α</b> (or m satisfies α) if α is true in m. M(α) is the set of all models of α.</li>
+<li><b>Entailment</b> α ⊨ β ("α entails β"): β is true in every model where α is true. In set terms, <b>M(α) ⊆ M(β)</b>. Example: (x = 0) ⊨ (xy = 0).</li>
+</ul>
+<p><b>Entailment in the wumpus world.</b> After [1,1] (nothing) and [2,1] (breeze), consider only whether [1,2], [2,2] and [3,1] contain pits: 2³ = 8 possible worlds. The KB (the rules plus percepts) is true in exactly 3 of them: pits in {[3,1]}, {[2,2]} or {[2,2], [3,1]}. Let α₁ = "no pit in [1,2]". In all 3 KB worlds [1,2] has no pit, so KB ⊨ α₁. But α₂ = "no pit in [2,2]" is false in 2 of the 3, so the KB does <b>not</b> entail α₂: the agent can't conclude [2,2] is safe yet.</p>
+<figure class="bookfig"><a href="figs/fig_7_5.png" target="_blank" rel="noopener"><img src="figs/fig_7_5.png" alt="AIMA 3rd edition Figure 7.5" loading="lazy"></a><figcaption><b>Book Figure 7.5:</b> All 8 possible pit arrangements. The models of the KB (solid line) lie inside the models of α₁ (dotted), so KB ⊨ α₁ ("no pit in [1,2]"). Not so for α₂.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.5, page 241</span></figcaption></figure>
+
+<p>Checking all models like this is <b>model checking</b>. An <b>inference algorithm</b> derives sentences; KB ⊢ᵢ α means "algorithm i derives α from KB". Two properties to know:</p>
+<ul>
+<li><b>Sound</b> (truth-preserving): it only derives sentences that are entailed. Never produces false conclusions.</li>
+<li><b>Complete:</b> it can derive every sentence that is entailed.</li>
+</ul>
+<p><b>Grounding</b> is the link between the KB and the real world: if the agent's sensors and rules match reality, a sound conclusion is true in the real world.</p>
+
+<h3 id="c7-pl">4. Propositional logic: syntax, semantics, and a wumpus knowledge base</h3>
+<p><b>Syntax.</b> Atomic sentences are single symbols (P₁,₂, True, False). Complex sentences are built with ¬, ∧, ∨, ⇒, ⇔ and parentheses. Precedence from highest to lowest: ¬, ∧, ∨, ⇒, ⇔. So ¬A ∧ B ⇒ C means ((¬A) ∧ B) ⇒ C.</p>
+<figure class="bookfig"><a href="figs/fig_7_8.png" target="_blank" rel="noopener"><img src="figs/fig_7_8.png" alt="AIMA 3rd edition Figure 7.8" loading="lazy"></a><figcaption><b>Book Figure 7.8:</b> Learn this by heart: P ⇒ Q is false only when P is true and Q is false. P ⇔ Q is true when both have the same value.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.8, page 246</span></figcaption></figure>
+
+<p><b>Semantics:</b> a model assigns true/false to every symbol, and the truth table in the "Before you start" box gives the value of any complex sentence. Example: in the model P₁,₂ = false, P₂,₂ = false, P₃,₁ = true, the sentence ¬P₁,₂ ∧ (P₂,₂ ∨ P₃,₁) = true ∧ (false ∨ true) = true.</p>
+<p><b>Wumpus symbols.</b> P<sub>x,y</sub>: pit in [x,y]. W<sub>x,y</sub>: wumpus in [x,y]. B<sub>x,y</sub>: breeze in [x,y]. S<sub>x,y</sub>: stench in [x,y]. The knowledge base after visiting [1,1] and [2,1]:</p>
+<div class="eq">R1: ¬P1,1                              no pit in the start square
+R2: B1,1 ⇔ (P1,2 ∨ P2,1)               [1,1] is breezy iff a neighbour has a pit
+R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1)         [2,1] is breezy iff a neighbour has a pit
+R4: ¬B1,1                              percept: no breeze in [1,1]
+R5: B2,1                               percept: breeze in [2,1]</div>
+<p><b>Inference by enumeration</b> (TT-ENTAILS): list every model of the 7 symbols involved (2⁷ = 128), keep those where R1 to R5 are all true, and check α in each. Exactly <b>3 models</b> make the KB true, and P₁,₂ is false in all three, so KB ⊨ ¬P₁,₂. This is sound and complete, but takes O(2ⁿ) time for n symbols. Propositional entailment is co-NP-complete, so every known algorithm is exponential in the worst case.</p>
+
+<h3 id="c7-eq">5. Equivalence, validity and satisfiability</h3>
+<ul>
+<li><b>Logically equivalent</b>, α ≡ β: true in exactly the same models. Equivalently, α ⊨ β and β ⊨ α.</li>
+<li><b>Valid</b> (a <b>tautology</b>): true in <b>all</b> models, e.g. P ∨ ¬P.</li>
+<li><b>Satisfiable:</b> true in <b>at least one</b> model. <b>Unsatisfiable:</b> true in none, e.g. P ∧ ¬P.</li>
+<li><b>Deduction theorem:</b> α ⊨ β if and only if (α ⇒ β) is valid.</li>
+<li><b>Refutation</b> (proof by contradiction): α ⊨ β if and only if (α ∧ ¬β) is unsatisfiable. This is the basis of resolution and of using DPLL for proofs.</li>
+<li>α is valid if and only if ¬α is unsatisfiable. Determining satisfiability is the <b>SAT</b> problem, the first problem proved NP-complete.</li>
+</ul>
+<p><b>Standard equivalences (Figure 7.11)</b>, to know by heart:</p>
+<figure class="bookfig"><a href="figs/fig_7_11.png" target="_blank" rel="noopener"><img src="figs/fig_7_11.png" alt="AIMA 3rd edition Figure 7.11" loading="lazy"></a><figcaption><b>Book Figure 7.11:</b> These equivalences are the tools for CNF conversion: biconditional elimination, implication elimination, De Morgan, and distributivity.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.11, page 249</span></figcaption></figure>
+
+<div class="eq">commutativity     α ∧ β ≡ β ∧ α          α ∨ β ≡ β ∨ α
+associativity     (α ∧ β) ∧ γ ≡ α ∧ (β ∧ γ)          same for ∨
+double negation   ¬(¬α) ≡ α
+contraposition    (α ⇒ β) ≡ (¬β ⇒ ¬α)
+implication elim. (α ⇒ β) ≡ (¬α ∨ β)
+bicond. elim.     (α ⇔ β) ≡ ((α ⇒ β) ∧ (β ⇒ α))
+De Morgan         ¬(α ∧ β) ≡ (¬α ∨ ¬β)          ¬(α ∨ β) ≡ (¬α ∧ ¬β)
+distributivity    α ∧ (β ∨ γ) ≡ (α ∧ β) ∨ (α ∧ γ)
+                  α ∨ (β ∧ γ) ≡ (α ∨ β) ∧ (α ∨ γ)</div>
+
+<h3 id="c7-rules">6. Inference rules and proofs</h3>
+<p>Instead of checking all models, apply <b>inference rules</b> to derive new sentences. Each is written premises above, conclusion below:</p>
+<div class="eq">Modus Ponens:     α ⇒ β,   α          And-Elimination:    α ∧ β
+                  ─────────────                         ──────
+                        β                                 α
+All the equivalences above can be used as rules in both directions.</div>
+<p><b>The book's proof of ¬P₁,₂</b> from R1–R5:</p>
+<div class="eq">R6:  (B1,1 ⇒ (P1,2 ∨ P2,1)) ∧ ((P1,2 ∨ P2,1) ⇒ B1,1)   biconditional elimination on R2
+R7:  (P1,2 ∨ P2,1) ⇒ B1,1                             And-Elimination on R6
+R8:  ¬B1,1 ⇒ ¬(P1,2 ∨ P2,1)                           contraposition of R7
+R9:  ¬(P1,2 ∨ P2,1)                                   Modus Ponens with R8 and R4 (¬B1,1)
+R10: ¬P1,2 ∧ ¬P2,1                                    De Morgan on R9</div>
+<p>A proof can be found by <b>search</b>: the initial state is the KB, actions are rule applications, and the goal is a state containing the sentence to prove. Proofs ignore irrelevant symbols, which can make them much faster than enumerating models. <b>Monotonicity:</b> if KB ⊨ α then KB ∧ β ⊨ α. Adding knowledge never removes a conclusion.</p>
+
+<h3 id="c7-res">7. Resolution and conjunctive normal form (CNF)</h3>
+<p>The rules above are sound but <b>not complete</b>: without biconditional elimination, the proof above fails. <b>Resolution</b> is a single rule that gives a <b>complete</b> procedure when used with refutation.</p>
+<figure class="bookfig"><a href="figs/fig_7_13.png" target="_blank" rel="noopener"><img src="figs/fig_7_13.png" alt="AIMA 3rd edition Figure 7.13" loading="lazy"></a><figcaption><b>Book Figure 7.13:</b> A resolution proof: each arrow joins two clauses into their resolvent. The empty box (□) is the empty clause, a contradiction, so the goal ¬P₁,₂ is proved.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.13, page 255</span></figcaption></figure>
+
+<div class="eq">unit resolution:  (ℓ1 ∨ … ∨ ℓk),   m          where m is the opposite of ℓi
+                  ─────────────────────
+                  (ℓ1 ∨ … ∨ ℓi−1 ∨ ℓi+1 ∨ … ∨ ℓk)
+
+full resolution:  (A ∨ B ∨ C),  (¬B ∨ D)    →    (A ∨ C ∨ D)
+                  remove one complementary pair, OR together what's left
+factoring:        remove duplicate literals:  (A ∨ A) → A</div>
+<p>Why it is sound: in any model, B is either true or false. If B is false, the first clause needs A ∨ C; if B is true, the second needs D. Either way A ∨ C ∨ D holds.</p>
+<p><b>Wumpus example:</b> R13: ¬P₂,₂ and R15: P₁,₁ ∨ P₂,₂ ∨ P₃,₁ resolve to P₁,₁ ∨ P₃,₁. With R1: ¬P₁,₁, that resolves to <b>P₃,₁: there is a pit in [3,1]</b>.</p>
+<p><b>Resolution only works on clauses, so first convert to CNF</b> (a conjunction of clauses). Four steps, shown on R2: B₁,₁ ⇔ (P₁,₂ ∨ P₂,₁):</p>
+<div class="eq">1. eliminate ⇔:  α ⇔ β  →  (α ⇒ β) ∧ (β ⇒ α)
+   (B1,1 ⇒ (P1,2 ∨ P2,1)) ∧ ((P1,2 ∨ P2,1) ⇒ B1,1)
+2. eliminate ⇒:  α ⇒ β  →  ¬α ∨ β
+   (¬B1,1 ∨ P1,2 ∨ P2,1) ∧ (¬(P1,2 ∨ P2,1) ∨ B1,1)
+3. move ¬ inwards (De Morgan, double negation) until ¬ sits only on symbols
+   (¬B1,1 ∨ P1,2 ∨ P2,1) ∧ ((¬P1,2 ∧ ¬P2,1) ∨ B1,1)
+4. distribute ∨ over ∧
+   (¬B1,1 ∨ P1,2 ∨ P2,1) ∧ (¬P1,2 ∨ B1,1) ∧ (¬P2,1 ∨ B1,1)      ← CNF: 3 clauses</div>
+<p><b>The resolution algorithm</b> (PL-RESOLUTION), to show KB ⊨ α:</p>
+<ol>
+<li>Convert KB ∧ ¬α to CNF.</li>
+<li>Repeatedly resolve pairs of clauses and add any new clauses.</li>
+<li>If the <b>empty clause</b> appears (from resolving P with ¬P), KB ∧ ¬α is unsatisfiable, so <b>KB ⊨ α</b>. If nothing new can be added, KB does not entail α.</li>
+</ol>
+<div class="eq">example: KB = R2 ∧ R4,  α = ¬P1,2.  Add ¬α = P1,2.
+clauses: (¬B1,1 ∨ P1,2 ∨ P2,1), (¬P1,2 ∨ B1,1), (¬P2,1 ∨ B1,1), ¬B1,1, P1,2
+(¬P1,2 ∨ B1,1) with P1,2      → B1,1
+B1,1 with ¬B1,1               → empty clause   ⇒ KB ⊨ ¬P1,2</div>
+<p>The empty clause means False: a disjunction with nothing in it can't be true. <b>Ground resolution theorem:</b> if a set of clauses is unsatisfiable, its resolution closure contains the empty clause. That is why resolution is complete.</p>
+
+<h3 id="c7-horn">8. Horn clauses, forward chaining and backward chaining</h3>
+<ul>
+<li><b>Definite clause:</b> exactly one positive literal, e.g. ¬L ∨ ¬B ∨ P, which is the same as (L ∧ B) ⇒ P. The positive literal is the <b>head</b>, the negated ones form the <b>body</b>. A single positive literal such as L is a <b>fact</b>.</li>
+<li><b>Horn clause:</b> <b>at most</b> one positive literal. A clause with none, e.g. ¬W₁,₁ ∨ ¬W₁,₂, is a <b>goal clause</b>, and it equals (W₁,₁ ∧ W₁,₂) ⇒ False.</li>
+<li>Why they matter: real-world rules are often of this form, they read naturally as if-then rules, and inference with them takes <b>linear time</b> in the size of the KB.</li>
+</ul>
+<p><b>Forward chaining</b> (data-driven): start from known facts, fire any rule whose body is all known, add its head, and repeat until the query appears or nothing new can be added. Example KB (Figure 7.16):</p>
+<figure class="bookfig"><a href="figs/fig_7_16.png" target="_blank" rel="noopener"><img src="figs/fig_7_16.png" alt="AIMA 3rd edition Figure 7.16" loading="lazy"></a><figcaption><b>Book Figure 7.16:</b> A Horn KB and its AND–OR graph. Forward chaining fires a rule (the arc joining its premises) once all its premises are known to be true.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.16, page 259</span></figcaption></figure>
+
+<div class="eq">P ⇒ Q      L ∧ M ⇒ P      B ∧ L ⇒ M      A ∧ P ⇒ L      A ∧ B ⇒ L      A      B
+facts A, B  → A ∧ B ⇒ L fires: L
+L, B        → B ∧ L ⇒ M fires: M
+L, M        → L ∧ M ⇒ P fires: P
+P           → P ⇒ Q fires: Q      query Q proved</div>
+<p>Forward chaining is sound and complete for definite clauses; it reaches a <b>fixed point</b> where no new facts appear.</p>
+<p><b>Backward chaining</b> (goal-directed): start from the query and work back. To prove Q, find a rule with head Q (P ⇒ Q), then prove its body P, and so on until reaching known facts. It touches only relevant facts, so it often does much less work. Forward chaining suits building up a picture from percepts; backward chaining suits answering a specific question ("what should I do now?").</p>
+
+<h3 id="c7-dpll">9. Model checking that works in practice: DPLL and WalkSAT</h3>
+<p><b>DPLL</b> (Davis, Putnam, Logemann, Loveland) checks <b>satisfiability</b> of a CNF sentence by depth-first search over assignments, made fast by three tricks:</p>
+<figure class="bookfig"><a href="figs/fig_7_17.png" target="_blank" rel="noopener"><img src="figs/fig_7_17.png" alt="AIMA 3rd edition Figure 7.17" loading="lazy"></a><figcaption><b>Book Figure 7.17:</b> DPLL = backtracking + early termination + pure symbols + unit clauses. It tries pure symbols first, then unit clauses, and only then branches.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.17, page 261</span></figcaption></figure>
+<figure class="bookfig"><a href="figs/fig_7_18.png" target="_blank" rel="noopener"><img src="figs/fig_7_18.png" alt="AIMA 3rd edition Figure 7.18" loading="lazy"></a><figcaption><b>Book Figure 7.18:</b> WalkSAT: pick an unsatisfied clause. With probability p flip a random symbol in it, otherwise flip the symbol that satisfies the most clauses.<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 7.18, page 263</span></figcaption></figure>
+
+<ol>
+<li><b>Early termination:</b> a clause is true as soon as one literal is true; the sentence is false as soon as one clause has all literals false. So partial assignments can be judged early.</li>
+<li><b>Pure symbol heuristic:</b> a symbol that appears with the same sign in every remaining clause (only A, never ¬A) can be set to make those literals true; it can never hurt. Clauses already satisfied are ignored when checking purity.</li>
+<li><b>Unit clause heuristic:</b> a clause with only one unassigned literal left (the others false) forces that literal to be true. Chaining these is <b>unit propagation</b>.</li>
+</ol>
+<p>Only if none apply does DPLL pick a symbol and try true, then false. Further practical tricks: component analysis (solve independent groups of clauses separately), variable and value ordering, intelligent backtracking, restarts, and clever indexing. To prove KB ⊨ α with DPLL, run it on KB ∧ ¬α: "unsatisfiable" means α is entailed. That's the sample paper's Q3(c).</p>
+<p><b>WalkSAT</b> is a local search for satisfiability. Start with a random assignment; repeatedly pick a clause that is false and flip one of its symbols, either a random one (probability p) or the one whose flip makes the most clauses true. It is fast at finding solutions, but if it finds none it can't prove there is none (it is not complete). It is good for satisfiable problems, useless for proving entailment.</p>
+<p><b>Random SAT.</b> For random 3-CNF with n symbols and m clauses, the chance of being satisfiable drops sharply around m/n ≈ 4.26 (the satisfiability threshold). Problems near that ratio are the hardest.</p>
+
+<h3 id="c7-agents">10. Agents based on propositional logic: handling time</h3>
+<p>Percepts change over time, so the agent uses <b>fluents</b>: symbols with a time index, like L<sup>t</sup><sub>1,1</sub> (agent in [1,1] at time t) or FacingEast<sup>t</sup>. Facts that never change (pit locations) need no index.</p>
+<ul>
+<li><b>Effect axioms</b> say what an action changes: L<sup>0</sup><sub>1,1</sub> ∧ FacingEast<sup>0</sup> ∧ Forward<sup>0</sup> ⇒ (L<sup>1</sup><sub>2,1</sub> ∧ ¬L<sup>1</sup><sub>1,1</sub>).</li>
+<li>The <b>frame problem:</b> effect axioms don't say what stays the same (does the agent still have the arrow after moving?). Writing a "nothing else changes" axiom for every action and fluent would be huge.</li>
+<li><b>Successor-state axioms</b> solve it: for each fluent, F<sup>t+1</sup> ⇔ ActionCausesF<sup>t</sup> ∨ (F<sup>t</sup> ∧ ¬ActionCausesNotF<sup>t</sup>). Example: HaveArrow<sup>t+1</sup> ⇔ (HaveArrow<sup>t</sup> ∧ ¬Shoot<sup>t</sup>).</li>
+<li>A <b>hybrid agent</b> combines logical inference (which squares are safe) with search (A* to plan a route through safe squares). <b>SATPlan</b> encodes planning as satisfiability: the initial state, the goal at time T and the axioms, solved by a SAT solver for T = 0, 1, 2, … until satisfiable.</li>
+</ul>
+
+<div class="card"><b>Chapter 7 in six lines</b>
+<ol style="margin-top:6px">
+<li>KB ⊨ α means α is true in every model where KB is true: M(KB) ⊆ M(α).</li>
+<li>Sound means only entailed sentences are derived; complete means every entailed sentence can be derived.</li>
+<li>Valid = true in all models; satisfiable = true in at least one; α ⊨ β iff α ∧ ¬β is unsatisfiable.</li>
+<li>CNF in four steps: remove ⇔, remove ⇒, push ¬ inwards, distribute ∨ over ∧.</li>
+<li>Resolution plus refutation is complete: derive the empty clause from KB ∧ ¬α.</li>
+<li>Horn clauses allow linear-time forward and backward chaining; DPLL (pure symbols, unit clauses, early termination) is complete SAT search; WalkSAT is fast local search but incomplete.</li>
+</ol></div>
+
+<h2 id="c7-asg">Your assignment, exercises 7.4–7.6: what it trained</h2>
+<p>Your teacher's assignment used one tool throughout: <b>α ⊨ β if and only if M(α) ⊆ M(β)</b>, together with "find a counterexample model". The patterns to reuse:</p>
+<ul>
+<li><b>False ⊨ anything</b>, because M(False) = ∅ ⊆ everything. True ⊨ α only if α is valid.</li>
+<li>To show an entailment <b>fails</b>, give one model where the left side is true and the right side false (7.4(d): A = B = False makes A ⇔ B true but A ∨ B false).</li>
+<li>To show it <b>holds</b>, rewrite both sides in CNF and compare (7.4(f)), or use And-Elimination (7.4(h)).</li>
+<li>Counting models (7.4(l)): (A ⇔ B) ⇔ C and A ⇔ B each have 4 models out of 8.</li>
+<li>Deduction theorem (7.5(c)) and refutation (7.5(e)) are the two facts that turn entailment into validity or unsatisfiability checks.</li>
+<li>7.6(c): α ⊨ (β ∨ γ) does <b>not</b> mean α ⊨ β or α ⊨ γ. Counterexample: α = A ∨ B, β = A, γ = B.</li>
+</ul>
+
+<h2 id="c7-ex">Exercises 7.12–7.22, solved</h2>
+
+<details class="card" open><summary><span class="tag hot">Likely</span>7.12 Use resolution to prove ¬A ∧ ¬B from the clauses of 7.20</summary>
+<details class="sol"><summary>Solution</summary>
+<p>First the clauses of 7.20 (converted in that exercise):</p>
+<div class="eq">C1: ¬A ∨ B ∨ E      C2: ¬B ∨ A      C3: ¬E ∨ A      C4: ¬E ∨ D
+C5: ¬C ∨ ¬F ∨ ¬B    C6: ¬E ∨ B      C7: ¬B ∨ F      C8: ¬B ∨ C</div>
+<p>Refutation: add the negated goal ¬(¬A ∧ ¬B) ≡ <b>A ∨ B</b>, as C9.</p>
+<div class="eq">C10: ¬F ∨ ¬B        resolve C5 with C8 on C      (¬C ∨ ¬F ∨ ¬B, ¬B ∨ C)
+C11: ¬B             resolve C10 with C7 on F     (¬F ∨ ¬B, ¬B ∨ F → ¬B ∨ ¬B → ¬B)
+C12: ¬E             resolve C6 with C11 on B     (¬E ∨ B, ¬B)
+C13: ¬A ∨ E         resolve C1 with C11 on B     (¬A ∨ B ∨ E, ¬B)
+C14: ¬A             resolve C13 with C12 on E
+C15: A              resolve C9 with C11 on B     (A ∨ B, ¬B)
+C16: empty clause   resolve C15 with C14 on A</div>
+<p>The empty clause shows KB ∧ ¬(¬A ∧ ¬B) is unsatisfiable, so <b>KB ⊨ ¬A ∧ ¬B</b>. In words: B would force both C and F (C7, C8), but C ∧ F forbids B (C5), so B is false; then A ⇔ (B ∨ E) with E ⇒ B makes A false too.</p></details></details>
+
+<details class="card"><summary>7.13 Clauses and implications (implicative normal form)</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> (¬P₁ ∨ … ∨ ¬Pₘ ∨ Q) ≡ (¬(P₁ ∧ … ∧ Pₘ) ∨ Q), by De Morgan, ≡ ((P₁ ∧ … ∧ Pₘ) ⇒ Q), by implication elimination read backwards.</p>
+<p><b>(b)</b> Any clause has some negative literals ¬P₁ … ¬Pₘ and some positive literals Q₁ … Qₙ. Group them: (¬P₁ ∨ … ∨ ¬Pₘ) ∨ (Q₁ ∨ … ∨ Qₙ) ≡ ¬(P₁ ∧ … ∧ Pₘ) ∨ (Q₁ ∨ … ∨ Qₙ) ≡ (P₁ ∧ … ∧ Pₘ) ⇒ (Q₁ ∨ … ∨ Qₙ). If m = 0 the left side is True; if n = 0 the right side is False.</p>
+<p><b>(c)</b> Resolution in implicative form: if one sentence has R on the <b>right</b> and another has R on the <b>left</b>, combine them:</p>
+<div class="eq">P1 ∧ … ∧ Pm ⇒ R ∨ Q1 ∨ … ∨ Qn          S1 ∧ … ∧ Sk ∧ R ⇒ T1 ∨ … ∨ Tl
+─────────────────────────────────────────────────────────────────
+P1 ∧ … ∧ Pm ∧ S1 ∧ … ∧ Sk  ⇒  Q1 ∨ … ∨ Qn ∨ T1 ∨ … ∨ Tl</div></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>7.14 Radical, electable, conservative</summary>
+<details class="sol"><summary>Solution</summary>
+<p>The assertion: <i>if</i> someone is radical, then (they are electable exactly when they are conservative). It says nothing about non-radicals. So the intended meaning is <b>R ⇒ (E ⇔ C)</b>.</p>
+<p><b>(a)</b> (i) (R ∧ E) ⇔ C: <b>incorrect</b>. For a non-radical (R false) it forces C false, a claim about non-radicals that wasn't made. Counterexample: R = F, C = T makes it false, though the original is true. (ii) R ⇒ (E ⇔ C): <b>correct</b>. (iii) R ⇒ ((C ⇒ E) ∨ ¬E) = R ⇒ (¬C ∨ E ∨ ¬E): the part E ∨ ¬E is always true, so the whole sentence is <b>valid</b> (always true), and it says nothing. <b>Incorrect</b>.</p>
+<p><b>(b) Horn form</b> (each clause has at most one positive literal):</p>
+<div class="eq">(i)   (R ∧ E) ⇔ C  →  (¬R ∨ ¬E ∨ C) ∧ (¬C ∨ R) ∧ (¬C ∨ E)        each clause ≤ 1 positive → Horn
+(ii)  R ⇒ (E ⇔ C)  →  (¬R ∨ ¬E ∨ C) ∧ (¬R ∨ ¬C ∨ E)              each clause ≤ 1 positive → Horn
+(iii) valid, ≡ True → the empty set of clauses → trivially Horn</div>
+<p>So all three can be written in Horn form.</p></details></details>
+
+<details class="card"><summary>7.15 SAT problems as CSPs</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> Variables X₁ … X₅ with domain {true, false}; each clause (¬Xᵢ ∨ Xᵢ₊₁) is a binary constraint between Xᵢ and Xᵢ₊₁. The constraint graph is a <b>chain</b>: X₁ — X₂ — X₃ — X₄ — X₅.</p>
+<p><b>(b)</b> Each clause says "if Xᵢ is true then Xᵢ₊₁ is true". So once a variable is true, all later ones are true: solutions look like F…F T…T. The switch point can be before X₁, between any two variables, or after Xₙ, giving <b>n + 1 solutions</b>.</p>
+<p><b>(c)</b> With false tried first, backtracking walks down the all-false path; at each level, setting Xᵢ = true forces the rest true. Each wrong choice (Xᵢ true then Xᵢ₊₁ false) fails immediately and backtracks. About n nodes are visited per solution, and there are n + 1 solutions, so the time is <b>O(n²)</b>.</p>
+<p><b>(d)</b> The two facts are related but distinct. This particular SAT problem is both Horn (each clause has one positive literal) and tree-structured (a chain), so both results apply. But Horn form restricts the <b>shape of clauses</b> (any number of variables per clause, any graph), while the tree-CSP result restricts the <b>shape of the constraint graph</b> (any binary constraint). Neither implies the other. They are two different sufficient conditions for tractability.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>7.16 Every nonempty clause is satisfiable; five 3-SAT clauses always are</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>Single clause:</b> a nonempty clause is a disjunction of literals. Pick any one literal and make it true (set P true if the literal is P, false if it is ¬P). The clause is then true, so it is satisfiable. Only the empty clause is unsatisfiable.</p>
+<p><b>Five 3-SAT clauses:</b> a clause with three distinct variables is false only when all three of its literals are false, which is 1 of the 8 combinations of those three variables. So each clause rules out exactly 1/8 of all assignments. Five clauses rule out at most 5/8 of the assignments, which is less than all of them, so at least 3/8 remain, each satisfying all five. <b>Satisfiable.</b></p>
+<p><b>Smallest unsatisfiable set:</b> you need to rule out all 8 combinations, so at least <b>8 clauses</b>. Construction: take all 8 sign patterns over the same three variables:</p>
+<div class="eq">(A ∨ B ∨ C) (A ∨ B ∨ ¬C) (A ∨ ¬B ∨ C) (A ∨ ¬B ∨ ¬C)
+(¬A ∨ B ∨ C) (¬A ∨ B ∨ ¬C) (¬A ∨ ¬B ∨ C) (¬A ∨ ¬B ∨ ¬C)</div>
+<p>Every assignment of A, B, C makes exactly one of these false, so no assignment satisfies them all.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>7.17 2-CNF and resolution</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> Clauses: C1 (A ∨ B), C2 (¬A ∨ C), C3 (¬B ∨ D), C4 (¬C ∨ G), C5 (¬D ∨ G). Negated goal: C6 ¬G.</p>
+<div class="eq">C7:  B ∨ C       C1 with C2 on A
+C8:  C ∨ D       C7 with C3 on B
+C9:  D ∨ G       C8 with C4 on C
+C10: G           C9 with C5 on D   (G ∨ G → G)
+C11: empty       C10 with C6        ⇒ the sentence entails G</div>
+<p><b>(b)</b> A 2-literal clause is a choice of two different literals from the 2n available (each symbol P or ¬P): C(2n, 2) = 2n² − n choices. The n clauses of the form P ∨ ¬P are tautologies and all equivalent to True, so there are about 2n² − 2n + 1 semantically distinct clauses (2n more if a repeated literal like P ∨ P ≡ P is allowed). Either way it is <b>O(n²)</b>.</p>
+<p><b>(c)</b> Resolving two clauses with at most 2 literals each gives a clause with at most 2 literals. So resolution can only ever create clauses from the O(n²) possible ones in (b). Each round adds at least one new clause or stops, so there are at most O(n²) rounds, each comparing O(n²) × O(n²) pairs. The total is polynomial (O(n⁶) at worst, much less with care).</p>
+<p><b>(d)</b> For 3-CNF, resolving two 3-literal clauses can give a 4-literal clause, then 5, and so on. Clauses can grow up to n literals, and the number of possible clauses becomes exponential (3ⁿ), so the bound in (c) disappears.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>7.18 [(Food ⇒ Party) ∨ (Drinks ⇒ Party)] ⇒ [(Food ∧ Drinks) ⇒ Party]</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a) Enumeration.</b> The main implication can only be false when the right side is false, which needs Food = T, Drinks = T, Party = F. In that row the left side is (T ⇒ F) ∨ (T ⇒ F) = F ∨ F = F, so the implication is F ⇒ F = T. In every other row the right side is true. The sentence is true in all 8 models: it is <b>valid</b>.</p>
+<p><b>(b) CNF of each side.</b></p>
+<div class="eq">left:  (Food ⇒ Party) ∨ (Drinks ⇒ Party)
+       = (¬Food ∨ Party) ∨ (¬Drinks ∨ Party)        implication elimination
+       = ¬Food ∨ ¬Drinks ∨ Party                    associativity, factoring
+right: (Food ∧ Drinks) ⇒ Party
+       = ¬(Food ∧ Drinks) ∨ Party                   implication elimination
+       = ¬Food ∨ ¬Drinks ∨ Party                    De Morgan</div>
+<p>Both sides are the same clause, so the sentence is X ⇒ X, which is always true. This confirms validity.</p>
+<p><b>(c) Resolution.</b> To prove a sentence valid, show its negation is unsatisfiable. ¬(L ⇒ R) ≡ L ∧ ¬R. L gives the clause (¬Food ∨ ¬Drinks ∨ Party). ¬R = ¬(¬Food ∨ ¬Drinks ∨ Party) gives three unit clauses: Food, Drinks, ¬Party.</p>
+<div class="eq">(¬Food ∨ ¬Drinks ∨ Party) with Food     → ¬Drinks ∨ Party
+with Drinks                              → Party
+with ¬Party                              → empty clause   ⇒ the original sentence is valid</div></details></details>
+
+<details class="card"><summary>7.19 Disjunctive normal form (DNF)</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>(a)</b> A sentence is true in some set of models. Each model can be written as a conjunction of literals, one per symbol (e.g. A ∧ ¬B ∧ C). The sentence is true exactly when the actual world is one of its models, so it is equivalent to the disjunction of those conjunctions, which is DNF. (An unsatisfiable sentence is the empty disjunction, False.)</p>
+<p><b>(b)</b> Same steps as CNF conversion, but distribute the other way: eliminate ⇔ and ⇒, move ¬ inwards, then distribute <b>∧ over ∨</b>: α ∧ (β ∨ γ) → (α ∧ β) ∨ (α ∧ γ).</p>
+<p><b>(c)</b> A DNF sentence is satisfiable if and only if at least one of its terms contains no complementary pair (P and ¬P). Scan the terms; for the first consistent term, set its literals true (other symbols arbitrary) and return that assignment. If every term has a complementary pair, report unsatisfiable. This takes linear time.</p>
+<p><b>(d)</b> A ⇒ B, B ⇒ C, C ⇒ ¬A becomes (¬A ∨ B) ∧ (¬B ∨ C) ∧ (¬C ∨ ¬A). Distributing gives 8 terms; removing contradictory ones (containing both a symbol and its negation) and simplifying leaves (¬A ∧ ¬B) ∨ (¬A ∧ C). The first term is consistent, so <b>A = false, B = false</b> (C anything) satisfies all three sentences. The models are (A, B, C) = (F, F, F), (F, F, T), (F, T, T).</p>
+<p><b>(e)</b> Converting to DNF can blow up exponentially: distributing a conjunction of n two-literal clauses can produce 2ⁿ terms. The difficulty of SAT hasn't gone away; it has moved into the conversion step. So nothing is gained.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>7.20 Convert to clausal form and trace DPLL</summary>
+<details class="sol"><summary>Solution</summary>
+<div class="eq">S1: A ⇔ (B ∨ E)
+    = (A ⇒ B ∨ E) ∧ (B ∨ E ⇒ A)
+    = (¬A ∨ B ∨ E) ∧ (¬(B ∨ E) ∨ A)
+    = (¬A ∨ B ∨ E) ∧ ((¬B ∧ ¬E) ∨ A)
+    = (¬A ∨ B ∨ E) ∧ (¬B ∨ A) ∧ (¬E ∨ A)            → C1, C2, C3
+S2: E ⇒ D        = ¬E ∨ D                            → C4
+S3: C ∧ F ⇒ ¬B   = ¬(C ∧ F) ∨ ¬B = ¬C ∨ ¬F ∨ ¬B      → C5
+S4: E ⇒ B        = ¬E ∨ B                            → C6
+S5: B ⇒ F        = ¬B ∨ F                            → C7
+S6: B ⇒ C        = ¬B ∨ C                            → C8</div>
+<p><b>DPLL trace</b> (symbols in order A, B, C, D, E, F; at each step check early termination, then pure symbols, then unit clauses, then split):</p>
+<div class="eq">start: no clause decided. Pure symbol? D appears only as D (in C4) → set D = true
+   (C4 satisfied)
+no pure symbol, no unit clause → split on A
+A = true:
+   no unit clause yet → split on B
+   B = true:
+      C7 (¬B ∨ F) becomes unit → F = true
+      C5 (¬C ∨ ¬F ∨ ¬B) becomes unit → C = false
+      C8 (¬B ∨ C) is now false → backtrack
+   B = false:
+      C1 (¬A ∨ B ∨ E) becomes unit → E = true
+      C6 (¬E ∨ B) is now false → backtrack
+A = false:
+   C1 is now satisfied (¬A is true), so it is ignored
+   in the remaining clauses E appears only as ¬E → pure symbol, E = false
+   in the remaining clauses B appears only as ¬B → pure symbol, B = false
+   (unit propagation gives the same: C2 and C3 have become the unit clauses ¬B and ¬E)
+   every clause is true → SATISFIABLE with A = F, B = F, D = T, E = F (C, F anything)</div>
+<p>The search shows A must be false, and then B must be false. This agrees with 7.12 (KB ⊨ ¬A ∧ ¬B). In fact the clauses have 8 models, all with A = B = E = false and C, D, F free.</p></details></details>
+
+<details class="card"><summary>7.21 Random 4-CNF vs 3-CNF</summary>
+<details class="sol"><summary>Solution</summary>
+<p>A random 4-CNF sentence is <b>more likely</b> to be satisfiable. A k-literal clause is false only when all k literals are false: a fraction 1/2<sup>k</sup> of assignments. Each 3-clause eliminates 1/8 of assignments, each 4-clause only 1/16. With the same n and m, the 4-CNF sentence eliminates fewer assignments, so more satisfying ones are likely to remain. (Its satisfiability threshold ratio m/n is also higher, about 9.9 versus 4.26.)</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Sample Q3</span>7.22 Minesweeper</summary>
+<details class="sol"><summary>Solution</summary>
+<p>Parts (a)–(d) are solved in the <a href="#s-q3">sample paper tab</a> (for square [1,4]). For the book's version at [1,1]: in a corner, [1,1] has only 3 neighbours: [1,2], [2,1], [2,2]. "Exactly two" is (X₁,₂ ∧ X₂,₁ ∧ ¬X₂,₂) ∨ (X₁,₂ ∧ X₂,₂ ∧ ¬X₂,₁) ∨ (X₂,₁ ∧ X₂,₂ ∧ ¬X₁,₂). In CNF: at least 2 of 3 → every 2 of them contain a mine → C(3,2) = 3 clauses (X₁,₂ ∨ X₂,₁), (X₁,₂ ∨ X₂,₂), (X₂,₁ ∨ X₂,₂); at most 2 → not all 3 → 1 clause (¬X₁,₂ ∨ ¬X₂,₁ ∨ ¬X₂,₂).</p>
+<p><b>General formula, k of n:</b> C(n, n − k + 1) clauses for "at least k" plus C(n, k + 1) for "at most k". Global constraint "exactly M of N": C(N, N − M + 1) + C(N, M + 1) clauses.</p>
+<p><b>(e)</b> No. Logical inference is <b>monotonic</b>: adding the global constraint adds a sentence to the KB, and anything entailed by a KB is still entailed by a larger KB. It may allow <i>new</i> conclusions (for example, when the remaining mine count forces the last few unknown squares), but it never invalidates old ones.</p>
+<p><b>(f) Long-range dependencies.</b> On an N × 1 board, alternate unprobed and probed squares: u₁, [1], u₂, [1], u₃, [1], … where each probed square shows 1. Each "1" sits between two unknown squares and says exactly one of them is a mine: u₁ xor u₂, u₂ xor u₃, and so on. Learning u₁ determines u₂, which determines u₃, and so on along the whole row: the content of the first square gives information about a square at the far end.</p></details></details>
+</section>
+<section class="view" id="v-ch8" hidden><h2>Chapter 8: First-order logic</h2>
+<p class="lede">Story example: in propositional logic, "every square next to a pit is breezy" has to be written out once per square, 16 separate rules. First-order logic lets you say it once, about <i>all</i> squares. It talks about objects and the relations between them.</p>
+<div class="jump"><a href="#c8-why">Why go beyond propositional</a><a href="#c8-models">Objects, relations, functions</a><a href="#c8-syntax">Syntax: terms and sentences</a><a href="#c8-quant">Quantifiers</a><a href="#c8-eq">Equality</a><a href="#c8-use">Using FOL: kinship, wumpus</a><a href="#c8-tips">Translation rules that win marks</a><a href="#c8-ex">Exercises 8.1–8.11</a></div>
+
+<div class="ctx">
+<b>Before you start: the new pieces, in plain words</b>
+<p><b>Object:</b> a thing in the world: a person (John), a square ([1,2]), a number. <b>Constant symbol:</b> a name for one object, written with a capital letter: John, Richard, Paris.</p>
+<p><b>Predicate:</b> a property or relation that is true or false. Brother(Richard, John) says "Richard is John's brother". King(John) says "John is a king". The number of arguments is the <b>arity</b> (King has arity 1, Brother arity 2).</p>
+<p><b>Function:</b> maps objects to one object. LeftLeg(John) <i>is</i> John's left leg (an object, not true/false). Key difference: a predicate gives true/false; a function gives a thing.</p>
+<p><b>Variable:</b> a lowercase letter like x, y that stands for any object.</p>
+<p><b>∀ ("for all")</b> and <b>∃ ("there exists")</b>: ∀x King(x) means "everything is a king"; ∃x King(x) means "at least one thing is a king".</p>
+</div>
+
+<h3 id="c8-why">1. Why go beyond propositional logic</h3>
+<p>Propositional logic is <b>declarative</b> (knowledge and inference are separate), handles <b>partial information</b> (disjunction and negation), is <b>compositional</b> (the meaning of a sentence is built from the meanings of its parts) and <b>context-independent</b>. But it can't express things concisely: "squares adjacent to pits are breezy" needs a separate sentence for each square.</p>
+<p>Natural languages talk about <b>objects</b> (people, houses, wumpuses), <b>relations</b> (unary ones called properties: red, round; or n-ary: brother of, bigger than, part of) and <b>functions</b> (relations with one value for each input: father of, best friend, one more than). First-order logic is built on exactly these.</p>
+<div class="tbl"><table>
+<tr><th>Language</th><th>Ontological commitment (what exists)</th><th>Epistemological commitment (what an agent believes)</th></tr>
+<tr><td>Propositional logic</td><td>facts</td><td>true / false / unknown</td></tr>
+<tr><td>First-order logic</td><td>facts, objects, relations</td><td>true / false / unknown</td></tr>
+<tr><td>Temporal logic</td><td>facts, objects, relations, times</td><td>true / false / unknown</td></tr>
+<tr><td>Probability theory</td><td>facts</td><td>degree of belief ∈ [0, 1]</td></tr>
+<tr><td>Fuzzy logic</td><td>facts with degree of truth ∈ [0, 1]</td><td>known interval value</td></tr>
+</table></div>
+
+<h3 id="c8-models">2. Models: objects, relations, functions</h3>
+<p>A model of FOL contains a <b>domain</b>, a non-empty set of objects, plus relations and functions on them. The book's example (Figure 8.2) has five objects: Richard the Lionheart, his younger brother the evil King John, the left legs of Richard and John, and a crown.</p>
+<figure class="bookfig"><a href="figs/fig_8_2.png" target="_blank" rel="noopener"><img src="figs/fig_8_2.png" alt="AIMA 3rd edition Figure 8.2" loading="lazy"></a><figcaption><b>Book Figure 8.2:</b> A first-order model: objects (Richard, John, the crown, two legs), relations (brother, on head, person, king, crown) and a function (left leg).<span class="src">Russell &amp; Norvig, AIMA 3rd ed., Figure 8.2, page 291</span></figcaption></figure>
+
+<ul>
+<li><b>Relations</b> are sets of tuples: the brother relation is {⟨Richard, John⟩, ⟨John, Richard⟩}; the "on head" relation is {⟨the crown, King John⟩}; the property "person" is {⟨Richard⟩, ⟨John⟩}.</li>
+<li><b>Functions</b> are total: every input tuple must have a value. LeftLeg maps Richard to Richard's left leg and John to John's. (Even the crown must have a "left leg", the technical answer being an invisible object.)</li>
+</ul>
+<p>An <b>interpretation</b> says which object each constant refers to, which relation each predicate refers to and which function each function symbol refers to. A model = domain + interpretation. Because objects can be many and interpretations many, the number of models is unbounded, so <b>entailment can't be checked by enumerating models</b> as in chapter 7.</p>
+
+<h3 id="c8-syntax">3. Syntax: terms and sentences</h3>
+<ul>
+<li><b>Term:</b> refers to an object. A constant (John), a variable (x), or a function applied to terms (LeftLeg(John), LeftLeg(Father(x))). A term with no variables is a <b>ground term</b>.</li>
+<li><b>Atomic sentence:</b> a predicate applied to terms: Brother(Richard, John), Married(Father(Richard), Mother(John)). It is true if the relation holds among the referred-to objects.</li>
+<li><b>Complex sentence:</b> atomic sentences joined by ¬, ∧, ∨, ⇒, ⇔, exactly as in propositional logic: ¬Brother(LeftLeg(Richard), John), King(Richard) ∨ King(John).</li>
+<li><b>Quantified sentences:</b> using ∀ and ∃, explained next.</li>
+</ul>
+
+<h3 id="c8-quant">4. Quantifiers</h3>
+<p><b>Universal quantification, ∀.</b> ∀x King(x) ⇒ Person(x) ("all kings are persons"). It is true in a model if the sentence is true for <b>every</b> object x could stand for. Check it object by object: for Richard: King(Richard) ⇒ Person(Richard); for the crown: King(crown) ⇒ Person(crown), which is true because King(crown) is false, and a false "if" part makes the implication true. That's exactly why <b>⇒ is the natural connective with ∀</b>: it only demands Person(x) for objects that are kings.</p>
+<div class="note"><b>Classic mistake 1:</b> ∀x King(x) ∧ Person(x) means "<i>everything</i> is a king and a person", including the crown and the legs. Wrong.</div>
+<p><b>Existential quantification, ∃.</b> ∃x Crown(x) ∧ OnHead(x, John) ("King John has a crown on his head"). True if it holds for <b>at least one</b> object. <b>∧ is the natural connective with ∃.</b></p>
+<div class="note"><b>Classic mistake 2:</b> ∃x Crown(x) ⇒ OnHead(x, John) is true as soon as there is <i>any</i> object that is not a crown (for it, the "if" part is false), say Richard. Far too weak. Wrong.</div>
+<p><b>Nested quantifiers.</b> Same type in a row can be merged: ∀x ∀y Brother(x, y) ⇒ Sibling(x, y) is written ∀x, y. Mixed types: <b>order matters</b>.</p>
+<div class="eq">∀x ∃y Loves(x, y)    "everybody loves somebody"   (each x may love a different y)
+∃y ∀x Loves(x, y)    "there is someone whom everyone loves"   (one y, the same for all)</div>
+<p>A variable belongs to the <b>innermost</b> quantifier that mentions it. In ∀x (Crown(x) ∨ (∃x Brother(Richard, x))), the x in Brother refers to the ∃x. Use different variable names to avoid confusion.</p>
+<p><b>Connections between ∀ and ∃</b> (De Morgan for quantifiers):</p>
+<div class="eq">∀x ¬P ≡ ¬∃x P          "everyone dislikes parsnips" = "there is no one who likes parsnips"
+¬∀x P ≡ ∃x ¬P          "not everyone likes ice cream" = "someone doesn't like ice cream"
+∀x P ≡ ¬∃x ¬P
+∃x P ≡ ¬∀x ¬P</div>
+<p>A variable not bound by any quantifier is <b>free</b>; a sentence with a free variable is not a proper sentence (exercise 8.9).</p>
+
+<h3 id="c8-eq">5. Equality</h3>
+<p>t₁ = t₂ says two terms refer to the <b>same object</b>: Father(John) = Henry. Negated equality says objects are different. "Richard has at least two brothers":</p>
+<div class="eq">∃x, y Brother(x, Richard) ∧ Brother(y, Richard) ∧ ¬(x = y)</div>
+<p>Without ¬(x = y), x and y could be the same brother. "Richard has exactly two brothers, John and Geoffrey" needs: Brother(John, Richard) ∧ Brother(Geoffrey, Richard) ∧ John ≠ Geoffrey ∧ ∀x Brother(x, Richard) ⇒ (x = John ∨ x = Geoffrey).</p>
+<p><b>Database semantics</b> is an alternative that makes such statements shorter: the <b>unique-names assumption</b> (different constants are different objects), the <b>closed-world assumption</b> (atomic sentences not known true are false), and <b>domain closure</b> (no objects other than those named). Standard FOL makes none of these assumptions.</p>
+
+<h3 id="c8-use">6. Using first-order logic</h3>
+<p><b>Assertions and queries.</b> TELL(KB, King(John)) adds a sentence (an <b>assertion</b>). ASK(KB, ∃x Person(x)) asks a query; ASKVARS returns a <b>substitution</b> (binding list) such as {x/John}, saying which object answers it.</p>
+<p><b>The kinship domain.</b> Unary predicates Male, Female; binary Parent, Sibling, Brother, Sister, Child, Daughter, Son, Spouse, Wife, Husband, Grandparent, Grandchild, Cousin, Aunt, Uncle; functions Mother, Father.</p>
+<div class="eq">one's mother is one's female parent:   ∀m, c Mother(c) = m ⇔ Female(m) ∧ Parent(m, c)
+husband is a male spouse:              ∀w, h Husband(h, w) ⇔ Male(h) ∧ Spouse(h, w)
+male and female are disjoint:          ∀x Male(x) ⇔ ¬Female(x)
+parent and child are inverses:         ∀p, c Parent(p, c) ⇔ Child(c, p)
+grandparent is parent of a parent:     ∀g, c Grandparent(g, c) ⇔ ∃p Parent(g, p) ∧ Parent(p, c)
+sibling is another child of one's parents:
+                                       ∀x, y Sibling(x, y) ⇔ x ≠ y ∧ ∃p Parent(p, x) ∧ Parent(p, y)</div>
+<p>These are <b>axioms</b>; many are <b>definitions</b> (of the form ∀x, y P(x, y) ⇔ …). Sentences that follow from axioms are <b>theorems</b>, e.g. sibling is symmetric: ∀x, y Sibling(x, y) ⇔ Sibling(y, x). Other domains: <b>numbers</b> (Peano axioms: NatNum(0); ∀n NatNum(n) ⇒ NatNum(S(n)), where S is "successor", one more than), <b>sets</b> and <b>lists</b>.</p>
+<p><b>The wumpus world in FOL.</b> A percept at time t: Percept([Stench, Breeze, Glitter, None, None], 5). Squares become terms [x, y] and adjacency is one rule:</p>
+<div class="eq">∀x, y, a, b Adjacent([x, y], [a, b]) ⇔ (x = a ∧ (y = b − 1 ∨ y = b + 1)) ∨ (y = b ∧ (x = a − 1 ∨ x = a + 1))
+∀s Breezy(s) ⇔ ∃r Adjacent(r, s) ∧ Pit(r)         one sentence replaces the 16 propositional ones
+∀t, s, g, m, c Percept([s, Breeze, g, m, c], t) ⇒ Breeze(t)
+∀s, t At(Agent, s, t) ∧ Breeze(t) ⇒ Breezy(s)</div>
+<p><b>Diagnostic rules</b> go from effects to causes (breezy ⇒ pit nearby); <b>causal rules</b> go from causes to effects (pit ⇒ adjacent squares breezy). The biconditional above covers both.</p>
+<p><b>Knowledge engineering</b> (section 8.4) is the process of building a KB: (1) identify the task, (2) assemble the relevant knowledge, (3) decide on a vocabulary of predicates, functions and constants (an <b>ontology</b>), (4) encode general knowledge about the domain, (5) encode a description of the specific problem instance, (6) pose queries and get answers, (7) debug the KB. The book's example is a digital circuit (a one-bit full adder).</p>
+
+<h3 id="c8-tips">7. Translation rules that win marks</h3>
+<div class="tbl"><table>
+<tr><th>English pattern</th><th>FOL pattern</th></tr>
+<tr><td>All A's are B's</td><td>∀x A(x) ⇒ B(x)</td></tr>
+<tr><td>Some A is a B</td><td>∃x A(x) ∧ B(x)</td></tr>
+<tr><td>No A is a B</td><td>∀x A(x) ⇒ ¬B(x), equivalently ¬∃x A(x) ∧ B(x)</td></tr>
+<tr><td>Not all A's are B's</td><td>∃x A(x) ∧ ¬B(x)</td></tr>
+<tr><td>Only A's are B's</td><td>∀x B(x) ⇒ A(x)</td></tr>
+<tr><td>Everyone loves someone</td><td>∀x ∃y Loves(x, y)</td></tr>
+<tr><td>Someone is loved by everyone</td><td>∃y ∀x Loves(x, y)</td></tr>
+<tr><td>At least two</td><td>∃x, y … ∧ x ≠ y</td></tr>
+<tr><td>Exactly one A</td><td>∃x A(x) ∧ ∀y A(y) ⇒ y = x</td></tr>
+</table></div>
+<p>Checklist for any translation answer: define every predicate, function and constant ("Understands(x, y): x understands y"); never put a sentence inside a predicate's argument (In(Paris ∧ Marseilles, France) is meaningless, because ∧ joins sentences, not objects); never use a predicate as a term; make sure every variable is bound by a quantifier.</p>
+
+<div class="card"><b>Chapter 8 in five lines</b>
+<ol style="margin-top:6px">
+<li>FOL commits to objects, relations and functions; terms name objects, predicates are true/false.</li>
+<li>∀ goes with ⇒, ∃ goes with ∧; swapping them is the most common error.</li>
+<li>Order matters for mixed quantifiers; ¬∀x P ≡ ∃x ¬P and ¬∃x P ≡ ∀x ¬P.</li>
+<li>= says two terms are the same object; use x ≠ y for "at least two".</li>
+<li>Knowledge engineering: task, knowledge, vocabulary, general axioms, instance, query, debug.</li>
+</ol></div>
+
+<h2 id="c8-ex">Exercises 8.1–8.11, solved</h2>
+
+<details class="card"><summary>8.1 Maps as an analogical representation</summary>
+<details class="sol"><summary>Solution (model answer for Pakistan)</summary>
+<p><b>(a) Five symbols:</b> a red line (motorway, e.g. M-2), a thin line (ordinary road), a blue line (river), a dot or circle (city; size shows population), a star (capital), a dashed line (provincial or national border), a green area (forest/park), an airport plane icon.</p>
+<p><b>(b) Explicit sentences</b> (drawn by the mapmaker): "There is a city called Karachi here" (a dot with a label); "The M-2 motorway runs between Lahore and Islamabad"; "The Indus flows here". <b>Implicit sentences</b> (follow from the layout): "Karachi is south of Lahore"; "Quetta is closer to Karachi than Peshawar is"; "The Indus lies between Lahore and Quetta"; "the M-2 crosses the Jhelum".</p>
+<p><b>(c) Facts a road map can't show:</b> heights of mountains (on a flat road map), the population of each city exactly, which roads are closed today, travel times in traffic, the soil type, the language spoken, the history of a place.</p>
+<p><b>(d) Easier in the map language than in FOL:</b> the exact shape of a coastline or river; the relative positions and distances of hundreds of cities (in FOL every pair of facts must be written; on a map they come free).</p>
+<p><b>(e) Other analogical representations:</b> (1) A <b>circuit schematic</b>: connections are visible at a glance, but it doesn't show physical layout or timing. (2) A <b>musical score</b>: pitch is vertical position and time is horizontal, so melody shape is easy to read, but it can't express the expressive quality of a performance. Others: a family tree, a floor plan, a calendar. Advantages: implicit facts come for free and are fast to read; disadvantages: they can't express uncertainty, disjunction ("the pit is in [2,2] or [3,1]") or general rules.</p></details></details>
+
+<details class="card" open><summary><span class="tag hot">Likely</span>8.2 Does P(a) ∧ P(b) entail ∀x P(x)?</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>No.</b> Entailment needs ∀x P(x) to be true in <b>every</b> model where P(a) and P(b) are true. Counter-model: domain {A, B, C}; a refers to A, b refers to B; P is true of A and B but not C. Both KB sentences are true, but ∀x P(x) is false because P(C) is false. (Also, standard FOL doesn't assume a and b are the only objects; domain closure is not assumed.)</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>8.3 Is ∃x, y x = y valid?</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>Yes, it is valid.</b> Every model has a non-empty domain, so it contains at least one object, say A. Let x and y both refer to A: then x = y is true. Since this works in every model, the sentence is true in all models, i.e. valid. (Nothing stops x and y from being the same object.)</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>8.4 A sentence true only in worlds with exactly one object</summary>
+<details class="sol"><summary>Solution</summary>
+<div class="eq">∃x ∀y  x = y</div>
+<p>"There is an object x such that every object y is x." If the domain had two objects A ≠ B, then whatever x is, one of them is not equal to it, so the sentence is false. With exactly one object it is true. (Equivalently ∀x, y x = y, since domains are never empty.)</p></details></details>
+
+<details class="card"><summary>8.5 Counting models</summary>
+<details class="sol"><summary>Solution</summary>
+<p>Build a model piece by piece and multiply the number of choices (D = number of objects):</p>
+<ul>
+<li><b>Constants:</b> each of the c constants can refer to any of the D objects: D<sup>c</sup> ways.</li>
+<li><b>Predicates of arity k:</b> there are D<sup>k</sup> possible k-tuples of objects. A relation is any subset of these, and a set of D<sup>k</sup> items has 2<sup>D<sup>k</sup></sup> subsets. With p<sub>k</sub> such predicates: (2<sup>D<sup>k</sup></sup>)<sup>p<sub>k</sub></sup>.</li>
+<li><b>Functions of arity k:</b> each of the D<sup>k</sup> input tuples maps to one of D objects or to "no value", D + 1 options: (D + 1)<sup>D<sup>k</sup></sup> functions. With f<sub>k</sub> of them: ((D + 1)<sup>D<sup>k</sup></sup>)<sup>f<sub>k</sub></sup>.</li>
+</ul>
+<div class="eq">#models = D^c × ∏ (k = 1 to A) [ 2^(D^k · p_k) × (D + 1)^(D^k · f_k) ]</div>
+<p>(∏ means "multiply over all k from 1 to A", the maximum arity.)</p></details></details>
+
+<details class="card"><summary>8.6 Which are valid?</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>All three are valid.</b></p>
+<p><b>(a)</b> (∃x x = x) ⇒ (∀y ∃z y = z). The right side is true in every model: for any y, choose z to be y itself. A true conclusion makes the implication true. Valid.</p>
+<p><b>(b)</b> ∀x P(x) ∨ ¬P(x). For each object, P(x) is either true or false, so P(x) ∨ ¬P(x) holds for every x. Valid.</p>
+<p><b>(c)</b> ∀x Smart(x) ∨ (x = x). Every object equals itself, so x = x is always true and the disjunction is true for every x. Valid.</p></details></details>
+
+<details class="card"><summary>8.7 Allowing empty domains</summary>
+<details class="sol"><summary>Solution</summary>
+<p>In an empty domain, every ∃ sentence is <b>false</b> (there's nothing to be the witness) and every ∀ sentence is <b>true</b> (there is nothing to check, so "vacuously" true).</p>
+<ul>
+<li><b>∃x x = x</b> is valid in standard semantics (every domain has an object), but false in the empty domain.</li>
+<li><b>∃x P(x) ∨ ¬P(x)</b>: same reason, false in the empty world.</li>
+<li><b>(∀x P(x)) ⇒ (∃x P(x))</b>: valid in standard semantics (if all objects have P and there is at least one object, then some object has P), but in the empty domain the left side is true and the right side false.</li>
+</ul>
+<p><b>Intuition:</b> "if all unicorns can fly, then some unicorn can fly" sounds wrong when there are no unicorns, so the new semantics seems more natural for that sentence. But a world with nothing in it, not even the reasoning agent, is a strange case to reason about, and allowing it breaks simple inference steps, which is why standard FOL rules it out.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>8.8 Does ¬Spouse(George, Laura) follow from Jim ≠ George and Spouse(Jim, Laura)?</summary>
+<details class="sol"><summary>Solution</summary>
+<p><b>No</b> (the exercise states "Jim ≠ George": the symbol is easy to lose when the book is copied). Nothing in the two facts stops Laura from having two spouses. Counter-model: three objects; Spouse holds for both ⟨Jim, Laura⟩ and ⟨George, Laura⟩; Jim and George refer to different objects. Both facts are true but Spouse(George, Laura) is also true.</p>
+<p><b>Additional axiom needed</b> (each person has at most one spouse):</p>
+<div class="eq">∀x, y, z  Spouse(x, z) ∧ Spouse(y, z) ⇒ x = y</div>
+<p><b>Proof with the axiom:</b> suppose Spouse(George, Laura). With Spouse(Jim, Laura), the axiom (x = Jim, y = George, z = Laura) gives Jim = George, contradicting Jim ≠ George. So ¬Spouse(George, Laura).</p>
+<p><b>With Spouse as a unary function:</b> write Spouse(Laura) = Jim. A function has exactly one value, so "at most one spouse" is built in. If Spouse(Laura) = George also held, then Jim = Spouse(Laura) = George, contradicting Jim ≠ George. So Spouse(Laura) ≠ George follows <b>with no extra axiom</b>. (The cost: a function must give a value for every object, so every object would need a spouse, unless partial functions or an invisible object are allowed.)</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>8.9 Correct, syntactically invalid, or valid but wrong?</summary>
+<details class="sol"><summary>Solution</summary>
+<p>Categories: (1) correct; (2) syntactically invalid (meaningless); (3) syntactically valid but wrong meaning.</p>
+<div class="tbl"><table>
+<tr><th>Item</th><th>Verdict</th><th>Reason</th></tr>
+<tr><td>a(i) In(Paris ∧ Marseilles, France)</td><td>(2) invalid</td><td>∧ joins sentences, not terms; Paris ∧ Marseilles is not a term</td></tr>
+<tr><td>a(ii) In(Paris, France) ∧ In(Marseilles, France)</td><td>(1) correct</td><td></td></tr>
+<tr><td>a(iii) … ∨ …</td><td>(3) wrong</td><td>says at least one is in France, not both</td></tr>
+<tr><td>b(i) ∃c Country(c) ∧ Border(c, Iraq) ∧ Border(c, Pakistan)</td><td>(1) correct</td><td>∃ with ∧</td></tr>
+<tr><td>b(ii) ∃c Country(c) ⇒ [ … ]</td><td>(3) wrong</td><td>true if any non-country exists (∃ with ⇒)</td></tr>
+<tr><td>b(iii) [∃c Country(c)] ⇒ [Border(c, …) ∧ …]</td><td>(2) invalid</td><td>c is used outside its quantifier's scope (free variable). (Some marking schemes accept (3).)</td></tr>
+<tr><td>b(iv) ∃c Border(Country(c), Iraq ∧ Pakistan)</td><td>(2) invalid</td><td>Country(c) is a sentence used as a term; Iraq ∧ Pakistan is not a term</td></tr>
+<tr><td>c(i) ∀c Country(c) ∧ Border(c, Ecuador) ⇒ In(c, SouthAmerica)</td><td>(1) correct</td><td>∧ binds tighter than ⇒</td></tr>
+<tr><td>c(ii) ∀c Country(c) ⇒ [Border(c, Ecuador) ⇒ In(c, SA)]</td><td>(1) correct</td><td>equivalent to (i): A ⇒ (B ⇒ C) ≡ (A ∧ B) ⇒ C</td></tr>
+<tr><td>c(iii) ∀c [Country(c) ⇒ Border(c, Ecuador)] ⇒ In(c, SA)</td><td>(3) wrong</td><td>says if every country borders Ecuador then …; a different claim</td></tr>
+<tr><td>c(iv) ∀c Country(c) ∧ Border(c, Ecuador) ∧ In(c, SA)</td><td>(3) wrong</td><td>says everything is a country bordering Ecuador in South America</td></tr>
+<tr><td>d(i) ¬[∃c, d In(c, SA) ∧ In(d, Europe) ∧ Borders(c, d)]</td><td>(1) correct</td><td></td></tr>
+<tr><td>d(ii) ∀c, d [In(c, SA) ∧ In(d, Europe)] ⇒ ¬Borders(c, d)</td><td>(1) correct</td><td>same as (i) by quantifier De Morgan</td></tr>
+<tr><td>d(iii) ¬∀c In(c, SA) ⇒ ∃d In(d, Europe) ∧ ¬Borders(c, d)</td><td>(3) wrong</td><td>a different, much weaker claim</td></tr>
+<tr><td>d(iv) ∀c In(c, SA) ⇒ ∀d In(d, Europe) ⇒ ¬Borders(c, d)</td><td>(1) correct</td><td>nested form of (ii)</td></tr>
+<tr><td>e(i) ∀x, y ¬Country(x) ∨ ¬Country(y) ∨ ¬Borders(x, y) ∨ ¬(MapColor(x) = MapColor(y))</td><td>(1) correct</td><td>clause form of the implication</td></tr>
+<tr><td>e(ii) … ∧ ¬(x = y)) ⇒ ¬(MapColor(x) = MapColor(y))</td><td>(1) correct</td><td>the extra x ≠ y is harmless (a country doesn't border itself)</td></tr>
+<tr><td>e(iii) ∀x, y Country(x) ∧ Country(y) ∧ Borders(x, y) ∧ ¬(…)</td><td>(3) wrong</td><td>says all pairs of objects are bordering countries</td></tr>
+<tr><td>e(iv) … ⇒ MapColor(x = y)</td><td>(2) invalid</td><td>x = y is a sentence, used as a function argument</td></tr>
+</table></div></details></details>
+
+<details class="card"><summary><span class="tag hot">Likely</span>8.10 Occupations, customers, bosses</summary>
+<details class="sol"><summary>Solution</summary>
+<div class="eq">a. Emily is either a surgeon or a lawyer.
+   Occupation(Emily, Surgeon) ∨ Occupation(Emily, Lawyer)
+b. Joe is an actor, but he also holds another job.
+   Occupation(Joe, Actor) ∧ ∃o [o ≠ Actor ∧ Occupation(Joe, o)]
+c. All surgeons are doctors.
+   ∀p Occupation(p, Surgeon) ⇒ Occupation(p, Doctor)
+d. Joe does not have a lawyer (is not a customer of any lawyer).
+   ¬∃p Customer(Joe, p) ∧ Occupation(p, Lawyer)
+e. Emily has a boss who is a lawyer.
+   ∃p Boss(p, Emily) ∧ Occupation(p, Lawyer)
+f. There exists a lawyer all of whose customers are doctors.
+   ∃l Occupation(l, Lawyer) ∧ ∀c [Customer(c, l) ⇒ Occupation(c, Doctor)]
+g. Every surgeon has a lawyer.
+   ∀s Occupation(s, Surgeon) ⇒ ∃l [Occupation(l, Lawyer) ∧ Customer(s, l)]</div>
+<p>Notice the pattern: ∃ with ∧ (b, d, e, f), ∀ with ⇒ (c, the inner part of f, g). In (a) the exercise means at least one; for exclusive "either … or" add ∧ ¬(Occupation(Emily, Surgeon) ∧ Occupation(Emily, Lawyer)). In (d), the equivalent ∀p Occupation(p, Lawyer) ⇒ ¬Customer(Joe, p) also scores.</p></details></details>
+
+<details class="card"><summary><span class="tag hot">Sample Q2</span>8.11 Languages, understanding, friendship</summary>
+<details class="sol"><summary>Solution</summary>
+<p>Fully worked in the <a href="#s-q2">sample paper tab</a>. Short version: (a) "Any two people who speak the same language understand each other." (b) The weaker sentence S₂ says ∀x, y, l Speaks(x, l) ∧ Speaks(y, l) ⇒ Understands(x, y). Since x and y range over all objects, it also holds with them swapped: Speaks(y, l) ∧ Speaks(x, l) ⇒ Understands(y, x). The left sides are the same (∧ is commutative), so both Understands(x, y) and Understands(y, x) follow, which is S₁. (c)(i) ∀x, y Understands(x, y) ⇒ Friend(x, y). (ii) ∀x, y, z Friend(x, y) ∧ Friend(y, z) ⇒ Friend(x, z). Define Understands(x, y): x understands y; Friend(x, y): x is a friend of y.</p></details></details>
+</section>
+<section class="view" id="v-defs" hidden><h2>Definitions bank</h2><p class="lede">The definitions most likely to be asked, in the book's own terms. Type to filter by word or chapter (e.g. "resolution", "arc", "5").</p>
+<label for="defsearch" class="eyebrow">Filter definitions</label><input id="defsearch" class="search" type="search" placeholder="Type a term, e.g. entailment">
+<div id="deflist">
+<div class="def"><b>Adversarial search</b>Search in a competitive environment where an opponent&#x27;s goals conflict with yours; planning must account for the opponent&#x27;s replies. <span>· Chapter 5</span></div>
+<div class="def"><b>Zero-sum game</b>A game where the total payoff to all players is the same in every outcome (better called constant-sum), so one player&#x27;s gain is the other&#x27;s loss. <span>· Chapter 5</span></div>
+<div class="def"><b>Perfect information</b>Both players can see the complete state of the game (fully observable), as in chess. <span>· Chapter 5</span></div>
+<div class="def"><b>Game (formal definition)</b>Defined by the initial state S0, PLAYER(s), ACTIONS(s), RESULT(s,a) (transition model), TERMINAL-TEST(s) and UTILITY(s,p). <span>· Chapter 5</span></div>
+<div class="def"><b>Utility function (objective / payoff function)</b>Gives the final numeric value of a terminal state for a player, e.g. +1, 0, −1. <span>· Chapter 5</span></div>
+<div class="def"><b>Game tree</b>The tree defined by the initial state, ACTIONS and RESULT, whose nodes are game states and edges are moves. <span>· Chapter 5</span></div>
+<div class="def"><b>Ply</b>One move by one player; a full move by both players is two plies. <span>· Chapter 5</span></div>
+<div class="def"><b>Minimax value</b>The utility (for MAX) of being in a state, assuming both players play optimally from there to the end. <span>· Chapter 5</span></div>
+<div class="def"><b>Minimax decision</b>The move at the root that leads to the child with the highest minimax value. <span>· Chapter 5</span></div>
+<div class="def"><b>Alpha–beta pruning</b>A minimax search that skips branches that cannot influence the final decision; returns the same move as minimax. <span>· Chapter 5</span></div>
+<div class="def"><b>α (alpha)</b>The value of the best (highest) choice found so far for MAX along the path to the current node. <span>· Chapter 5</span></div>
+<div class="def"><b>β (beta)</b>The value of the best (lowest) choice found so far for MIN along the path to the current node. <span>· Chapter 5</span></div>
+<div class="def"><b>Move ordering</b>Examining likely best moves first; with perfect ordering alpha–beta needs O(b^(m/2)) nodes instead of O(b^m). <span>· Chapter 5</span></div>
+<div class="def"><b>Killer move heuristic</b>Trying first the moves that were best in other parts of the search (e.g. found by iterative deepening). <span>· Chapter 5</span></div>
+<div class="def"><b>Transposition table</b>A hash table of positions already evaluated, so repeated positions reached by different move orders are not searched again. <span>· Chapter 5</span></div>
+<div class="def"><b>Evaluation function (EVAL)</b>A heuristic estimate of the expected utility of a non-terminal position, used when search is cut off. <span>· Chapter 5</span></div>
+<div class="def"><b>Cutoff test</b>Replaces the terminal test in real-time search, e.g. a depth limit, deciding when to apply EVAL. <span>· Chapter 5</span></div>
+<div class="def"><b>Weighted linear evaluation function</b>EVAL(s) = w1 f1(s) + … + wn fn(s), a weighted sum of features such as material values. <span>· Chapter 5</span></div>
+<div class="def"><b>Quiescence search</b>Extending search past positions with pending dramatic changes (e.g. captures) until a quiescent position is reached. <span>· Chapter 5</span></div>
+<div class="def"><b>Quiescent position</b>A position unlikely to show wild swings in value in the near future. <span>· Chapter 5</span></div>
+<div class="def"><b>Horizon effect</b>A program delays an unavoidable loss beyond its search depth (horizon) and wrongly thinks it has avoided it. <span>· Chapter 5</span></div>
+<div class="def"><b>Singular extension</b>Searching deeper a move that is clearly better than all others in a position. <span>· Chapter 5</span></div>
+<div class="def"><b>Forward pruning</b>Pruning moves without considering them at all (e.g. beam search, ProbCut); unlike alpha–beta it can lose the best move. <span>· Chapter 5</span></div>
+<div class="def"><b>Retrograde analysis</b>Building an endgame lookup table by working backwards from terminal (checkmate) positions. <span>· Chapter 5</span></div>
+<div class="def"><b>Chance node</b>A node in a stochastic game tree representing a random event (dice); its branches are outcomes with probabilities. <span>· Chapter 5</span></div>
+<div class="def"><b>Expectiminimax</b>Minimax extended with chance nodes, whose value is the probability-weighted average of their children; time O(b^m n^m). <span>· Chapter 5</span></div>
+<div class="def"><b>Monte Carlo simulation / rollout</b>Estimating a position&#x27;s value by playing many random games from it and using the win rate. <span>· Chapter 5</span></div>
+<div class="def"><b>Belief state</b>The set of all states the agent could be in, given what it has observed (partially observable games). <span>· Chapter 5</span></div>
+<div class="def"><b>Averaging over clairvoyance</b>Choosing moves by averaging over all possible hidden states as if they will become known; ignores the value of information. <span>· Chapter 5</span></div>
+<div class="def"><b>Constraint satisfaction problem (CSP)</b>A problem defined by variables X, domains D (allowed values for each variable) and constraints C (allowed combinations of values). <span>· Chapter 6</span></div>
+<div class="def"><b>Assignment</b>Values given to some or all variables. Consistent: violates no constraint. Complete: every variable has a value. Solution: consistent and complete. <span>· Chapter 6</span></div>
+<div class="def"><b>Partial assignment</b>An assignment that gives values to only some variables. <span>· Chapter 6</span></div>
+<div class="def"><b>Constraint graph</b>Nodes are variables; an edge joins two variables that share a constraint. <span>· Chapter 6</span></div>
+<div class="def"><b>Unary / binary / global constraint</b>A constraint on one variable, two variables, or an arbitrary number of variables (e.g. Alldiff). <span>· Chapter 6</span></div>
+<div class="def"><b>Alldiff</b>A global constraint that all variables involved must have different values. <span>· Chapter 6</span></div>
+<div class="def"><b>Preference constraint</b>A soft constraint saying which solutions are preferred, giving a constraint optimisation problem. <span>· Chapter 6</span></div>
+<div class="def"><b>Constraint propagation</b>Using the constraints to reduce the legal values of variables, which in turn reduces the values of other variables. <span>· Chapter 6</span></div>
+<div class="def"><b>Node consistency</b>Every value in a variable&#x27;s domain satisfies its unary constraints. <span>· Chapter 6</span></div>
+<div class="def"><b>Arc consistency</b>For every value of Xi there is some value of Xj that satisfies the binary constraint on the arc (Xi, Xj). <span>· Chapter 6</span></div>
+<div class="def"><b>AC-3</b>The standard arc-consistency algorithm: a queue of arcs; revise each arc, and when a domain shrinks, re-add the arcs pointing into it. O(cd^3). <span>· Chapter 6</span></div>
+<div class="def"><b>Path consistency</b>For every consistent pair {Xi, Xj} there is a value of a third variable Xm consistent with both. <span>· Chapter 6</span></div>
+<div class="def"><b>k-consistency</b>Any consistent assignment to k − 1 variables can be extended to any k-th variable. <span>· Chapter 6</span></div>
+<div class="def"><b>Backtracking search</b>Depth-first search that assigns one variable at a time and backtracks when a variable has no legal value. <span>· Chapter 6</span></div>
+<div class="def"><b>Minimum-remaining-values (MRV)</b>Choose next the variable with the fewest legal values (most constrained variable, fail-first). <span>· Chapter 6</span></div>
+<div class="def"><b>Degree heuristic</b>Choose the variable involved in the most constraints with unassigned variables; a tie-breaker for MRV. <span>· Chapter 6</span></div>
+<div class="def"><b>Least-constraining-value</b>Try first the value that rules out the fewest choices for neighbouring variables. <span>· Chapter 6</span></div>
+<div class="def"><b>Forward checking</b>After assigning X, remove inconsistent values from the domains of X&#x27;s unassigned neighbours. <span>· Chapter 6</span></div>
+<div class="def"><b>MAC (maintaining arc consistency)</b>After each assignment, run AC-3 starting from the arcs to the assigned variable&#x27;s neighbours. <span>· Chapter 6</span></div>
+<div class="def"><b>Conflict-directed backjumping</b>On failure, jump back to the most recent variable in the conflict set instead of the chronologically last one. <span>· Chapter 6</span></div>
+<div class="def"><b>Min-conflicts</b>Local search for CSPs: pick a conflicted variable and give it the value that violates the fewest constraints. <span>· Chapter 6</span></div>
+<div class="def"><b>Tree-structured CSP</b>A CSP whose constraint graph is a tree; solvable in O(nd^2) time by topological ordering and directed arc consistency. <span>· Chapter 6</span></div>
+<div class="def"><b>Cycle cutset</b>A set of variables whose removal leaves a tree; cutset conditioning tries each assignment of the cutset. <span>· Chapter 6</span></div>
+<div class="def"><b>Tree decomposition</b>Splitting a CSP into connected subproblems arranged as a tree; tree width bounds its difficulty. <span>· Chapter 6</span></div>
+<div class="def"><b>Value symmetry / symmetry-breaking constraint</b>Interchangeable values give equivalent solutions; a constraint like NSW &lt; SA &lt; WA removes the duplicates. <span>· Chapter 6</span></div>
+<div class="def"><b>Knowledge base (KB)</b>A set of sentences in a knowledge representation language describing what an agent knows. <span>· Chapter 7</span></div>
+<div class="def"><b>Axiom</b>A sentence taken as given, not derived from other sentences. <span>· Chapter 7</span></div>
+<div class="def"><b>TELL / ASK</b>Operations to add a sentence to the KB and to query what follows from it. <span>· Chapter 7</span></div>
+<div class="def"><b>Inference</b>Deriving new sentences from old ones. <span>· Chapter 7</span></div>
+<div class="def"><b>Declarative vs procedural</b>Telling the agent what is true and letting it reason, versus coding the desired behaviour directly. <span>· Chapter 7</span></div>
+<div class="def"><b>Wumpus world percepts</b>[Stench, Breeze, Glitter, Bump, Scream]: stench next to the wumpus, breeze next to a pit, glitter on the gold. <span>· Chapter 7</span></div>
+<div class="def"><b>Syntax</b>The rules for which sentences are well formed. <span>· Chapter 7</span></div>
+<div class="def"><b>Semantics</b>The meaning of sentences: the truth of each sentence in each possible world. <span>· Chapter 7</span></div>
+<div class="def"><b>Model</b>A possible world: a truth assignment to every symbol. m is a model of α if α is true in m; M(α) is the set of all models of α. <span>· Chapter 7</span></div>
+<div class="def"><b>Entailment (α ⊨ β)</b>β is true in every model in which α is true; M(α) ⊆ M(β). <span>· Chapter 7</span></div>
+<div class="def"><b>Model checking</b>Deciding entailment by enumerating all possible models. <span>· Chapter 7</span></div>
+<div class="def"><b>Sound (truth-preserving)</b>An inference algorithm that derives only entailed sentences. <span>· Chapter 7</span></div>
+<div class="def"><b>Complete</b>An inference algorithm that can derive every entailed sentence. <span>· Chapter 7</span></div>
+<div class="def"><b>Grounding</b>The connection between logical reasoning in the KB and the real environment. <span>· Chapter 7</span></div>
+<div class="def"><b>Atomic / complex sentence</b>A single proposition symbol, versus one built from symbols with connectives and parentheses. <span>· Chapter 7</span></div>
+<div class="def"><b>Literal</b>An atomic sentence (positive literal) or a negated one (negative literal). <span>· Chapter 7</span></div>
+<div class="def"><b>Logical equivalence (α ≡ β)</b>α and β are true in the same set of models; α ⊨ β and β ⊨ α. <span>· Chapter 7</span></div>
+<div class="def"><b>Validity (tautology)</b>A sentence true in all models, e.g. P ∨ ¬P. <span>· Chapter 7</span></div>
+<div class="def"><b>Satisfiability</b>A sentence is satisfiable if it is true in at least one model; finding one is the SAT problem (NP-complete). <span>· Chapter 7</span></div>
+<div class="def"><b>Deduction theorem</b>α ⊨ β if and only if (α ⇒ β) is valid. <span>· Chapter 7</span></div>
+<div class="def"><b>Proof by refutation (contradiction)</b>α ⊨ β if and only if (α ∧ ¬β) is unsatisfiable. <span>· Chapter 7</span></div>
+<div class="def"><b>Modus Ponens</b>From α ⇒ β and α, infer β. <span>· Chapter 7</span></div>
+<div class="def"><b>And-Elimination</b>From α ∧ β, infer α (or β). <span>· Chapter 7</span></div>
+<div class="def"><b>Monotonicity</b>If KB ⊨ α then KB ∧ β ⊨ α: adding sentences never removes conclusions. <span>· Chapter 7</span></div>
+<div class="def"><b>Resolution</b>From (ℓ1 ∨ … ∨ ℓk) and (m1 ∨ … ∨ mn) where ℓi and mj are complementary, infer the disjunction of all the other literals. <span>· Chapter 7</span></div>
+<div class="def"><b>Factoring</b>Removing duplicate copies of a literal from a clause. <span>· Chapter 7</span></div>
+<div class="def"><b>Clause</b>A disjunction of literals. <span>· Chapter 7</span></div>
+<div class="def"><b>Conjunctive normal form (CNF)</b>A conjunction of clauses; every sentence has an equivalent CNF. <span>· Chapter 7</span></div>
+<div class="def"><b>Empty clause</b>A clause with no literals, equivalent to False; deriving it proves unsatisfiability. <span>· Chapter 7</span></div>
+<div class="def"><b>Ground resolution theorem</b>If a set of clauses is unsatisfiable, its resolution closure contains the empty clause (resolution is complete). <span>· Chapter 7</span></div>
+<div class="def"><b>Definite clause</b>A disjunction of literals with exactly one positive literal, e.g. ¬L ∨ ¬B ∨ P ≡ (L ∧ B) ⇒ P. <span>· Chapter 7</span></div>
+<div class="def"><b>Horn clause</b>A clause with at most one positive literal; includes definite clauses and goal clauses. <span>· Chapter 7</span></div>
+<div class="def"><b>Goal clause</b>A clause with no positive literals. <span>· Chapter 7</span></div>
+<div class="def"><b>Forward chaining</b>Data-driven inference: fire rules whose premises are known, adding conclusions until the query is found; linear time for Horn KBs. <span>· Chapter 7</span></div>
+<div class="def"><b>Backward chaining</b>Goal-directed inference: work back from the query to rules that conclude it, proving their premises in turn. <span>· Chapter 7</span></div>
+<div class="def"><b>Fixed point</b>The state reached by forward chaining when no new inferences are possible. <span>· Chapter 7</span></div>
+<div class="def"><b>DPLL</b>Complete depth-first SAT algorithm with early termination, the pure symbol heuristic and the unit clause heuristic. <span>· Chapter 7</span></div>
+<div class="def"><b>Pure symbol</b>A symbol that appears with the same sign in all remaining clauses; it can be set to make those literals true. <span>· Chapter 7</span></div>
+<div class="def"><b>Unit clause / unit propagation</b>A clause with one unassigned literal left, forcing that literal; repeatedly applying this is unit propagation. <span>· Chapter 7</span></div>
+<div class="def"><b>WalkSAT</b>Local search for SAT: flip a symbol in a false clause, either randomly or greedily; fast but incomplete. <span>· Chapter 7</span></div>
+<div class="def"><b>Satisfiability threshold</b>For random 3-SAT, the clause-to-symbol ratio (about 4.26) where problems go from almost always satisfiable to almost never. <span>· Chapter 7</span></div>
+<div class="def"><b>Fluent</b>An aspect of the world that changes over time, written with a time superscript, e.g. L^t (1,1). <span>· Chapter 7</span></div>
+<div class="def"><b>Effect axiom</b>Describes the outcome of an action at the next time step. <span>· Chapter 7</span></div>
+<div class="def"><b>Frame problem</b>The problem of stating what does not change as a result of an action. <span>· Chapter 7</span></div>
+<div class="def"><b>Successor-state axiom</b>F^(t+1) ⇔ ActionCausesF^t ∨ (F^t ∧ ¬ActionCausesNotF^t); solves the representational frame problem. <span>· Chapter 7</span></div>
+<div class="def"><b>SATPlan</b>Planning by encoding the initial state, goal at time T and axioms as a SAT problem, increasing T until satisfiable. <span>· Chapter 7</span></div>
+<div class="def"><b>First-order logic (FOL)</b>A logic built around objects, relations and functions, with quantifiers; more expressive than propositional logic. <span>· Chapter 8</span></div>
+<div class="def"><b>Ontological commitment</b>What a logic assumes exists: facts (propositional), objects and relations (first-order), time (temporal logic). <span>· Chapter 8</span></div>
+<div class="def"><b>Epistemological commitment</b>The possible states of knowledge about a fact: true/false/unknown (logic) or degrees of belief (probability). <span>· Chapter 8</span></div>
+<div class="def"><b>Domain</b>The set of objects a model contains; must be non-empty. <span>· Chapter 8</span></div>
+<div class="def"><b>Constant symbol</b>A name for a particular object, e.g. John. <span>· Chapter 8</span></div>
+<div class="def"><b>Predicate symbol</b>A name for a relation that is true or false of objects, e.g. Brother(x, y). <span>· Chapter 8</span></div>
+<div class="def"><b>Function symbol</b>A name for a function mapping objects to an object, e.g. LeftLeg(John). <span>· Chapter 8</span></div>
+<div class="def"><b>Arity</b>The number of arguments a predicate or function takes. <span>· Chapter 8</span></div>
+<div class="def"><b>Interpretation</b>Specifies which object, relation or function each constant, predicate and function symbol refers to. <span>· Chapter 8</span></div>
+<div class="def"><b>Term</b>A logical expression that refers to an object: a constant, a variable, or a function applied to terms. <span>· Chapter 8</span></div>
+<div class="def"><b>Atomic sentence (FOL)</b>A predicate applied to terms, e.g. Brother(Richard, John), or an equality between terms. <span>· Chapter 8</span></div>
+<div class="def"><b>Universal quantifier (∀)</b>∀x P: P is true for every object x; normally used with ⇒. <span>· Chapter 8</span></div>
+<div class="def"><b>Existential quantifier (∃)</b>∃x P: P is true for at least one object x; normally used with ∧. <span>· Chapter 8</span></div>
+<div class="def"><b>Nested quantifiers</b>Several quantifiers in one sentence; the order matters when ∀ and ∃ are mixed (∀x ∃y Loves(x,y) ≠ ∃y ∀x Loves(x,y)). <span>· Chapter 8</span></div>
+<div class="def"><b>Quantifier De Morgan rules</b>¬∀x P ≡ ∃x ¬P, and ¬∃x P ≡ ∀x ¬P. <span>· Chapter 8</span></div>
+<div class="def"><b>Equality (=)</b>States that two terms refer to the same object. <span>· Chapter 8</span></div>
+<div class="def"><b>Database semantics</b>Assumes unique names, closed world (unstated facts are false) and domain closure. <span>· Chapter 8</span></div>
+<div class="def"><b>Unique-names assumption</b>Every constant symbol refers to a distinct object. <span>· Chapter 8</span></div>
+<div class="def"><b>Closed-world assumption</b>Atomic sentences not known to be true are false. <span>· Chapter 8</span></div>
+<div class="def"><b>Domain closure</b>Each model contains no more objects than those named by constant symbols. <span>· Chapter 8</span></div>
+<div class="def"><b>Assertion / query</b>Sentences added with TELL, and questions asked with ASK, of a first-order KB. <span>· Chapter 8</span></div>
+<div class="def"><b>Substitution (binding list)</b>A set of variable/term pairs, e.g. {x/John}, answering a query with variables. <span>· Chapter 8</span></div>
+<div class="def"><b>Definition</b>An axiom of the form ∀x,y P(x,y) ⇔ …, defining one predicate in terms of others. <span>· Chapter 8</span></div>
+<div class="def"><b>Theorem</b>A sentence entailed by the axioms. <span>· Chapter 8</span></div>
+<div class="def"><b>Peano axioms</b>Axioms defining the natural numbers from 0 and the successor function S. <span>· Chapter 8</span></div>
+<div class="def"><b>Knowledge engineering</b>The process of building a KB: identify the task, assemble knowledge, decide vocabulary, encode general and specific knowledge, query, debug. <span>· Chapter 8</span></div>
+<div class="def"><b>Analogical representation</b>A representation whose physical structure mirrors what it represents, e.g. a map. <span>· Chapter 8</span></div>
+</div><p class="empty" id="defnone" hidden>No definition matches. Try a shorter word.</p></section>
+</div>
+<script>
+{
+  const views=["plan","sample","ch5","ch6","ch7","ch8","defs"];
+  function show(){
+    let h=(location.hash||"").slice(1), target=null;
+    if(!views.includes(h)){
+      const el=h?document.getElementById(h):null;
+      if(el){const v=el.closest(".view"); if(v){target=el; h=v.id.slice(2);}}
+      if(!views.includes(h)) h="plan";
+    }
+    views.forEach(v=>{document.getElementById("v-"+v).hidden=v!==h;});
+    document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+h?"page":"false"));
+    if(target) target.scrollIntoView(); else window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+  const box=document.getElementById("defsearch");
+  if(box){
+    const items=[...document.querySelectorAll("#deflist .def")], none=document.getElementById("defnone");
+    box.addEventListener("input",()=>{
+      const q=box.value.trim().toLowerCase(); let n=0;
+      items.forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q); d.hidden=!hit; if(hit)n++;});
+      none.hidden=n>0;
+    });
+  }
+}
+</script>
+</body>
+</html>
