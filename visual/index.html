@@ -181,14 +181,9 @@
 </table></div>
 <div class="ansbox" data-k="END"><b>Answer (b):</b> After 6 leaves: <b>yes</b>, L7 is needed (G could be huge). After 7 leaves: <b>no</b>, L8 isn't needed (G ≤ −1 makes C ≤ −0.5 &lt; 1.5).</div>
 
-<h3>Why these α numbers on the tree?</h3>
-<ul class="simple">
-<li><b>α = the number a node must beat to be useful to MAX.</b></li>
-<li data-k="D E">D, E: α = −∞, because B is the first branch and MAX has nothing yet.</li>
-<li data-k="C">A, C: α = 1.5, because MAX already has 1.5 from B.</li>
-<li data-k="F">F: α = −∞. C is an <i>average</i> of F and G. G is not seen yet and could be huge, so no value of F alone can rule C out.</li>
-<li data-k="G">G: α = 3. F = 0 is known, so C = 0.5×G beats 1.5 only if G &gt; 3. G's first leaf is −1 → stop.</li>
-</ul>
+<h3>How to write it in the exam</h3>
+<div class="cmp">No α formulas needed. After each leaf, write one line: <b>"C ≤ … "</b> and compare it with 1.5.
+<div class="calc"><div data-k="L7">L7 = −1  →  G ≤ −1  →  C ≤ 0.5×0 + 0.5×(−1) = −0.5</div><div data-k="PRUNE">−0.5 &lt; 1.5  →  C can never beat B  →  L8 not needed</div></div></div>
 </template>
 
 <template id="wk-ch1">
@@ -209,7 +204,8 @@
 <div class="ansbox" data-k="END"><b>Answer (d):</b> circle <b>L6, L7, L8</b>.</div>
 <div class="cmp"><b>Why more pruning than in (b)?</b> The limit "G ≤ 2" means one leaf (L5 = 0) is already enough to show C ≤ 1 &lt; 1.5.
 <div class="calc"><div>No limits     (b):  skip L8 only</div><div>Limit [−2, 2] (d):  skip L6, L7, L8</div></div></div>
-<p class="small" data-k="F">On the tree, F has <b>α = 1</b>: C beats 1.5 only if 0.5×F + 0.5×G &gt; 1.5. With G at most 2 that is 0.5×F + 1 &gt; 1.5, so F &gt; 1. F's first leaf is 0 → prune.</p>
+<div class="cmp"><b>How to write it in the exam</b>
+<div class="calc"><div data-k="L5">L5 = 0  →  F ≤ 0,  and G ≤ 2 (the limit)</div><div data-k="L5">C ≤ 0.5×0 + 0.5×2 = 1</div><div data-k="PRUNE">1 &lt; 1.5  →  C can never beat B  →  L6, L7, L8 not needed</div></div></div>
 </template>
 
 <template id="wk-ch2">
@@ -301,14 +297,15 @@ function runTree(){
   const leafNames = id => nodes[id].type === "leaf" ? [nodes[id].name + "=" + nodes[id].val] : nodes[id].kids.flatMap(leafNames);
   const whatCut = ids => ids.map(r => nodes[r].type === "leaf" ? `leaf ${nodes[r].name} (${nodes[r].val})` : `all of ${nodes[r].name}`).join(", ");
 
-  function S(id, a, b, how){
+  function S(id, a, b, how, ctx){
     const n = nodes[id];
-    Object.assign(st[id], {a, b, status:"active"});
+    Object.assign(st[id], {a, b, status:"active", hideAB: !!ctx});
     if (n.parent == null) snap(id, "go", `<p>Start at the root <b>${n.name}</b> (MAX). Nothing is guaranteed yet: <b>α = −∞</b>, <b>β = +∞</b>.</p>` + (L > -INF ? `<p>We are told every leaf is between <b>${fmt(L)}</b> and <b>${fmt(U)}</b>. Chance nodes can use this to prune.</p>` : ""));
     else snap(id, "go", `<p>Go down to <b>${n.name}</b> (${TY(n)}). ${how}</p>`);
 
     if (n.type === "chance"){
-      let sum = 0, rem = 1, anyCut = false;
+      let sum = 0, rem = 1, anyCut = false; const terms = [];
+      const par = x => x < 0 ? "(" + fmt(x) + ")" : fmt(x);
       for (let i = 0; i < n.kids.length; i++){
         const c = nodes[n.kids[i]], p = n.p[i];
         const restP = rem - p, small = Math.abs(restP) < 1e-9;
@@ -317,28 +314,22 @@ function runTree(){
         let cv, intro;
         if (c.type === "leaf"){ st[c.id].status = "done"; cv = c.val; intro = `Leaf ${c.name} = <b>${cv}</b> (probability ${p}).`; }
         else {
-          let how2 = `A child of a chance node gets its own window, worked out from ${n.name}'s α, β:<br>
-            <span class="mono">α′ = (α − sum so far − rest-prob × U) / p = (${fmt(a)} − ${fmt(sum)} − ${fmt(small ? 0 : restP)} × ${fmt(U)}) / ${p} = ${fmt(ai)}</span><br>
-            <span class="mono">β′ = (β − sum so far − rest-prob × L) / p = ${fmt(bi)}</span><br>
-            (If ${c.name}'s value falls below α′, the chance node can't reach α any more; if it goes above β′, it must exceed β.)`;
-          if (L === -INF && ai === -INF && bi === INF){
-            if (a === -INF && b === INF) how2 = `Nothing is guaranteed above yet (α = −∞, β = +∞), so it gets α = −∞, β = +∞.`;
-            else how2 = `<b>It does NOT copy ${n.name}'s α = ${fmt(a)}.</b> ${n.name} is an <i>average</i>: ${n.name} = ${n.p.map((pp, j) => pp + "×" + nodes[n.kids[j]].name).join(" + ")}. The other child${n.kids.length - i > 2 ? "ren are" : " is"} not seen yet and, with no bounds on the leaves, could be any huge number that lifts the average above α, whatever ${c.name} is. So no value of ${c.name} can rule ${n.name} out → ${c.name} gets <b>α = −∞, β = +∞</b>.<br><span class="mono">α′ = (α − sum so far − rest-prob × U) / p = (${fmt(a)} − ${fmt(sum)} − ${fmt(restP)} × +∞) / ${p} = −∞</span>`;
-          }
-          else if (L === -INF && small) how2 = `This is ${n.name}'s <b>last</b> child, so nothing is left to balance it. ${n.name} beats α = ${fmt(a)} only if ${fmt(sum)} + ${p}×${c.name} &gt; ${fmt(a)}, i.e. ${c.name} &gt; (${fmt(a)} − ${fmt(sum)}) / ${p} = <b>${fmt(ai)}</b>. So ${c.name} gets <b>α = ${fmt(ai)}</b>, β = ${fmt(bi)}.`;
+          let how2 = a === -INF
+            ? `${c.name} is under chance node ${n.name}. MAX has nothing from another branch yet, so nothing can be skipped here. Just work out ${c.name}.`
+            : `${c.name} is under chance node ${n.name}. MAX already has <b>${fmt(a)}</b> from another branch. After each leaf of ${c.name} we ask one question: <b>"What is the biggest ${n.name} can still be? Is it more than ${fmt(a)}?"</b> If not, skip the rest.`;
           if (noPrune) how2 = `This book figure is about the <b>values</b>, not pruning, so we just compute every value (plain expectiminimax).`;
-          cv = noPrune ? S(c.id, -INF, INF, how2) : S(c.id, Math.max(ai, -INF), bi, how2);
+          cv = noPrune ? S(c.id, -INF, INF, how2) : S(c.id, Math.max(ai, -INF), bi, how2, {C:n.name, aC:a, sum, p, rest: small ? 0 : restP, U, terms: terms.slice()});
           if (st[c.id].cut) anyCut = true;
           intro = `<b>${c.name}</b> is finished: <b>${pre(st[c.id])}${fmt(cv)}</b>. Take it back up to chance node <b>${n.name}</b> (probability ${p}).`;
         }
-        sum += p * cv; rem = small ? 0 : restP;
+        sum += p * cv; rem = small ? 0 : restP; terms.push(`${p}×${par(cv)}`);
         const lo = rem ? sum + rem * L : sum, hi = rem ? sum + rem * U : sum;
         Object.assign(st[id], {v: sum, lo, hi});
         const last = i === n.kids.length - 1;
         let upd = `Expected value so far: sum = Σ p × value = <b>${fmt(sum)}</b>. Probability still unseen = ${fmt(rem)}.`;
         if (rem && L > -INF) upd += `<br>So ${n.name} is in <b>[${fmt(sum)} + ${fmt(rem)}×(${fmt(L)}), ${fmt(sum)} + ${fmt(rem)}×${fmt(U)}] = [${fmt(lo)}, ${fmt(hi)}]</b>.`;
         else if (rem && !noPrune) upd += `<br>With no bounds, the unseen part could be anything, so ${n.name} is in [−∞, +∞]. No pruning possible yet.`;
-        const chk = {txt:`hi ≤ α → ${fmt(hi)} ≤ ${fmt(a)} ?  or  lo ≥ β → ${fmt(lo)} ≥ ${fmt(b)} ?`, node:n.name, last};
+        const chk = a === -INF && b === INF ? {info:`No check: MAX has nothing from another branch yet, so ${n.name} can't be skipped. Just work out its value.`} : {txt:`biggest ${n.name} can be = ${fmt(hi)} ≤ ${fmt(a)} (what MAX already has) ?` + (b < INF ? `  or smallest ${fmt(lo)} ≥ β ${fmt(b)} ?` : ""), node:n.name, last};
         if (!noPrune && !last && (hi <= a || lo >= b)){
           const rest = n.kids.slice(i + 1); rest.forEach(markCut);
           Object.assign(st[id], {cut:true, cutDir: hi <= a ? "≤" : "≥", v: hi <= a ? hi : lo});
@@ -377,14 +368,24 @@ function runTree(){
         const old = v; v = Math.min(v, cv);
         upd = `${n.name} is MIN: v = min(${fmt(old)}, ${fmt(cv)}) = <b>${fmt(v)}</b>.`;
         chk = {txt:`v ≤ α → ${fmt(v)} ≤ ${fmt(a)} ?`, node:n.name, last, yes: v <= a};
-        if (!chk.yes){ const ob = b; b = Math.min(b, v); upd += b !== ob ? ` Not pruned, so update β = min(${fmt(ob)}, ${fmt(v)}) = <b>${fmt(b)}</b>.` : ` β stays ${fmt(b)}.`; }
+        if (ctx){
+          const restTerm = ctx.rest ? ` + ${ctx.rest}×${fmt(ctx.U)}` : "";
+          const cmax = ctx.sum + ctx.p * v + (ctx.rest ? ctx.rest * ctx.U : 0);
+          upd = `${n.name} is MIN, so ${n.name} = min(${fmt(old)}, ${fmt(cv)}) = <b>${fmt(v)}</b> so far, and it can only go lower: <b>${n.name} ≤ ${fmt(v)}</b>.`;
+          if (ctx.rest) upd += ctx.U === INF ? ` The other branch of ${ctx.C} is not seen yet and has <b>no limit</b>, so it could be huge.` : ` The other branch of ${ctx.C} is not seen yet, but it is <b>at most ${fmt(ctx.U)}</b> (the limit).`;
+          const pv = v < 0 ? "(" + fmt(v) + ")" : fmt(v);
+          if (ctx.aC === -INF) chk = {info:`No check: MAX has nothing from another branch yet, so nothing can be skipped. Just work out ${n.name}.`, yes:false};
+          else chk = {txt:`biggest ${ctx.C} = ${ctx.terms.map(t => t + " + ").join("")}${ctx.p}×${pv}${restTerm} = ${fmt(cmax)}  ≤ ${fmt(ctx.aC)} ?`, node:ctx.C, lastOf:n.name, last, yes: cmax <= ctx.aC, ctxWhy:`${ctx.C} can be at most <b>${fmt(cmax)}</b>, but MAX already has <b>${fmt(ctx.aC)}</b> from another branch. So MAX will never choose ${ctx.C}, and the rest of ${n.name} can't change the answer.`};
+        }
+        if (ctx && !chk.yes){ b = Math.min(b, v); if (!last) upd += ` ${ctx.C} could still beat ${fmt(ctx.aC)}, so keep reading.`; }
+        else if (!chk.yes){ const ob = b; b = Math.min(b, v); upd += b !== ob ? ` Not pruned, so update β = min(${fmt(ob)}, ${fmt(v)}) = <b>${fmt(b)}</b>.` : ` β stays ${fmt(b)}.`; }
       }
       Object.assign(st[id], {a, b, v});
       if (!noPrune && chk.yes && !last){
         const rest = n.kids.slice(i + 1); rest.forEach(markCut);
         Object.assign(st[id], {cut:true, cutDir: n.type === "max" ? "≥" : "≤"});
         chk.what = `Skip ${whatCut(rest)} → leaves ${rest.flatMap(leafNames).join(", ")}.`;
-        const why = n.type === "max"
+        const why = chk.ctxWhy ? chk.ctxWhy : n.type === "max"
           ? `${n.name} is MAX and already has ${fmt(v)}, so its value will be <b>${fmt(v)} or more</b>. But the MIN player above already has an option worth β = ${fmt(b)}. MIN will never let the game come down to ${n.name}, so nothing else below ${n.name} matters.`
           : `${n.name} is MIN and already has ${fmt(v)}, so its value will be <b>${fmt(v)} or less</b>. But the MAX player above already has an option worth α = ${fmt(a)}. MAX will never choose to come down to ${n.name}, so nothing else below ${n.name} matters.`;
         snap(id, "prune", `<p>${intro}</p><p>${upd}</p>`, why, chk, c.type === "leaf" ? c.id : null);
@@ -449,7 +450,7 @@ function renderTree(s){
     }
     o += `<text class="nm${isCur && ns.status !== "cut" ? " cur" : ""}" x="${n.x}" y="${n.y + (n.type === "max" ? 5 : n.type === "min" ? -2 : 4)}">${n.name}</text>`;
     if (ns.v != null && ns.status !== "cut") o += `<text class="vl" x="${n.x + 21}" y="${n.y - 8}">${pre(ns)}${fmt(ns.v)}</text>`;
-    if (ns.a != null && ns.status !== "cut") o += `<text class="ab${isCur ? " cur" : ""}" x="${n.x}" y="${n.y + 33}" text-anchor="middle">α ${fmt(ns.a)}  β ${fmt(ns.b)}</text>`;
+    if (ns.a != null && ns.status !== "cut" && !ns.hideAB) o += `<text class="ab${isCur ? " cur" : ""}" x="${n.x}" y="${n.y + 33}" text-anchor="middle">α ${fmt(ns.a)}  β ${fmt(ns.b)}</text>`;
   });
   svg.innerHTML = o;
   const box = svg.parentElement;
@@ -458,12 +459,13 @@ function renderTree(s){
   const tag = s.kind === "prune" ? `<span class="tag prune">PRUNE</span>` : s.kind === "done" ? `<span class="tag done">DONE</span>` : `<span class="tag">Step ${cur + 1}</span>`;
   let chk = "";
   if (s.kind === "go") chk = `<div class="chk wait">No check yet: a node is checked each time a child's value comes back up to it.</div>`;
+  else if (s.chk && s.chk.info) chk = `<div class="chk wait">${s.chk.info}</div>`;
   else if (s.chk && s.chk.yes && s.kind === "prune") chk = `<div class="chk yes"><b>Check at ${s.chk.node}:</b> <span class="mono">${s.chk.txt}</span> <b>YES → PRUNE</b><br>${s.chk.what}</div>`;
-  else if (s.chk) chk = `<div class="chk no"><b>Check at ${s.chk.node}:</b> <span class="mono">${s.chk.txt}</span> <b>NO</b>${s.chk.last ? ` — that was ${s.chk.node}'s last child, so ${s.chk.node} is finished.` : " — keep going to the next child."}</div>`;
+  else if (s.chk) chk = `<div class="chk no"><b>Check at ${s.chk.node}:</b> <span class="mono">${s.chk.txt}</span> <b>NO</b>${s.chk.last ? ` — that was ${s.chk.lastOf || s.chk.node}'s last child, so ${s.chk.lastOf || s.chk.node} is finished.` : " — keep going to the next child."}</div>`;
   $("step").innerHTML = tag + s.html + chk + (s.why ? `<div class="why"><b>Why is this safe?</b> ${s.why}</div>` : "");
   $("side").innerHTML = `<h2>Nodes on the current path</h2><table><tr><th>Node</th><th>Type</th><th>α</th><th>β</th><th>v (best so far)</th>${mode === "ch" ? "<th>range</th>" : ""}</tr>` +
     s.path.map(id => { const n = nodes[id], x = s.st[id];
-      return `<tr class="${id === s.cur ? "cur" : ""}"><td>${n.name}</td><td>${TY(n)}</td><td class="mono">${fmt(x.a)}</td><td class="mono">${fmt(x.b)}</td><td class="mono">${x.v == null ? "–" : pre(x) + fmt(x.v)}</td>${mode === "ch" ? `<td class="mono">${n.type === "chance" && x.lo != null ? `[${fmt(x.lo)}, ${fmt(x.hi)}]` : ""}</td>` : ""}</tr>`; }).join("") + `</table>`;
+      return `<tr class="${id === s.cur ? "cur" : ""}"><td>${n.name}</td><td>${TY(n)}</td><td class="mono">${x.hideAB ? "—" : fmt(x.a)}</td><td class="mono">${x.hideAB ? "—" : fmt(x.b)}</td><td class="mono">${x.v == null ? "–" : pre(x) + fmt(x.v)}</td>${mode === "ch" ? `<td class="mono">${n.type === "chance" && x.lo != null ? `[${fmt(x.lo)}, ${fmt(x.hi)}]` : ""}</td>` : ""}</tr>`; }).join("") + `</table>`;
 }
 
 /* ======================= DPLL ======================= */
