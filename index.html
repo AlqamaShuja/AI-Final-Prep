@@ -211,6 +211,14 @@ M=9, N=48: C(48,10) + C(48,8) = 6,540,715,896 + 377,348,994 = <b>6,918,064,890 �
 </section>
 
 <!-- ============================================================ -->
+<section class="tab" data-title="🎮 Step-by-Step">
+<h2>Step-by-Step Visualiser — Alpha–Beta · Chance Nodes · DPLL</h2>
+<p style="color:var(--muted);margin:4px 0 10px;font-size:14px">Press <b>Next →</b> to watch each step: the α/β values, every prune check, and the exam answer at the end. It includes the sample paper Q1 tree (with and without bounds), the book's Figure 5.2 and 5.12 trees, and DPLL on Exercises 7.20 / 7.17 / 7.18. You can also enter your own tree or clauses. <a href="visual/index.html" target="_blank" rel="noopener" style="color:var(--accent)">Open in a new tab ↗</a></p>
+<iframe src="visual/index.html" title="Step-by-step visualiser" loading="lazy"
+  style="width:100%;height:calc(100vh - 130px);min-height:560px;border:1px solid var(--border);border-radius:10px;background:var(--bg)"></iframe>
+</section>
+
+<!-- ============================================================ -->
 <section class="tab" data-title="Ch 5 · Adversarial">
 <h2>Chapter 5 — Adversarial Search</h2>
 <div class="card">
@@ -458,7 +466,7 @@ S6: B⇒C     → (¬B∨C)</pre>
 <li>No pure or unit symbols left → <b>branch A=T</b>: (¬B∨A), (¬E∨A) are satisfied; (¬A∨B∨E) → (B∨E).
   <ul><li><b>B=T</b>: units F (from ¬B∨F) and C (from ¬B∨C); (¬C∨¬F∨¬B) → ¬C∨¬F → with F=T it becomes unit ¬C, which conflicts with C → <span class="no">fail</span>.</li>
       <li><b>B=F</b>: (B∨E) → unit E; (¬E∨B) → unit ¬E → conflict → <span class="no">fail</span>.</li></ul></li>
-<li><b>Backtrack A=F</b>: (¬B∨A) → unit ¬B; (¬E∨A) → unit ¬E. Set B=F, E=F → all clauses satisfied ✓.</li>
+<li><b>Backtrack A=F</b>: (¬B∨A) → ¬B; (¬E∨A) → ¬E. Now E appears only as ¬E → <b>pure</b> → E=F; then B appears only as ¬B → <b>pure</b> → B=F. All clauses satisfied ✓. (They are also unit clauses; the book's DPLL checks pure symbols first, but either rule gives the same result.)</li>
 </ol>
 <b>Model: A=F, B=F, E=F, D=T</b>, C and F free. (This agrees with 7.12: ¬A∧¬B.)
 </div></details>
