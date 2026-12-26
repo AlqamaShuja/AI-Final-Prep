@@ -169,6 +169,10 @@ const AB_PRESETS = [
 const CH_PRESETS = [
   {name:"Sample paper Q1 (a), (b): no bounds on leaves", tree: MX(CH([.5,.5], MN(2,2), MN(1,2)), CH([.5,.5], MN(0,2), MN(-1,0)))},
   {name:"Sample paper Q1 (c), (d): leaves bounded in [−2, 2]", tree: MX(CH([.5,.5], MN(2,2), MN(1,2)), CH([.5,.5], MN(0,2), MN(-1,0))), L:-2, U:2},
+  {name:"Practice 1: leaves 3 1 4 4 0 3 2 4, no bounds", tree: MX(CH([.5,.5], MN(3,1), MN(4,4)), CH([.5,.5], MN(0,3), MN(2,4)))},
+  {name:"Practice 1: same tree, leaves bounded in [0, 4]", tree: MX(CH([.5,.5], MN(3,1), MN(4,4)), CH([.5,.5], MN(0,3), MN(2,4))), L:0, U:4},
+  {name:"Practice 2: probabilities 0.6 / 0.4, no bounds", tree: MX(CH([.6,.4], MN(4,5), MN(2,3)), CH([.6,.4], MN(1,4), MN(3,0)))},
+  {name:"Practice 2: same tree, leaves bounded in [0, 5]", tree: MX(CH([.6,.4], MN(4,5), MN(2,3)), CH([.6,.4], MN(1,4), MN(3,0))), L:0, U:5},
   {name:"Book Figure 5.12 (left tree, probabilities 0.9 / 0.1)", tree: MX(CH([.9,.1], MN(2,2), MN(3,3)), CH([.9,.1], MN(1,1), MN(4,4)))},
   {name:"Book Figure 5.12 (right tree, same order, values 20/30/400)", tree: MX(CH([.9,.1], MN(20,20), MN(30,30)), CH([.9,.1], MN(1,1), MN(400,400)))},
   {name:"Make your own chance tree…", custom:true}
