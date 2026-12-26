@@ -519,6 +519,128 @@ S6: B⇒C     → (¬B∨C)</pre>
 </section>
 
 <!-- ============================================================ -->
+<section class="tab" data-title="Ch 8 · Basics (start here)">
+<h2>Chapter 8 for Beginners — First-Order Logic from zero</h2>
+<div class="note">Read this tab top to bottom once, then go to the <b>Ch 8 · FOL</b> tab for the exercises. All examples are from the book (Section 8.2: Richard, King John, the crown).</div>
+
+<div class="card">
+<b>1. Why a new logic?</b>
+<p>In Chapter 7 (propositional logic), every fact is one whole symbol like <code>P</code> or <code>B₁,₁</code>. It can't see <i>inside</i> a fact. To say "every square next to a pit is breezy", you need a separate rule for <b>every square</b> (16 rules for a 4×4 world).</p>
+<p><b>First-order logic (FOL)</b> talks about <b>objects</b> and can say something about <b>all</b> of them in one sentence.</p>
+</div>
+
+<div class="card">
+<b>2. A world has three kinds of things</b>
+<table>
+<tr><th>Thing</th><th>Meaning</th><th>Book example</th></tr>
+<tr><td><b>Objects</b></td><td>the "things" in the world</td><td>Richard, John, the crown</td></tr>
+<tr><td><b>Relations</b></td><td>true/false facts about objects</td><td>Richard is a brother of John · John is a king</td></tr>
+<tr><td><b>Functions</b></td><td>give you back <b>another object</b></td><td>the left leg of John</td></tr>
+</table>
+<p><a href="husnain/figs/fig_8_2.png" target="_blank"><img src="husnain/figs/fig_8_2.png" alt="Book Figure 8.2" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 8.2 (p. 291): 5 objects, the relations <i>brother</i>, <i>on head</i>, <i>person</i>, <i>king</i>, <i>crown</i>, and the function <i>left leg</i>. Click to enlarge.</small></p>
+</div>
+
+<div class="card">
+<b>3. The symbols you write</b>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Example</th><th>Gives back</th></tr>
+<tr><td><b>Constant</b></td><td>a name for one object</td><td><code>Richard</code>, <code>John</code></td><td>an object</td></tr>
+<tr><td><b>Predicate</b></td><td>a relation</td><td><code>King(John)</code>, <code>Brother(Richard, John)</code></td><td><b>true / false</b></td></tr>
+<tr><td><b>Function</b></td><td>a mapping</td><td><code>LeftLeg(John)</code></td><td>an <b>object</b></td></tr>
+<tr><td><b>Variable</b></td><td>"some object", unnamed</td><td><code>x</code>, <code>y</code></td><td>an object</td></tr>
+</table>
+<p><b>Key difference:</b> <code>LeftLeg(John)</code> is a <b>thing</b> (a leg). <code>King(John)</code> is a <b>fact</b> (true or false).<br>Constants, variables and functions are called <b>terms</b>: they name objects.</p>
+</div>
+
+<div class="card">
+<b>4. Building sentences</b>
+<ul>
+<li><b>Atomic sentence</b> = one predicate: <code>Brother(Richard, John)</code> → "Richard is John's brother."</li>
+<li>Functions can go inside: <code>Married(Father(Richard), Mother(John))</code> → "Richard's father is married to John's mother."</li>
+<li><b>Join sentences</b> with the same connectives as Ch 7: <code>¬</code> not · <code>∧</code> and · <code>∨</code> or · <code>⇒</code> if…then · <code>⇔</code> if and only if.<br>Example: <code>King(Richard) ∨ King(John)</code></li>
+</ul>
+</div>
+
+<div class="card">
+<b>5. Quantifiers (the important part)</b>
+<table>
+<tr><th>Symbol</th><th>Read as</th><th>Book example</th></tr>
+<tr><td><code>∀x</code></td><td>"for <b>every</b> x"</td><td><code>∀x King(x) ⇒ Person(x)</code> → All kings are persons</td></tr>
+<tr><td><code>∃x</code></td><td>"there <b>exists</b> some x"</td><td><code>∃x Crown(x) ∧ OnHead(x, John)</code> → King John has a crown on his head</td></tr>
+</table>
+</div>
+
+<div class="card">
+<b>⭐ 6. The two golden rules (most marks are lost here)</b>
+<p><b>Rule 1: <code>∀</code> goes with <code>⇒</code></b></p>
+<ul>
+<li>✅ <code>∀x King(x) ⇒ Person(x)</code>: <i>if</i> x is a king, <i>then</i> x is a person.</li>
+<li>❌ <code>∀x King(x) ∧ Person(x)</code>: says <b>everything</b> is a king and a person, even the crown and John's leg.</li>
+</ul>
+<p><b>Rule 2: <code>∃</code> goes with <code>∧</code></b></p>
+<ul>
+<li>✅ <code>∃x Crown(x) ∧ OnHead(x, John)</code>: some x is a crown <b>and</b> it is on John's head.</li>
+<li>❌ <code>∃x Crown(x) ⇒ OnHead(x, John)</code>: true as soon as <b>anything is not a crown</b> (e.g. Richard: "if Richard is a crown then…" is automatically true). Says nothing useful.</li>
+</ul>
+<div class="note"><b>Memory:</b> "All A are B" → <code>∀x A(x) ⇒ B(x)</code> · "Some A is B" → <code>∃x A(x) ∧ B(x)</code></div>
+</div>
+
+<div class="card">
+<b>7. Two quantifiers: order matters</b>
+<table>
+<tr><th>Sentence</th><th>Meaning</th></tr>
+<tr><td><code>∀x ∃y Loves(x, y)</code></td><td><b>Everybody loves somebody</b> (each person has <i>their own</i> someone)</td></tr>
+<tr><td><code>∃y ∀x Loves(x, y)</code></td><td><b>There is someone who is loved by everyone</b> (one single person)</td></tr>
+</table>
+<p>Read left to right: whatever comes <b>first</b> is chosen <b>first</b>.</p>
+</div>
+
+<div class="card">
+<b>8. ∀ and ∃ are connected through ¬</b>
+<p>"Everyone likes ice cream" = "nobody does <b>not</b> like ice cream":</p>
+<p><code>∀x Likes(x, IceCream) ≡ ¬∃x ¬Likes(x, IceCream)</code></p>
+<ul>
+<li><code>¬∀x P ≡ ∃x ¬P</code> ("not everyone" = "someone doesn't")</li>
+<li><code>¬∃x P ≡ ∀x ¬P</code> ("nobody" = "everyone doesn't")</li>
+</ul>
+</div>
+
+<div class="card">
+<b>9. Equality ( = )</b>
+<p><code>=</code> says two terms are the <b>same object</b>. Use it for counting.</p>
+<p>"Richard has <b>at least two</b> brothers":<br><code>∃x, y Brother(x, Richard) ∧ Brother(y, Richard) ∧ ¬(x = y)</code></p>
+<p>Without <code>¬(x = y)</code>, x and y could be the <b>same</b> brother, so it would only mean "at least one".</p>
+</div>
+
+<div class="card">
+<b>10. How to translate any sentence (exam method)</b>
+<p>Example: <i>"Brothers are siblings."</i></p>
+<ol>
+<li><b>Who?</b> All pairs x, y → <code>∀x, y</code></li>
+<li><b>All or some?</b> All → use <code>⇒</code></li>
+<li><b>If-part:</b> x is a brother of y → <code>Brother(x, y)</code></li>
+<li><b>Then-part:</b> x is a sibling of y → <code>Sibling(x, y)</code></li>
+<li><b>Join:</b> <code>∀x, y Brother(x, y) ⇒ Sibling(x, y)</code></li>
+<li><b>Define your symbols</b> (examiners want this):<br>Predicates: <code>Brother(x, y)</code>: x is a brother of y; <code>Sibling(x, y)</code>: x is a sibling of y. Functions: none. Constants: none.</li>
+</ol>
+</div>
+
+<details><summary>11. Self-test: try each one, then click to check</summary>
+<div class="ans">
+<table>
+<tr><th>English</th><th>FOL</th></tr>
+<tr><td>All kings are persons</td><td><code>∀x King(x) ⇒ Person(x)</code></td></tr>
+<tr><td>John has a crown on his head</td><td><code>∃x Crown(x) ∧ OnHead(x, John)</code></td></tr>
+<tr><td>Everybody loves somebody</td><td><code>∀x ∃y Loves(x, y)</code></td></tr>
+<tr><td>Someone is loved by everyone</td><td><code>∃y ∀x Loves(x, y)</code></td></tr>
+<tr><td>Nobody dislikes ice cream</td><td><code>¬∃x ¬Likes(x, IceCream)</code></td></tr>
+<tr><td>Richard has at least two brothers</td><td><code>∃x, y Brother(x, Richard) ∧ Brother(y, Richard) ∧ ¬(x = y)</code></td></tr>
+</table>
+<p>Next: open the <b>Ch 8 · FOL</b> tab and do Ex 8.10 and 8.11. They use exactly the method in point 10.</p>
+</div>
+</details>
+</section>
+
 <section class="tab" data-title="Ch 8 · FOL">
 <h2>Chapter 8 — First-Order Logic (Ex 8.1–8.11)</h2>
 <div class="card">
