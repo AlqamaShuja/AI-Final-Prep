@@ -240,7 +240,11 @@ function runTree(){
             <span class="mono">α′ = (α − sum so far − rest-prob × U) / p = (${fmt(a)} − ${fmt(sum)} − ${fmt(small ? 0 : restP)} × ${fmt(U)}) / ${p} = ${fmt(ai)}</span><br>
             <span class="mono">β′ = (β − sum so far − rest-prob × L) / p = ${fmt(bi)}</span><br>
             (If ${c.name}'s value falls below α′, the chance node can't reach α any more; if it goes above β′, it must exceed β.)`;
-          if (L === -INF && ai === -INF && bi === INF) how2 = `No bounds on the leaves, and nothing finished yet that could limit it, so it gets α = −∞, β = +∞.`;
+          if (L === -INF && ai === -INF && bi === INF){
+            if (a === -INF && b === INF) how2 = `Nothing is guaranteed above yet (α = −∞, β = +∞), so it gets α = −∞, β = +∞.`;
+            else how2 = `<b>It does NOT copy ${n.name}'s α = ${fmt(a)}.</b> ${n.name} is an <i>average</i>: ${n.name} = ${n.p.map((pp, j) => pp + "×" + nodes[n.kids[j]].name).join(" + ")}. The other child${n.kids.length - i > 2 ? "ren are" : " is"} not seen yet and, with no bounds on the leaves, could be any huge number that lifts the average above α, whatever ${c.name} is. So no value of ${c.name} can rule ${n.name} out → ${c.name} gets <b>α = −∞, β = +∞</b>.<br><span class="mono">α′ = (α − sum so far − rest-prob × U) / p = (${fmt(a)} − ${fmt(sum)} − ${fmt(restP)} × +∞) / ${p} = −∞</span>`;
+          }
+          else if (L === -INF && small) how2 = `This is ${n.name}'s <b>last</b> child, so nothing is left to balance it. ${n.name} beats α = ${fmt(a)} only if ${fmt(sum)} + ${p}×${c.name} &gt; ${fmt(a)}, i.e. ${c.name} &gt; (${fmt(a)} − ${fmt(sum)}) / ${p} = <b>${fmt(ai)}</b>. So ${c.name} gets <b>α = ${fmt(ai)}</b>, β = ${fmt(bi)}.`;
           cv = S(c.id, Math.max(ai, -INF), bi, how2);
           if (st[c.id].cut) anyCut = true;
           intro = `<b>${c.name}</b> is finished: <b>${pre(st[c.id])}${fmt(cv)}</b>. Take it back up to chance node <b>${n.name}</b> (probability ${p}).`;
