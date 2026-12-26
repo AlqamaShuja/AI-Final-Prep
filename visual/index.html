@@ -12,13 +12,20 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
-  .wrap{max-width:1100px;margin:auto;padding:14px 18px 50px}
-  h1{font-size:20px;margin:4px 0 2px} .sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+  html,body{height:100%}
+  .app{display:flex;flex-direction:column;height:100vh;padding:8px 14px 8px}
+  header.top{flex:0 0 auto}
+  .ttl{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  h1{font-size:18px;margin:0} .sub{color:var(--muted);font-size:13px}
+  .cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+  .left,.right{min-height:0;overflow-y:auto;padding-right:4px}
+  .right .card:first-child,.left .card:first-child{margin-top:0}
+  @media (max-width:900px){.app{height:auto}.cols{display:block}.left,.right{overflow:visible}}
   h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
-  .modes{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+  .modes{display:flex;gap:6px;flex-wrap:wrap}
   .modes button{background:var(--panel);color:var(--muted);border:1px solid var(--border);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:14px}
   .modes button.on{background:var(--accent);color:#0b1020;border-color:var(--accent);font-weight:600}
-  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 8px}
   select,input[type=text],textarea{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font:inherit;font-size:14px}
   textarea{width:100%;font-family:Consolas,monospace;min-height:120px}
   button.b{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:14px}
@@ -27,14 +34,14 @@
   .custom{display:none;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px}
   .custom.on{display:block} .custom .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0}
   .err{color:var(--bad);font-size:13px;min-height:18px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:10px 0}
   .treebox{overflow-x:auto;padding:6px}
-  svg{display:block;width:100%;height:auto}
+  svg{display:block;width:100%;height:auto;max-height:46vh}
   .controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .controls input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
   .count{color:var(--muted);font-size:13px;min-width:60px;text-align:right}
-  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
-  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+  .grid .card{margin:0}
   .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:20px;background:#1b2a40;color:var(--accent);margin-bottom:6px}
   .tag.prune{background:#3a1715;color:var(--bad)} .tag.done{background:#13301f;color:var(--good)} .tag.warn{background:#3a2a10;color:var(--warn)}
   .chk{border-radius:8px;padding:8px 11px;margin:8px 0;font-size:14px}
@@ -77,7 +84,11 @@
   .wk{border-color:var(--accent)} .wk h2{font-size:17px} .wk h3{font-size:15px;color:var(--warn);margin:16px 0 6px}
   .wk .lead{margin:2px 0 8px} .wk .small{font-size:13.5px;color:var(--muted)}
   .wk .stp{display:flex;gap:10px;margin:8px 0} .wk .stp .no{flex:0 0 24px;height:24px;border-radius:50%;background:var(--accent);color:#0b1020;font-weight:700;text-align:center;line-height:24px;font-size:13px}
-  .wk .calc{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-family:Consolas,monospace;font-size:14.5px;white-space:pre;overflow-x:auto;margin:6px 0;line-height:1.7}
+  .wk .calc{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-family:Consolas,monospace;font-size:14.5px;overflow-x:auto;margin:6px 0;line-height:1.7}
+  .wk .calc > div{white-space:pre;padding:0 6px;border-radius:5px}
+  .wk .hl{background:#1b3a5c !important;box-shadow:inset 3px 0 0 var(--accent);transition:background .2s}
+  .wk tr.hl td{background:#1b3a5c}
+  .wk .ansbox.hl,.wk .cmp.hl{box-shadow:0 0 0 2px var(--accent)}
   .wk .tblw{overflow-x:auto} .wk td,.wk th{vertical-align:top}
   .wk .ansbox{background:#13301f;border-left:3px solid var(--good);border-radius:8px;padding:8px 12px;margin:10px 0}
   .wk .cmp{background:#221d10;border-left:3px solid var(--warn);border-radius:8px;padding:8px 12px;margin:10px 0}
@@ -85,177 +96,146 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Step-by-step visualiser</h1>
-<p class="sub">Pick a topic, pick a tree / problem, then press <b>Next →</b> (or the → key) one step at a time. The box on the left explains what happens and <b>why</b>; the table shows the numbers you would write in the exam.</p>
-
-<div class="modes" id="modes">
-  <button data-m="ab" class="on">Alpha–Beta pruning</button>
-  <button data-m="ch">Chance nodes (Expectiminimax)</button>
-  <button data-m="dp">DPLL</button>
-</div>
-
-<!-- ========== TREE MODES (alpha-beta + chance) ========== -->
-<div id="treeMode">
+<div class="app">
+<header class="top">
+  <div class="ttl"><h1>Step-by-step visualiser</h1><span class="sub">Press <b>Next →</b> (or the → key). Left: the tree and what happens at each step. Right: the full calculation, and the line for the current step lights up.</span></div>
   <div class="bar">
+    <div class="modes" id="modes">
+      <button data-m="ab" class="on">Alpha–Beta pruning</button>
+      <button data-m="ch">Chance nodes (Expectiminimax)</button>
+      <button data-m="dp">DPLL</button>
+    </div>
     <select id="preset"></select>
+    <select id="dpreset" class="hide"></select>
   </div>
-  <div class="custom" id="customAB">
-    <div class="row">
-      <select id="cdepth"><option value="2">2 levels (MAX, MIN)</option><option value="3" selected>3 levels (MAX, MIN, MAX)</option><option value="4">4 levels (MAX, MIN, MAX, MIN)</option></select>
-      <select id="cbranch"><option value="2" selected>2 children each</option><option value="3">3 children each</option></select>
-    </div>
-    <div class="row"><input type="text" id="cleaves" style="flex:1" value="3 5 6 9 1 2 0 -1" aria-label="Leaf values"> <button class="b primary" id="cgo">Build tree</button></div>
-    <div class="err" id="cerr"></div>
-  </div>
-  <div class="custom" id="customCH">
-    <div class="row" style="color:var(--muted);font-size:13px">Shape: MAX root → 2 CHANCE nodes → 2 MIN nodes each → 2 leaves each (8 leaves, like the sample paper).</div>
-    <div class="row">Leaves: <input type="text" id="chleaves" style="flex:1" value="2 2 1 2 0 2 -1 0"></div>
-    <div class="row">Probabilities: <input type="text" id="chp" value="0.5 0.5" style="width:110px">
-      Leaf bounds (optional): <input type="text" id="chb" value="" placeholder="e.g. -2 2" style="width:110px">
-      <button class="b primary" id="chgo">Build tree</button></div>
-    <div class="err" id="cherr"></div>
-  </div>
+</header>
 
-  <div class="card treebox"><svg id="tree" role="img" aria-label="Game tree"></svg>
-    <div class="legend">
-      <span style="--c:var(--accent)">current node</span>
-      <span style="--c:#3a3320">finished node</span>
-      <span style="--c:#2a1514">pruned (never looked at)</span>
-      <span style="--c:var(--panel2)">not visited yet</span>
+<div class="cols">
+<div class="left">
+  <div id="treeMode">
+    <div class="card treebox"><svg id="tree" role="img" aria-label="Game tree"></svg>
+      <div class="legend">
+        <span style="--c:var(--accent)">current node</span>
+        <span style="--c:#3a3320">finished node</span>
+        <span style="--c:#2a1514">pruned (never looked at)</span>
+        <span style="--c:var(--panel2)">not visited yet</span>
+      </div>
     </div>
   </div>
-</div>
-
-<!-- ========== DPLL MODE ========== -->
-<div id="dpMode" class="hide">
-  <div class="bar"><select id="dpreset"></select></div>
-  <div class="custom" id="customDP">
-    <div style="color:var(--muted);font-size:13px;margin-bottom:4px">One clause per line. Write literals separated by spaces or ∨; negate with ¬, - or ~. Example: <span class="mono">-A B E</span></div>
-    <textarea id="dpText"></textarea>
-    <div class="row"><button class="b primary" id="dpgo">Build</button></div>
-    <div class="err" id="dperr"></div>
+  <div id="dpMode" class="hide">
+    <div class="card"><h2>Clauses</h2><div class="clauses" id="clauses"></div></div>
   </div>
-  <div class="card"><h2>Clauses</h2><div class="clauses" id="clauses"></div></div>
+
+  <div class="card controls">
+    <button class="b" id="reset">⏮ Start</button>
+    <button class="b" id="prev">← Back</button>
+    <button class="b primary" id="next">Next →</button>
+    <button class="b" id="play">▶ Play</button>
+    <input type="range" id="slider" min="0" value="0" aria-label="Step">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="step" aria-live="polite"></div>
+    <div class="card" id="side"></div>
+  </div>
 </div>
 
-<div class="card controls">
-  <button class="b" id="reset">⏮ Start</button>
-  <button class="b" id="prev">← Back</button>
-  <button class="b primary" id="next">Next →</button>
-  <button class="b" id="play">▶ Play</button>
-  <input type="range" id="slider" min="0" value="0" aria-label="Step">
-  <span class="count" id="count"></span>
+<div class="right" id="rightCol">
+  <div class="card wk hide" id="worked"></div>
+  <div class="card answer" id="answer"><h2>Exam answer</h2><pre id="answerText"></pre></div>
+  <div class="card rules" id="rules"></div>
+</div>
+</div>
 </div>
 
-<div class="grid">
-  <div class="card" id="step" aria-live="polite"></div>
-  <div class="card" id="side"></div>
+<!-- custom-tree inputs are not used any more (book examples only); kept hidden so old handlers still find them -->
+<div class="hide">
+  <div id="customAB"><select id="cdepth"><option value="2">2</option></select><select id="cbranch"><option value="2">2</option></select><input id="cleaves"><button id="cgo"></button><div id="cerr"></div></div>
+  <div id="customCH"><input id="chleaves"><input id="chp"><input id="chb"><button id="chgo"></button><div id="cherr"></div></div>
+  <div id="customDP"><textarea id="dpText"></textarea><button id="dpgo"></button><div id="dperr"></div></div>
 </div>
 
-<div class="card wk hide" id="worked"></div>
-<div class="card answer" id="answer"><h2>Exam answer</h2><pre id="answerText"></pre></div>
-<div class="card rules" id="rules"></div>
-</div>
-
-<!-- ============ FULL CALCULATIONS (shown under the visualiser) ============ -->
+<!-- ============ FULL CALCULATIONS (shown on the right; data-k = which step lights the line) ============ -->
 <template id="wk-ch0">
-<h2>Full calculation — Book Exercise 5.16 (= Sample paper Q1), parts (a) and (b)</h2>
+<h2>Full calculation — Book Exercise 5.16 (= Sample Q1), parts (a) and (b)</h2>
 <p class="lead">Leaves left → right: <b>L1=2, L2=2, L3=1, L4=2, L5=0, L6=2, L7=−1, L8=0</b>. Every chance branch has probability <b>0.5</b>.</p>
 
 <h3>Part (a): value of every node</h3>
 <div class="stp"><span class="no">1</span><div><b>MIN nodes take the smallest leaf below them</b>
-<div class="calc">D = min(2, 2)  = 2
-E = min(1, 2)  = 1
-F = min(0, 2)  = 0
-G = min(−1, 0) = −1</div></div></div>
-<div class="stp"><span class="no">2</span><div><b>Chance nodes take the average: multiply each child by its probability, then add</b>
-<div class="calc">B = 0.5 × D + 0.5 × E = 0.5 × 2 + 0.5 × 1    = 1 + 0.5 =  1.5
-C = 0.5 × F + 0.5 × G = 0.5 × 0 + 0.5 × (−1) = 0 − 0.5 = −0.5</div></div></div>
+<div class="calc"><div data-k="D">D = min(2, 2)  = 2</div><div data-k="E">E = min(1, 2)  = 1</div><div data-k="F">F = min(0, 2)  = 0</div><div data-k="G">G = min(−1, 0) = −1</div></div></div></div>
+<div class="stp"><span class="no">2</span><div><b>Chance nodes take the average: probability × value, then add</b>
+<div class="calc"><div data-k="B">B = 0.5×D + 0.5×E = 0.5×2 + 0.5×1    = 1 + 0.5 =  1.5</div><div data-k="C">C = 0.5×F + 0.5×G = 0.5×0 + 0.5×(−1) = 0 − 0.5 = −0.5</div></div></div></div>
 <div class="stp"><span class="no">3</span><div><b>MAX (root) takes the biggest</b>
-<div class="calc">A = max(B, C) = max(1.5, −0.5) = 1.5   →   best move: LEFT (to B)</div></div></div>
+<div class="calc"><div data-k="A">A = max(1.5, −0.5) = 1.5   →  best move: LEFT (to B)</div></div></div></div>
 
 <h3>Part (b): do we need leaves 7 and 8?</h3>
-<p>Leaves are read left to right. The only question each time is: <b>"Can C still beat B's 1.5?"</b> If not, stop.</p>
+<p>After each leaf, ask one question: <b>"Can C still beat B's 1.5?"</b> If not, stop.</p>
 <div class="tblw"><table>
-<tr><th>After reading</th><th>What we now know</th><th>Can C still be more than 1.5?</th><th>So…</th></tr>
-<tr><td>L1 – L4</td><td>B = 1.5 exactly</td><td>—</td><td>MAX is sure of 1.5 from B</td></tr>
-<tr><td>L5 = 0</td><td>F ≤ 0 (MIN can only go lower)</td><td>C = 0.5×F + 0.5×G. G not seen; it could be 100 → C ≈ 50. <b class="g">Yes</b></td><td>continue</td></tr>
-<tr><td>L6 = 2</td><td>F = 0</td><td>C = 0.5×0 + 0.5×G = 0.5×G. C &gt; 1.5 needs G &gt; 3. G still unknown → <b class="g">Yes</b></td><td><b>must read L7</b></td></tr>
-<tr><td>L7 = −1</td><td>G ≤ −1 (MIN can only go lower)</td><td>C ≤ 0.5×0 + 0.5×(−1) = −0.5, which is less than 1.5 → <b class="r">No</b></td><td><b>stop</b></td></tr>
-<tr><td>L8</td><td colspan="2">C can never beat B, so L8 can't change the answer</td><td><b class="r">skip L8 ✂</b></td></tr>
+<tr><th>After</th><th>We know</th><th>Can C still be more than 1.5?</th><th>So…</th></tr>
+<tr data-k="L1 L2 L3 L4 A"><td>L1–L4</td><td>B = 1.5</td><td>—</td><td>MAX is sure of 1.5</td></tr>
+<tr data-k="L5"><td>L5 = 0</td><td>F ≤ 0</td><td>C = 0.5×F + 0.5×G. G not seen, could be 100 → <b class="g">Yes</b></td><td>continue</td></tr>
+<tr data-k="L6"><td>L6 = 2</td><td>F = 0</td><td>C = 0.5×G. Needs G &gt; 3. G unknown → <b class="g">Yes</b></td><td><b>read L7</b></td></tr>
+<tr data-k="L7"><td>L7 = −1</td><td>G ≤ −1</td><td>C ≤ 0.5×0 + 0.5×(−1) = −0.5 &lt; 1.5 → <b class="r">No</b></td><td><b>stop</b></td></tr>
+<tr data-k="PRUNE"><td>L8</td><td colspan="2">C can never beat B, so L8 can't change anything</td><td><b class="r">skip ✂</b></td></tr>
 </table></div>
-<div class="ansbox"><b>Answer (b):</b> After 6 leaves: <b>yes</b>, we must look at L7, because with no limit on leaf values G could be huge. After 7 leaves: <b>no</b>, L8 isn't needed, because G ≤ −1 already makes C ≤ −0.5 &lt; 1.5.</div>
+<div class="ansbox" data-k="END"><b>Answer (b):</b> After 6 leaves: <b>yes</b>, L7 is needed (G could be huge). After 7 leaves: <b>no</b>, L8 isn't needed (G ≤ −1 makes C ≤ −0.5 &lt; 1.5).</div>
 
-<h3>What do the α numbers on the tree mean?</h3>
+<h3>Why these α numbers on the tree?</h3>
 <ul class="simple">
-<li><b>α = "the number this node must beat to be useful to MAX".</b></li>
-<li><b>D, E: α = −∞.</b> B is the first branch, so MAX has nothing yet. There's nothing to beat.</li>
-<li><b>A and C: α = 1.5.</b> MAX already has 1.5 from B, so C must beat 1.5.</li>
-<li><b>F: α = −∞.</b> C is an <i>average</i> of F and G. G isn't seen yet and could be huge, so <b>no value of F alone</b> can stop C from beating 1.5. There's nothing F has to beat.</li>
-<li><b>G: α = 3.</b> Now F = 0 is known. C = 0.5×0 + 0.5×G beats 1.5 only if G &gt; 3. G's first leaf is −1, which is not more than 3 → stop (L8 pruned).</li>
+<li><b>α = the number a node must beat to be useful to MAX.</b></li>
+<li data-k="D E">D, E: α = −∞, because B is the first branch and MAX has nothing yet.</li>
+<li data-k="C">A, C: α = 1.5, because MAX already has 1.5 from B.</li>
+<li data-k="F">F: α = −∞. C is an <i>average</i> of F and G. G is not seen yet and could be huge, so no value of F alone can rule C out.</li>
+<li data-k="G">G: α = 3. F = 0 is known, so C = 0.5×G beats 1.5 only if G &gt; 3. G's first leaf is −1 → stop.</li>
 </ul>
 </template>
 
 <template id="wk-ch1">
-<h2>Full calculation — Book Exercise 5.16 (= Sample paper Q1), parts (c) and (d)</h2>
-<p class="lead">Same tree. New information: <b>every leaf is between −2 and 2</b>. This lets us say "G can be <i>at most</i> 2" before we see it.</p>
+<h2>Full calculation — Book Exercise 5.16 (= Sample Q1), parts (c) and (d)</h2>
+<p class="lead">Same tree, plus: <b>every leaf is between −2 and 2</b>. So before seeing it, we already know G ≤ 2 (and E ≤ 2).</p>
 
 <h3>Part (c): range of B after the first two leaves</h3>
-<div class="stp"><span class="no">1</span><div><b>First two leaves → D</b>
-<div class="calc">D = min(L1, L2) = min(2, 2) = 2</div></div></div>
-<div class="stp"><span class="no">2</span><div><b>E is not seen yet, but it must be between −2 and 2</b>
-<div class="calc">B = 0.5 × D + 0.5 × E = 0.5 × 2 + 0.5 × E = 1 + 0.5 × E</div></div></div>
-<div class="stp"><span class="no">3</span><div><b>Put in the smallest and the largest possible E</b>
-<div class="calc">smallest:  E = −2  →  B = 1 + 0.5 × (−2) = 1 − 1 = 0
-largest:   E =  2  →  B = 1 + 0.5 × 2    = 1 + 1 = 2</div></div></div>
-<div class="ansbox"><b>Answer (c):</b> B is in the range <b>[0, 2]</b>.</div>
+<div class="calc"><div data-k="D">D = min(L1, L2) = min(2, 2) = 2</div><div data-k="B">B = 0.5×D + 0.5×E = 0.5×2 + 0.5×E = 1 + 0.5×E</div><div data-k="B">E smallest = −2  →  B = 1 + 0.5×(−2) = 0</div><div data-k="B">E largest  =  2  →  B = 1 + 0.5×2    = 2</div></div>
+<div class="ansbox"><b>Answer (c):</b> B is in <b>[0, 2]</b>.</div>
 
 <h3>Part (d): which leaves need not be evaluated?</h3>
 <div class="tblw"><table>
-<tr><th>After reading</th><th>What we now know</th><th>Best case for C (largest it could be)</th><th>So…</th></tr>
-<tr><td>L1 – L4</td><td>B = 1.5 exactly</td><td>—</td><td>MAX is sure of 1.5 from B</td></tr>
-<tr><td>L5 = 0</td><td>F ≤ 0</td><td>F at most 0, G at most 2 (the limit):<br>C ≤ 0.5×0 + 0.5×2 = <b>1</b>. And 1 &lt; 1.5 → <b class="r">C can never beat B</b></td><td><b>stop</b></td></tr>
-<tr><td>L6, L7, L8</td><td colspan="2">Can't change the answer</td><td><b class="r">skip all three ✂</b></td></tr>
+<tr><th>After</th><th>We know</th><th>Largest C could be</th><th>So…</th></tr>
+<tr data-k="L1 L2 L3 L4 A"><td>L1–L4</td><td>B = 1.5</td><td>—</td><td>MAX is sure of 1.5</td></tr>
+<tr data-k="L5"><td>L5 = 0</td><td>F ≤ 0</td><td>F at most 0, G at most 2:<br>C ≤ 0.5×0 + 0.5×2 = <b>1</b> &lt; 1.5 → <b class="r">can't beat B</b></td><td><b>stop</b></td></tr>
+<tr data-k="PRUNE"><td>L6, L7, L8</td><td colspan="2">can't change the answer</td><td><b class="r">skip ✂</b></td></tr>
 </table></div>
-<div class="ansbox"><b>Answer (d):</b> Circle <b>L6, L7, L8</b>.</div>
-<div class="cmp"><b>Why more pruning than in part (b)?</b> Without limits, G could be anything, so we had to keep reading. With the limit "G ≤ 2", one leaf (L5 = 0) is already enough to show that C ≤ 1 &lt; 1.5.
-<div class="calc">No limits  (b):  skip L8 only
-Limit [−2,2] (d):  skip L6, L7, L8</div></div>
-<p class="small">On the tree, F shows <b>α = 1</b>: C beats 1.5 only if 0.5×F + 0.5×G &gt; 1.5. With G at most 2, that means 0.5×F + 1 &gt; 1.5, so F &gt; 1. F's first leaf is 0, which is not more than 1 → prune.</p>
+<div class="ansbox" data-k="END"><b>Answer (d):</b> circle <b>L6, L7, L8</b>.</div>
+<div class="cmp"><b>Why more pruning than in (b)?</b> The limit "G ≤ 2" means one leaf (L5 = 0) is already enough to show C ≤ 1 &lt; 1.5.
+<div class="calc"><div>No limits     (b):  skip L8 only</div><div>Limit [−2, 2] (d):  skip L6, L7, L8</div></div></div>
+<p class="small" data-k="F">On the tree, F has <b>α = 1</b>: C beats 1.5 only if 0.5×F + 0.5×G &gt; 1.5. With G at most 2 that is 0.5×F + 1 &gt; 1.5, so F &gt; 1. F's first leaf is 0 → prune.</p>
 </template>
 
 <template id="wk-ch2">
 <h2>Full calculation — Book Figure 5.12</h2>
-<p class="lead">The same tree is shown twice. Probabilities are <b>0.9</b> (left branch) and <b>0.1</b> (right branch). Each MIN node has two equal leaves, so its value is just that number.</p>
+<p class="lead">Probabilities <b>0.9</b> (left) and <b>0.1</b> (right). Each MIN node has two equal leaves, so its value is just that number.</p>
 <h3>Left tree (leaves 2, 3, 1, 4)</h3>
-<div class="calc">B = 0.9 × 2 + 0.1 × 3 = 1.8 + 0.3 = 2.1
-C = 0.9 × 1 + 0.1 × 4 = 0.9 + 0.4 = 1.3
-A = max(2.1, 1.3) = 2.1   →   best move: a₁ (left)</div>
-<h3>Right tree (leaves changed: 2→20, 3→30, 4→400, 1 stays 1)</h3>
-<div class="calc">B = 0.9 × 20 + 0.1 × 30  = 18  + 3  = 21
-C = 0.9 × 1  + 0.1 × 400 = 0.9 + 40 = 40.9
-A = max(21, 40.9) = 40.9   →   best move: a₂ (right)  ← changed!</div>
-<div class="cmp"><b>The lesson.</b> The order of the leaf values stayed the same (1 &lt; 2 &lt; 3 &lt; 4 and 1 &lt; 20 &lt; 30 &lt; 400), but the best move flipped. A chance node takes an <b>average</b>, so <i>how big</i> each value is matters, not just which one is bigger. That's why, with chance nodes, the evaluation function must be a <b>positive linear transformation</b> of the expected utility (book, page 179).</div>
+<div class="calc"><div data-k="B">B = 0.9×2 + 0.1×3 = 1.8 + 0.3 = 2.1</div><div data-k="C">C = 0.9×1 + 0.1×4 = 0.9 + 0.4 = 1.3</div><div data-k="A">A = max(2.1, 1.3) = 2.1   →  best move a₁ (left)</div></div>
+<h3>Right tree (2→20, 3→30, 4→400; 1 stays 1)</h3>
+<div class="calc"><div data-k="B">B = 0.9×20 + 0.1×30  = 18 + 3   = 21</div><div data-k="C">C = 0.9×1  + 0.1×400 = 0.9 + 40 = 40.9</div><div data-k="A">A = max(21, 40.9) = 40.9  →  best move a₂ (right) ← changed!</div></div>
+<div class="cmp" data-k="END"><b>The lesson.</b> The order of the values stayed the same, but the best move flipped. A chance node takes an <b>average</b>, so <i>how big</i> the values are matters. That's why, with chance nodes, the evaluation function must be a <b>positive linear transformation</b> of the expected utility (book page 179).</div>
 </template>
 
 <template id="wk-ab0">
 <h2>Full calculation — Book Figure 5.2, pruned as in Figure 5.5</h2>
 <p class="lead">Root A is MAX. B, C, D are MIN nodes with leaves B: 3, 12, 8 · C: 2, 4, 6 · D: 14, 5, 2.</p>
 <h3>Values (plain minimax)</h3>
-<div class="calc">B = min(3, 12, 8) = 3
-C = min(2, 4, 6)  = 2
-D = min(14, 5, 2) = 2
-A = max(3, 2, 2)  = 3   →   best move: to B</div>
+<div class="calc"><div data-k="B">B = min(3, 12, 8) = 3</div><div data-k="C">C = min(2, 4, 6)  = 2</div><div data-k="D">D = min(14, 5, 2) = 2</div><div data-k="A">A = max(3, 2, 2)  = 3   →  best move: to B</div></div>
 <h3>Alpha–beta: what can be skipped?</h3>
 <div class="tblw"><table>
-<tr><th>Book panel</th><th>After reading</th><th>What we know</th><th>So…</th></tr>
-<tr><td>(a)–(c)</td><td>3, 12, 8</td><td>B = 3. MAX is sure of 3 (α = 3)</td><td>continue</td></tr>
-<tr><td>(d)</td><td>C's first leaf 2</td><td>C ≤ 2 (MIN can only go lower), and 2 &lt; 3</td><td><b class="r">skip 4 and 6 ✂</b> (MAX will never pick C)</td></tr>
-<tr><td>(e)</td><td>D's first leaf 14</td><td>D ≤ 14. Could still beat 3</td><td>continue</td></tr>
-<tr><td>(f)</td><td>5, then 2</td><td>D ≤ 5, then D = 2</td><td>done: A = 3</td></tr>
+<tr><th>Book panel</th><th>After</th><th>We know</th><th>So…</th></tr>
+<tr data-k="L1 L2 L3"><td>(a)–(c)</td><td>3, 12, 8</td><td>B = 3. MAX is sure of 3 (α = 3)</td><td>continue</td></tr>
+<tr data-k="L4 PRUNE"><td>(d)</td><td>C's first leaf 2</td><td>C ≤ 2 (MIN only goes lower), and 2 &lt; 3</td><td><b class="r">skip 4, 6 ✂</b></td></tr>
+<tr data-k="L7"><td>(e)</td><td>D's first leaf 14</td><td>D ≤ 14, could still beat 3</td><td>continue</td></tr>
+<tr data-k="L8 L9"><td>(f)</td><td>5, then 2</td><td>D ≤ 5, then D = 2</td><td>A = 3</td></tr>
 </table></div>
-<div class="ansbox"><b>Answer:</b> root = 3, best move = B. Leaves <b>4 and 6</b> under C are never looked at (7 leaves read instead of 9).</div>
+<div class="ansbox" data-k="END"><b>Answer:</b> root = 3, best move = B. Leaves <b>4 and 6</b> under C are never looked at (7 of 9 read).</div>
 </template>
 
 <script>
@@ -589,13 +569,31 @@ function renderDPLL(s){
 /* ======================= CONTROLS ======================= */
 function render(){
   const s = steps[cur];
-  if (mode === "dp") renderDPLL(s); else renderTree(s);
+  if (mode === "dp") renderDPLL(s); else { renderTree(s); highlightWorked(s); }
   const ans = $("answer");
   if (s.answer){ ans.classList.add("on"); $("answerText").textContent = s.answer; } else ans.classList.remove("on");
   $("count").textContent = `${cur + 1} / ${steps.length}`;
   $("slider").max = steps.length - 1; $("slider").value = cur;
   $("prev").disabled = $("reset").disabled = cur === 0;
   $("next").disabled = cur === steps.length - 1;
+}
+// light up the lines of the full calculation that belong to this step
+function highlightWorked(s){
+  const w = $("worked"); if (w.classList.contains("hide")) return;
+  const keys = new Set([nodes[s.cur].name]);
+  if (s.leaf != null) keys.add(nodes[s.leaf].name);
+  if (s.kind === "prune") keys.add("PRUNE");
+  if (s.kind === "done"){ keys.clear(); keys.add("END"); }
+  let first = null;
+  w.querySelectorAll("[data-k]").forEach(el => {
+    const on = el.dataset.k.split(" ").some(k => keys.has(k));
+    el.classList.toggle("hl", on);
+    if (on && !first) first = el;
+  });
+  if (first){
+    const col = $("rightCol"), r = first.getBoundingClientRect(), c = col.getBoundingClientRect();
+    if (r.top < c.top + 10 || r.bottom > c.bottom - 10) col.scrollBy({top: r.top - c.top - c.height / 3, behavior: "smooth"});
+  }
 }
 function go(i){ cur = Math.max(0, Math.min(steps.length - 1, i)); render(); }
 function stop(){ if (timer){ clearInterval(timer); timer = null; $("play").textContent = "▶ Play"; } }
@@ -649,6 +647,7 @@ function setMode(m){
   mode = m;
   document.querySelectorAll("#modes button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
   $("treeMode").classList.toggle("hide", m === "dp"); $("dpMode").classList.toggle("hide", m !== "dp");
+  $("preset").classList.toggle("hide", m === "dp"); $("dpreset").classList.toggle("hide", m !== "dp");
   $("customAB").classList.remove("on"); $("customCH").classList.remove("on"); $("customDP").classList.remove("on");
   $("rules").innerHTML = RULES[m];
   if (m === "dp"){ fillPresets($("dpreset"), DP_PRESETS); loadDP(DP_PRESETS[0].text); showWorked(null); }
