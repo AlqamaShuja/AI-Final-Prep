@@ -632,6 +632,22 @@ S6: B⇒C     → (¬B∨C)</pre>
 </ol>
 </div>
 
+<div class="card">
+<b>⭐ How many variables? (constant or variable?)</b>
+<p><b>Rule:</b> anything the sentence gives a <b>name</b> to (John, Richard) is a <b>constant</b>. Anything <b>not named</b> ("a crown", "every king", "somebody") gets a <b>variable</b>.</p>
+<p>Example: <i>"John has a crown on his head"</i> → John is named → constant <code>John</code>. Which crown? Not named, just "<b>a</b> crown" → variable <b>x</b>.<br>
+<code>∃x Crown(x) ∧ OnHead(x, John)</code> = "there is some x, x is a crown, and x is on John's head".</p>
+<table>
+<tr><th>Sentence</th><th>Unnamed things</th><th>Variables</th></tr>
+<tr><td>John has a crown on his head</td><td>the crown</td><td><b>x</b> (1)</td></tr>
+<tr><td>All kings are persons</td><td>"every king"</td><td><b>x</b> (1)</td></tr>
+<tr><td>Everybody loves somebody</td><td>"everybody" + "somebody"</td><td><b>x, y</b> (2)</td></tr>
+<tr><td>Richard has at least two brothers</td><td>brother 1 + brother 2</td><td><b>x, y</b> (2)</td></tr>
+<tr><td>Brothers are siblings</td><td>the brother + his sibling</td><td><b>x, y</b> (2)</td></tr>
+</table>
+<div class="note"><b>Trick:</b> "a / some" → <code>∃</code> + variable · "all / every" → <code>∀</code> + variable · every <b>different</b> unknown thing gets a <b>different</b> variable (x, y, z…).</div>
+</div>
+
 <div class="card"><b>11. Self-test: write the FOL on paper first, then click "Click to show" to check</b><table><tr><th>English</th><th>FOL</th></tr><tr><td>All kings are persons</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∀x King(x) ⇒ Person(x)</code></span></span></td></tr><tr><td>John has a crown on his head</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∃x Crown(x) ∧ OnHead(x, John)</code></span></span></td></tr><tr><td>Everybody loves somebody</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∀x ∃y Loves(x, y)</code></span></span></td></tr><tr><td>Someone is loved by everyone</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∃y ∀x Loves(x, y)</code></span></span></td></tr><tr><td>Nobody dislikes ice cream</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>¬∃x ¬Likes(x, IceCream)</code></span></span></td></tr><tr><td>Richard has at least two brothers</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∃x, y Brother(x, Richard) ∧ Brother(y, Richard) ∧ ¬(x = y)</code></span></span></td></tr></table><p>Next: open the <b>Ch 8 · FOL</b> tab and do Ex 8.10 and 8.11. They use exactly the method in point 10.</p></div>
 </section>
 
