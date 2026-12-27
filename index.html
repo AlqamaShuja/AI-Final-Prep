@@ -402,6 +402,180 @@ Answer: <b>the Japanese (house 5) owns the zebra; the Norwegian (house 1) drinks
 </section>
 
 <!-- ============================================================ -->
+<section class="tab" data-title="Ch 7 · Basics (Roman Urdu)">
+<h2>Chapter 7 — Logical Agents (bilkul zero se, Roman Urdu)</h2>
+<div class="note">Is tab ko upar se neeche ek baar parho, phir <b>Ch 7 · Logical Agents</b> tab me exercises karo. Saari examples book (3rd ed) ki hain. Kisi bhi figure par click karo to bada khulega.</div>
+
+<div class="card">
+<b>1. Chapter ka idea kya hai?</b>
+<p>Ek agent (robot) ke paas ek <b>Knowledge Base (KB)</b> hota hai: facts ki ek list jo woh jaanta hai. Woh in facts se <b>nayi baatein nikalta</b> (infer karta) hai, jaise "is square me pit nahi hai, wahan jaana safe hai".</p>
+<p>Agent do kaam karta hai:</p>
+<ul>
+<li><b>TELL</b>: KB me naya fact daalo ("[1,1] me breeze nahi hai")</li>
+<li><b>ASK</b>: KB se poocho ("kya [1,2] safe hai?")</li>
+</ul>
+<p>Yeh chapter sikhata hai ki facts <b>kaise likhein</b> (logic) aur unse naye facts <b>kaise nikalein</b> (inference).</p>
+</div>
+
+<div class="card">
+<b>2. Book ki example: Wumpus World</b>
+<p>4×4 cave. Kahin <b>wumpus</b> (monster) hai, kuch squares me <b>pit</b> (gadda), aur kahin <b>gold</b>. Agent ko dikhta nahi, sirf mehsoos hota hai:</p>
+<ul>
+<li>Pit ke <b>bagal</b> wale square me → <b>breeze</b> (hawa)</li>
+<li>Wumpus ke bagal me → <b>stench</b> (badboo)</li>
+<li>Gold wale square me → <b>glitter</b> (chamak)</li>
+</ul>
+<p><a href="husnain/figs/fig_7_2.png" target="_blank"><img src="husnain/figs/fig_7_2.png" alt="Book Figure 7.2" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 7.2 (p. 238)</small></p>
+<p><b>Socho:</b> agent [1,1] par hai, wahan breeze <b>nahi</b> hai. Matlab bagal wale [1,2] aur [2,1] me pit nahi → dono <b>safe</b>. Yahi "reasoning" hum logic se likhna seekhenge.</p>
+</div>
+
+<div class="card">
+<b>3. Logic ke 3 basic shabd</b>
+<table>
+<tr><th>Shabd</th><th>Matlab</th><th>Misaal</th></tr>
+<tr><td><b>Syntax</b></td><td>sentence <b>likhne</b> ke rules (grammar)</td><td><code>x + y = 4</code> sahi hai, <code>x4y+ =</code> galat</td></tr>
+<tr><td><b>Semantics</b></td><td>sentence ka <b>matlab</b>: kab true, kab false</td><td><code>x + y = 4</code> true hai jab x=2, y=2</td></tr>
+<tr><td><b>Model</b></td><td>ek <b>possible duniya</b>: har symbol ko true/false de do</td><td>"P₁,₂ = false, P₂,₁ = true" ek model hai</td></tr>
+</table>
+</div>
+
+<div class="card">
+<b>4. Propositional logic: symbols aur connectives</b>
+<p>Har fact ek <b>symbol</b> hai jo true ya false hota hai. Wumpus world me:</p>
+<ul>
+<li><code>P₁,₂</code> = "[1,2] me pit hai"</li>
+<li><code>B₁,₁</code> = "[1,1] me breeze hai"</li>
+</ul>
+<p>Symbols ko <b>connectives</b> se jodte hain:</p>
+<table>
+<tr><th>Symbol</th><th>Naam</th><th>Matlab</th><th>Kab true?</th></tr>
+<tr><td><code>¬P</code></td><td>not</td><td>P nahi</td><td>jab P false ho</td></tr>
+<tr><td><code>P ∧ Q</code></td><td>and</td><td>P aur Q</td><td>jab <b>dono</b> true hon</td></tr>
+<tr><td><code>P ∨ Q</code></td><td>or</td><td>P ya Q</td><td>jab <b>kam se kam ek</b> true ho</td></tr>
+<tr><td><code>P ⇒ Q</code></td><td>implies</td><td>agar P to Q</td><td>hamesha, <b>sirf</b> (P=T, Q=F) par false</td></tr>
+<tr><td><code>P ⇔ Q</code></td><td>iff</td><td>P tabhi jab Q</td><td>jab dono ki value <b>same</b> ho</td></tr>
+</table>
+<p><a href="husnain/figs/fig_7_8.png" target="_blank"><img src="husnain/figs/fig_7_8.png" alt="Book Figure 7.8" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 7.8 (p. 246): yeh truth table <b>yaad kar lo</b>.</small></p>
+<div class="note"><b>⇒ ki trick:</b> "agar baarish hui to chhatri lunga" ek promise hai. Promise sirf tab tootta hai jab baarish hui aur chhatri nahi li (T, F). Baarish hi nahi hui to promise toota nahi → true.</div>
+</div>
+
+<div class="card">
+<b>5. Wumpus world ka KB (book ki example)</b>
+<table>
+<tr><th>Rule</th><th>Matlab</th></tr>
+<tr><td><code>R1: ¬P₁,₁</code></td><td>[1,1] me pit nahi hai</td></tr>
+<tr><td><code>R2: B₁,₁ ⇔ (P₁,₂ ∨ P₂,₁)</code></td><td>[1,1] me breeze tabhi hai jab bagal me pit ho</td></tr>
+<tr><td><code>R3: B₂,₁ ⇔ (P₁,₁ ∨ P₂,₂ ∨ P₃,₁)</code></td><td>[2,1] me breeze tabhi hai jab uske bagal me pit ho</td></tr>
+<tr><td><code>R4: ¬B₁,₁</code></td><td>[1,1] me breeze nahi mili (percept)</td></tr>
+<tr><td><code>R5: B₂,₁</code></td><td>[2,1] me breeze mili (percept)</td></tr>
+</table>
+<p>KB = R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5. Ab sawal: <b>kya [1,2] me pit hai?</b></p>
+</div>
+
+<div class="card">
+<b>⭐ 6. Entailment ( ⊨ ): sabse important idea</b>
+<p><code>KB ⊨ α</code> ka matlab: <b>jahan bhi KB true hai, wahan α bhi true hai.</b> Yaani α KB se <b>zaroor</b> nikalta hai.</p>
+<p>Models ki zabaan me: KB ke saare models, α ke models ke <b>andar</b> hain.</p>
+<p><a href="husnain/figs/fig_7_5.png" target="_blank"><img src="husnain/figs/fig_7_5.png" alt="Book Figure 7.5" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 7.5 (p. 241): KB ke models (solid line) α₁ = "[1,2] me pit nahi" (dotted) ke andar hain → <b>KB ⊨ α₁</b>. α₂ ke liye aisa nahi.</small></p>
+<p><b>Inference</b> = KB se α nikalne ka tareeka (algorithm). Achha algorithm:</p>
+<ul>
+<li><b>Sound</b>: sirf sach baatein nikalta hai (jhoot nahi banata)</li>
+<li><b>Complete</b>: har sach baat nikal sakta hai</li>
+</ul>
+</div>
+
+<div class="card">
+<b>7. Tareeka 1: Truth table (model checking)</b>
+<p>Saari possible duniyaayein likho aur dekho KB kahan true hai.</p>
+<p>Book ki example: wumpus KB me 7 symbols hain → 2⁷ = <b>128 models</b>. KB sirf <b>3 models</b> me true hai, aur teeno me <code>P₁,₂</code> false hai → <b>KB ⊨ ¬P₁,₂</b> ([1,2] safe hai).</p>
+<p><b>Masla:</b> n symbols = 2ⁿ rows. 100 symbols ho to impossible. Isliye neeche wale tareeke chahiye.</p>
+</div>
+
+<div class="card">
+<b>8. Valid, satisfiable, unsatisfiable</b>
+<table>
+<tr><th>Shabd</th><th>Matlab</th><th>Misaal</th></tr>
+<tr><td><b>Valid</b> (tautology)</td><td><b>har</b> model me true</td><td><code>P ∨ ¬P</code></td></tr>
+<tr><td><b>Satisfiable</b></td><td><b>kam se kam ek</b> model me true</td><td><code>P ∧ Q</code> (P=T, Q=T par)</td></tr>
+<tr><td><b>Unsatisfiable</b></td><td><b>kisi bhi</b> model me true nahi</td><td><code>P ∧ ¬P</code></td></tr>
+</table>
+<div class="note"><b>Yaad rakho (proof by contradiction):</b> <code>KB ⊨ α</code> tabhi, jab <code>KB ∧ ¬α</code> <b>unsatisfiable</b> ho.<br>Seedhi baat: α ka ulta maan lo. Agar KB ke saath jhagda (contradiction) ho jaye, to α sach tha. Resolution isi par chalta hai.</div>
+</div>
+
+<div class="card">
+<b>9. CNF: resolution aur DPLL ke liye pehle yeh banana padta hai</b>
+<p><b>Literal</b> = symbol ya uska ulta (<code>P</code>, <code>¬P</code>).<br>
+<b>Clause</b> = literals ka OR: <code>(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁)</code><br>
+<b>CNF</b> = clauses ka AND: <code>(A ∨ B) ∧ (¬A ∨ C)</code></p>
+<p><b>4 steps</b> (book ki example: <code>B₁,₁ ⇔ (P₁,₂ ∨ P₂,₁)</code>):</p>
+<ol>
+<li><b>⇔ hatao:</b> <code>α ⇔ β</code> → <code>(α ⇒ β) ∧ (β ⇒ α)</code><br><code>(B₁,₁ ⇒ (P₁,₂ ∨ P₂,₁)) ∧ ((P₁,₂ ∨ P₂,₁) ⇒ B₁,₁)</code></li>
+<li><b>⇒ hatao:</b> <code>α ⇒ β</code> → <code>¬α ∨ β</code><br><code>(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁) ∧ (¬(P₁,₂ ∨ P₂,₁) ∨ B₁,₁)</code></li>
+<li><b>¬ ko andar le jao</b> (De Morgan): <code>¬(α ∨ β)</code> → <code>¬α ∧ ¬β</code><br><code>(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁) ∧ ((¬P₁,₂ ∧ ¬P₂,₁) ∨ B₁,₁)</code></li>
+<li><b>∨ ko ∧ par baanto</b> (distribute): <code>(α ∧ β) ∨ γ</code> → <code>(α ∨ γ) ∧ (β ∨ γ)</code><br><code>(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁) ∧ (¬P₁,₂ ∨ B₁,₁) ∧ (¬P₂,₁ ∨ B₁,₁)</code> ✅ CNF</li>
+</ol>
+<p><a href="husnain/figs/fig_7_11.png" target="_blank"><img src="husnain/figs/fig_7_11.png" alt="Book Figure 7.11" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 7.11 (p. 249): yeh saare rules (equivalences) CNF banane me kaam aate hain.</small></p>
+</div>
+
+<div class="card">
+<b>⭐ 10. Resolution (exam me bahut aata hai)</b>
+<p><b>Rule:</b> do clauses lo jinme ek symbol <b>seedha</b> aur doosre me <b>ulta</b> ho. Dono ko jod do aur woh symbol <b>kaat do</b>.</p>
+<p><code>(A ∨ B)</code> aur <code>(¬A ∨ C)</code> → <code>(B ∨ C)</code> &nbsp; (A aur ¬A kat gaye)</p>
+<p><b>Soch:</b> A ya to true hai ya false. A false hai to pehle clause se B true. A true hai to doosre se C true. Dono haalat me <b>B ya C</b> true.</p>
+<p><b>Proof ke steps (book ki example, Fig 7.13):</b> KB = R2 ∧ R4. Prove karna hai α = <code>¬P₁,₂</code>.</p>
+<ol>
+<li>α ka <b>ulta</b> KB me daalo: <code>P₁,₂</code></li>
+<li>Sab ko CNF me badlo. Clauses: <code>(¬P₂,₁ ∨ B₁,₁)</code>, <code>(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁)</code>, <code>(¬P₁,₂ ∨ B₁,₁)</code>, <code>¬B₁,₁</code>, <code>P₁,₂</code></li>
+<li>Resolve: <code>(¬P₁,₂ ∨ B₁,₁)</code> + <code>¬B₁,₁</code> → <code>¬P₁,₂</code></li>
+<li>Resolve: <code>¬P₁,₂</code> + <code>P₁,₂</code> → <b>□</b> (khaali clause = contradiction)</li>
+<li>Contradiction mil gaya → ulta galat tha → <b>KB ⊨ ¬P₁,₂</b> ✅</li>
+</ol>
+<p><a href="husnain/figs/fig_7_13.png" target="_blank"><img src="husnain/figs/fig_7_13.png" alt="Book Figure 7.13" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 7.13: har line do clauses jod kar naya clause banati hai. Neeche □ = contradiction.</small></p>
+</div>
+
+<div class="card">
+<b>11. Horn clauses aur forward chaining</b>
+<p><b>Definite clause</b> = clause jisme <b>exactly ek</b> positive literal ho. <b>Horn clause</b> = <b>zyada se zyada ek</b> positive literal.<br>
+Inhe "agar … to …" ki shakal me likh sakte hain: <code>(¬L ∨ ¬M ∨ P)</code> = <code>L ∧ M ⇒ P</code></p>
+<p><b>Forward chaining:</b> jo facts pata hain unse shuru karo. Jis rule ke saare "agar" wale hisse true hon, uska "to" wala hissa bhi true kar do. Repeat karo.</p>
+<p>Book ki example (Fig 7.16): rules <code>P ⇒ Q</code>, <code>L ∧ M ⇒ P</code>, <code>B ∧ L ⇒ M</code>, <code>A ∧ P ⇒ L</code>, <code>A ∧ B ⇒ L</code>, facts <code>A</code>, <code>B</code>. Kya Q true hai?</p>
+<ol>
+<li>A, B pata hain → <code>A ∧ B ⇒ L</code> se <b>L</b></li>
+<li>B, L → <code>B ∧ L ⇒ M</code> se <b>M</b></li>
+<li>L, M → <code>L ∧ M ⇒ P</code> se <b>P</b></li>
+<li>P → <code>P ⇒ Q</code> se <b>Q</b> ✅</li>
+</ol>
+<p><a href="husnain/figs/fig_7_16.png" target="_blank"><img src="husnain/figs/fig_7_16.png" alt="Book Figure 7.16" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 7.16 (p. 259)</small></p>
+<p><b>Backward chaining:</b> ulta chalo. Q se shuru karo: "Q ke liye P chahiye, P ke liye L aur M chahiye…" jab tak known facts tak na pahunch jao.<br>
+<b>Faida:</b> Horn clauses par yeh <b>linear time</b> me chalta hai (bahut fast).</p>
+</div>
+
+<div class="card">
+<b>⭐ 12. DPLL (exam me trace aata hai, Ex 7.20)</b>
+<p>DPLL check karta hai ki CNF sentence <b>satisfiable</b> hai ya nahi. Yeh truth table jaisa hi hai, lekin 3 shortcuts ke saath:</p>
+<ol>
+<li><b>Early termination:</b> clause me ek literal true ho gaya → poora clause true, aage check mat karo. Koi clause poora false ho gaya → yeh raasta band, wapas jao.</li>
+<li><b>Pure symbol:</b> jo symbol har jagah <b>ek hi shakal</b> me aaye (sirf seedha ya sirf ulta). Usko aisi value do ki woh true bane.<br>Book ki example: <code>(A ∨ ¬B)</code>, <code>(¬B ∨ ¬C)</code>, <code>(C ∨ A)</code> → A sirf seedha aata hai (pure, A = true), B sirf ulta aata hai (pure, B = false). C dono shakal me hai, pure nahi.</li>
+<li><b>Unit clause:</b> clause me sirf <b>ek</b> literal bacha ho → usko true karna hi padega.<br>Book ki example: B = true diya, to <code>(¬B ∨ ¬C)</code> me sirf <code>¬C</code> bacha → C = false.</li>
+</ol>
+<div class="note"><b>Order (book wala):</b> pehle <b>pure symbol</b>, phir <b>unit clause</b>, aur sirf tab <b>branch</b> karo (ek symbol ko true try karo, fail ho to false).</div>
+<p><a href="husnain/figs/fig_7_17.png" target="_blank"><img src="husnain/figs/fig_7_17.png" alt="Book Figure 7.17" style="max-width:100%;background:#fff;border-radius:6px"></a><br><small>Book Figure 7.17 (p. 261): DPLL algorithm. Step-by-step trace dekhne ke liye <b>🎮 Step-by-Step</b> tab me "DPLL" mode kholo.</small></p>
+</div>
+
+<div class="card">
+<b>13. Exam ke liye short summary</b>
+<table>
+<tr><th>Sawal aaye</th><th>Kya karna hai</th></tr>
+<tr><td>"Valid / satisfiable / unsatisfiable?"</td><td>truth table banao (enumeration), ya resolution se prove karo</td></tr>
+<tr><td>"Convert to CNF"</td><td>4 steps: ⇔ hatao → ⇒ hatao → ¬ andar → distribute</td></tr>
+<tr><td>"Prove using resolution"</td><td>goal ka ulta daalo → CNF → resolve karte jao → □ mila to proved</td></tr>
+<tr><td>"Trace DPLL"</td><td>har step: pure symbol? → unit clause? → warna branch</td></tr>
+<tr><td>"Horn form?"</td><td>har clause me zyada se zyada <b>ek</b> positive literal</td></tr>
+</table>
+<p>Ab <b>Ch 7 · Logical Agents</b> tab me jao. 7.18, 7.20 aur 7.22 sabse zaroori hain.</p>
+</div>
+</section>
+
 <section class="tab" data-title="Ch 7 · Logical Agents">
 <h2>Chapter 7 — Logical Agents (Ex 7.12–7.22)</h2>
 <div class="card">
