@@ -219,6 +219,273 @@ M=9, N=48: C(48,10) + C(48,8) = 6,540,715,896 + 377,348,994 = <b>6,918,064,890 �
 </section>
 
 <!-- ============================================================ -->
+<section class="tab" data-title="🎯 Sir's Focus (7.20–22, 8.9–11)">
+<h2>🎯 Sir's Focus: 7.20, 7.21, 7.22 & 8.9, 8.10, 8.11</h2>
+<div class="note">Sir ne exam ke liye yahi 6 exercises bataye hain. Har exercise ka <b>book question</b>, phir woh sawal jo paper me aa sakte hain: book wala version, sample paper wala version (tag "sample jaisa"), aur unke twists. Answer dekhne ke liye sawal par click karo. Sample paper me Q2 = 8.11 aur Q3 = 7.22 (numbers badal kar) aaye the, isliye 7.22 me numbers badal kar practice zaroor karo.</div>
+
+<h3>Ex 7.22 — Minesweeper (sample Q3)</h3>
+<div class="bq"><span class="bql">📘 Book question</span>Minesweeper is closely related to the wumpus world. A minesweeper world is a rectangular grid of N squares with M invisible mines scattered among them. Any square may be probed by the agent; instant death follows if a mine is probed. Minesweeper indicates the presence of mines by revealing, in each probed square, the number of mines that are directly or diagonally adjacent. The goal is to probe every unmined square.<ol type='a'><li>Let X<sub>i,j</sub> be true iff square [i, j] contains a mine. Write down the assertion that exactly two mines are adjacent to [1,1] as a sentence involving some logical combination of X<sub>i,j</sub> propositions.</li><li>Generalize your assertion from (a) by explaining how to construct a CNF sentence asserting that k of n neighbors contain mines.</li><li>Explain precisely how an agent can use DPLL to prove that a given square does (or does not) contain a mine, ignoring the global constraint that there are exactly M mines in all.</li><li>Suppose that the global constraint is constructed from your method from part (b). How does the number of clauses depend on M and N? Suggest a way to modify DPLL so that the global constraint does not need to be represented explicitly.</li><li>Are any conclusions derived by the method in part (c) invalidated when the global constraint is taken into account?</li><li>Give examples of configurations of probe values that induce long-range dependencies such that the contents of a given unprobed square would give information about the contents of a far-distant square. (Hint: consider an N × 1 board.)</li></ol></div>
+<details><summary>7.22 Sample paper version: square [1,4] with 5 unknown neighbours, M = 9, N = 48 — parts (a)–(d) <span class="tag imp">sample jaisa</span></summary>
+<div class="ans">
+<p>Shorthand: A = X[1,3], B = X[1,5], C = X[2,3], D = X[2,4], E = X[2,5].</p>
+
+<p class="q">(a) Exactly two mines next to [1,4]</p>
+<div class="ans">
+A disjunction over all C(5,2) = 10 ways to pick the 2 mines:
+<pre>(A∧B∧¬C∧¬D∧¬E) ∨ (A∧¬B∧C∧¬D∧¬E) ∨ (A∧¬B∧¬C∧D∧¬E) ∨ (A∧¬B∧¬C∧¬D∧E)
+∨ (¬A∧B∧C∧¬D∧¬E) ∨ (¬A∧B∧¬C∧D∧¬E) ∨ (¬A∧B∧¬C∧¬D∧E)
+∨ (¬A∧¬B∧C∧D∧¬E) ∨ (¬A∧¬B∧C∧¬D∧E) ∨ (¬A∧¬B∧¬C∧D∧E)</pre>
+(Write X[1,3] etc. in place of A…E in the exam.)
+</div>
+
+<p class="q">(b) CNF for "exactly k of n neighbours have mines"</p>
+<div class="ans">
+Exactly k = <b>at most k</b> ∧ <b>at least k</b>.
+<ul>
+<li><b>At most k:</b> for every subset of <b>k+1</b> neighbours, at least one is safe: <code>(¬x₁ ∨ … ∨ ¬x_{k+1})</code> → C(n, k+1) clauses.</li>
+<li><b>At least k:</b> for every subset of <b>n−k+1</b> neighbours, at least one is a mine: <code>(x₁ ∨ … ∨ x_{n−k+1})</code> → C(n, n−k+1) = C(n, k−1) clauses.</li>
+</ul>
+Total = <b>C(n,k+1) + C(n,k−1)</b> clauses.<br>
+Check on (a): n=5, k=2 → C(5,3)+C(5,1) = 10 three-literal negative clauses (e.g. ¬A∨¬B∨¬C) + 5 four-literal positive clauses (e.g. A∨B∨C∨D) = 15 clauses.
+</div>
+
+<p class="q">(c) Using DPLL to decide whether [4,6] has a mine</p>
+<div class="ans">
+<ol style="margin:4px 0;padding-left:20px">
+<li>Build the KB in CNF: for every probed square, add its "exactly k of n" clauses from (b), and add <code>¬X[i,j]</code> for that square (it is safe).</li>
+<li><b>To prove a mine:</b> run DPLL on <code>KB ∧ ¬X[4,6]</code>. If it is <b>unsatisfiable</b>, then KB ⊨ X[4,6] → mine.</li>
+<li><b>To prove safe:</b> run DPLL on <code>KB ∧ X[4,6]</code>. If it is <b>unsatisfiable</b>, then KB ⊨ ¬X[4,6] → safe to probe.</li>
+<li>If both are satisfiable, the clues do not decide it (unknown).</li>
+</ol>
+(This is proof by refutation: α ⊨ β iff α ∧ ¬β is unsatisfiable. Unit propagation and pure symbols in DPLL do most of the work.)
+</div>
+
+<p class="q">(d) Global constraint: exactly M of N squares are mines</p>
+<div class="ans">
+Using (b) with k = M and n = N: <b>#clauses = C(N, M+1) + C(N, M−1)</b>. This grows roughly like N<sup>M</sup>, i.e. exponentially in M.<br>
+M=9, N=48: C(48,10) + C(48,8) = 6,540,715,896 + 377,348,994 = <b>6,918,064,890 ≈ 6.9 × 10⁹ clauses</b> (far too many).<br>
+<b>Modify DPLL:</b> do not write the constraint as clauses. Keep a counter of squares set to <i>mine</i> and of squares still unassigned. Backtrack as soon as
+<code>#mines &gt; M</code> or <code>#mines + #unassigned &lt; M</code>. At a full assignment, check that #mines = M. (The constraint is handled procedurally, like a global constraint in a CSP.)
+</div>
+
+</div></details>
+<details><summary>7.22(a) Book version: exactly two mines next to [1,1] <span class="tag imp">likely</span></summary>
+<div class="ans">
+[1,1] is a corner, so it has 3 neighbours: X<sub>1,2</sub>, X<sub>2,1</sub>, X<sub>2,2</sub>. Pick which 2 are mines: C(3,2) = 3 ways.
+<pre>(X₁,₂ ∧ X₂,₁ ∧ ¬X₂,₂) ∨ (X₁,₂ ∧ ¬X₂,₁ ∧ X₂,₂) ∨ (¬X₁,₂ ∧ X₂,₁ ∧ X₂,₂)</pre>
+<b>Same thing in CNF</b> (using the rule in (b), n = 3, k = 2):
+<ul><li>At most 2: every group of 3 has a safe square → <code>(¬X₁,₂ ∨ ¬X₂,₁ ∨ ¬X₂,₂)</code> (1 clause)</li>
+<li>At least 2: every group of n−k+1 = 2 has a mine → <code>(X₁,₂ ∨ X₂,₁)</code>, <code>(X₁,₂ ∨ X₂,₂)</code>, <code>(X₂,₁ ∨ X₂,₂)</code> (3 clauses)</li></ul>
+Total C(3,3) + C(3,1) = 1 + 3 = <b>4 clauses</b>.
+</div></details>
+<details><summary>7.22(b) Rule to remember: "exactly k of n" in CNF (any numbers) <span class="tag imp">likely</span></summary>
+<div class="ans">
+<b>Exactly k = at most k ∧ at least k.</b>
+<table><tr><th>Part</th><th>Idea</th><th>Clause</th><th>How many</th></tr>
+<tr><td>At most k</td><td>in any <b>k+1</b> squares, at least one is safe</td><td><code>(¬x₁ ∨ … ∨ ¬x<sub>k+1</sub>)</code></td><td>C(n, k+1)</td></tr>
+<tr><td>At least k</td><td>in any <b>n−k+1</b> squares, at least one is a mine</td><td><code>(x₁ ∨ … ∨ x<sub>n−k+1</sub>)</code></td><td>C(n, k−1)</td></tr></table>
+<b>Total = C(n, k+1) + C(n, k−1).</b> Practice with the formula:
+<table><tr><th>n (neighbours)</th><th>k (mines)</th><th>DNF terms C(n,k)</th><th>CNF clauses</th></tr>
+<tr><td>3 (corner, book)</td><td>2</td><td>3</td><td>C(3,3)+C(3,1) = 1+3 = 4</td></tr>
+<tr><td>5 (edge, sample)</td><td>2</td><td>10</td><td>C(5,3)+C(5,1) = 10+5 = 15</td></tr>
+<tr><td>5 (edge)</td><td>1</td><td>5</td><td>C(5,2)+C(5,0) = 10+1 = 11</td></tr>
+<tr><td>8 (middle)</td><td>3</td><td>56</td><td>C(8,4)+C(8,2) = 70+28 = 98</td></tr></table>
+<span style="color:var(--muted);font-size:13.5px">Corner square = 3 neighbours, edge = 5, middle = 8. Count the neighbours first.</span>
+</div></details>
+<details><summary>7.22(c) How does the agent use DPLL to prove a square has / has no mine? <span class="tag imp">likely</span></summary>
+<div class="ans">
+<ol style="padding-left:20px"><li>KB (in CNF) = the "exactly k of n" clauses for every probed square + <code>¬X</code> for every probed square (it is safe).</li>
+<li><b>Mine?</b> Run DPLL on <code>KB ∧ ¬X<sub>i,j</sub></code>. Unsatisfiable → KB ⊨ X<sub>i,j</sub> → <b>mine</b>.</li>
+<li><b>Safe?</b> Run DPLL on <code>KB ∧ X<sub>i,j</sub></code>. Unsatisfiable → KB ⊨ ¬X<sub>i,j</sub> → <b>safe</b>.</li>
+<li>Both satisfiable → not decided yet.</li></ol>
+Reason: α ⊨ β exactly when α ∧ ¬β is unsatisfiable (proof by refutation).
+</div></details>
+<details><summary>7.22(d) Global constraint "exactly M mines in N squares": number of clauses + how to change DPLL <span class="tag imp">likely</span></summary>
+<div class="ans">
+Use the rule from (b) with n = N, k = M: <b>C(N, M+1) + C(N, M−1)</b> clauses, which grows like N<sup>M</sup> (exponential in M).
+<ul><li>Sample paper: N = 48, M = 9 → C(48,10) + C(48,8) = 6,918,064,890 ≈ <b>6.9 × 10⁹</b></li>
+<li>If asked for a 9×9 board with 10 mines: N = 81, M = 10 → C(81,11) + C(81,9) ≈ <b>1.24 × 10¹³</b></li></ul>
+<b>Change DPLL:</b> don't write these clauses. Keep two counters: mines assigned so far, squares still unassigned. Backtrack when <code>mines &gt; M</code> or <code>mines + unassigned &lt; M</code>. At a full assignment check mines = M.
+</div></details>
+<details><summary>7.22(e) Does the global constraint invalidate any conclusion from (c)?</summary>
+<div class="ans">
+<b>No.</b> Logic is <b>monotonic</b>: adding a sentence to the KB can only add conclusions, never remove them. Whatever KB entailed before, KB ∧ (global constraint) still entails.<br>
+(It can only <i>add</i> new conclusions, e.g. once all M mines are found, every other square is safe.)
+</div></details>
+<details><summary>7.22(f) Long-range dependency example</summary>
+<div class="ans">
+On an N×1 board: <code>? 1 ? 1 ? 1 ? …</code> (probed "1" squares between unknown squares).<br>
+Each "1" says exactly one of its two neighbours is a mine, so neighbours always alternate (mine, safe, mine, …). Knowing the <b>first</b> unknown square tells you <b>every</b> unknown square, however far away.
+</div></details>
+
+<h3>Ex 7.20 — Clauses + DPLL</h3>
+<div class="bq"><span class="bql">📘 Book question</span>Convert the following set of sentences to clausal form.<br><code>S1: A ⇔ (B ∨ E)</code> &nbsp; <code>S2: E ⇒ D</code> &nbsp; <code>S3: C ∧ F ⇒ ¬B</code> &nbsp; <code>S4: E ⇒ B</code> &nbsp; <code>S5: B ⇒ F</code> &nbsp; <code>S6: B ⇒ C</code><br>Give a trace of the execution of DPLL on the conjunction of these clauses.</div>
+<details><summary>7.20 Convert S1–S6 to clauses + DPLL trace (the book question) <span class="tag imp">likely</span></summary>
+<div class="ans">
+
+<pre>S1: A⇔(B∨E) → (¬A∨B∨E), (¬B∨A), (¬E∨A)
+S2: E⇒D     → (¬E∨D)
+S3: C∧F⇒¬B  → (¬C∨¬F∨¬B)
+S4: E⇒B     → (¬E∨B)
+S5: B⇒F     → (¬B∨F)
+S6: B⇒C     → (¬B∨C)</pre>
+<b>DPLL trace</b>
+<ol style="padding-left:20px">
+<li>No unit clauses. <b>Pure symbol D</b> (appears only positive) → D=T; (¬E∨D) is satisfied.</li>
+<li>No pure or unit symbols left → <b>branch A=T</b>: (¬B∨A), (¬E∨A) are satisfied; (¬A∨B∨E) → (B∨E).
+  <ul><li><b>B=T</b>: units F (from ¬B∨F) and C (from ¬B∨C); (¬C∨¬F∨¬B) → ¬C∨¬F → with F=T it becomes unit ¬C, which conflicts with C → <span class="no">fail</span>.</li>
+      <li><b>B=F</b>: (B∨E) → unit E; (¬E∨B) → unit ¬E → conflict → <span class="no">fail</span>.</li></ul></li>
+<li><b>Backtrack A=F</b>: (¬B∨A) → ¬B; (¬E∨A) → ¬E. Now E appears only as ¬E → <b>pure</b> → E=F; then B appears only as ¬B → <b>pure</b> → B=F. All clauses satisfied ✓. (They are also unit clauses; the book's DPLL checks pure symbols first, but either rule gives the same result.)</li>
+</ol>
+<b>Model: A=F, B=F, E=F, D=T</b>, C and F free. (This agrees with 7.12: ¬A∧¬B.)
+
+</div></details>
+<details><summary>7.12 (uses the same clauses) Prove ¬A ∧ ¬B by resolution <span class="tag imp">likely</span></summary>
+<div class="ans">
+
+Clauses: (¬A∨B∨E), (¬B∨A), (¬E∨A), (¬E∨D), (¬C∨¬F∨¬B), (¬E∨B), (¬B∨F), (¬B∨C). Negated goal: <b>(A∨B)</b>.
+<pre>1. (¬B∨F) , (¬C∨¬F∨¬B)  ⊢ (¬C∨¬B)
+2. (¬C∨¬B), (¬B∨C)      ⊢ ¬B
+3. ¬B , (¬E∨B)          ⊢ ¬E
+4. (¬A∨B∨E), ¬B         ⊢ (¬A∨E)
+5. (¬A∨E), ¬E           ⊢ ¬A
+6. (A∨B), ¬A            ⊢ B
+7. B , ¬B               ⊢ □  (empty clause)  ⇒ ¬A ∧ ¬B proved</pre>
+
+</div></details>
+<details><summary>Twist: use DPLL to show the KB entails ¬B</summary>
+<div class="ans">
+Entailment by refutation: KB ⊨ ¬B iff <code>KB ∧ B</code> is unsatisfiable. Run DPLL with the unit clause <code>B</code>:
+<ol style="padding-left:20px"><li>Unit <b>B = T</b>.</li>
+<li>(¬B∨F) → unit <b>F = T</b>; (¬B∨C) → unit <b>C = T</b>; (¬B∨A) → unit A = T.</li>
+<li>(¬C∨¬F∨¬B) now has all three literals false → <span class="no">conflict</span>.</li></ol>
+No other branch exists (B was forced), so <code>KB ∧ B</code> is unsatisfiable → <b>KB ⊨ ¬B</b>. (Same result as resolution steps 1–2 in 7.12.)
+</div></details>
+<details><summary>Twist: give one model that satisfies all the clauses</summary>
+<div class="ans">
+From the DPLL trace: <b>A = F, B = F, E = F, D = T</b>, and C, F can be anything (e.g. C = F, F = F).<br>
+Check quickly: (¬A∨B∨E) ✓ (¬A true) · (¬B∨A) ✓ · (¬E∨A) ✓ · (¬E∨D) ✓ · (¬C∨¬F∨¬B) ✓ · (¬E∨B) ✓ · (¬B∨F) ✓ · (¬B∨C) ✓
+</div></details>
+<div class="note"><b>DPLL trace me har line par likho:</b> kaunsa rule laga (pure symbol / unit clause / branch), kaunsi value di, aur kaunse clauses satisfied ya chhote hue. Conflict aaye to "fail → backtrack" likho. Step-by-step dekhne ke liye 🎮 Step-by-Step tab → DPLL → "Ex 7.20".</div>
+<h3>Ex 7.21 — 4-CNF vs 3-CNF</h3>
+<div class="bq"><span class="bql">📘 Book question</span>Is a randomly generated 4-CNF sentence with n symbols and m clauses more or less likely to be solvable than a randomly generated 3-CNF sentence with n symbols and m clauses? Explain.</div>
+<details><summary>7.21 Random 4-CNF vs 3-CNF (same n symbols, m clauses): which is more likely satisfiable? <span class="tag imp">likely</span></summary>
+<div class="ans">
+<b>4-CNF is more likely to be satisfiable.</b>
+<ul><li>A clause is false only when <b>all</b> its literals are false.</li>
+<li>Under a random model: a 3-literal clause is false with probability (1/2)³ = <b>1/8</b>; a 4-literal clause with (1/2)⁴ = <b>1/16</b>.</li>
+<li>So each 4-literal clause rules out <b>fewer</b> models. With the same number of clauses, more models survive → more likely satisfiable.</li></ul>
+Expected number of satisfying models: 2ⁿ·(7/8)<sup>m</sup> for 3-CNF vs 2ⁿ·(15/16)<sup>m</sup> for 4-CNF, and 15/16 &gt; 7/8.
+</div></details>
+<details><summary>Related: what happens as m/n grows? (book Section 7.6.3)</summary>
+<div class="ans">
+With few clauses per symbol, almost every random 3-CNF sentence is satisfiable; with many, almost none is. The change is sudden around the <b>critical point m/n ≈ 4.26</b> for 3-SAT (the satisfiability threshold). Problems near this ratio are the hardest for DPLL and WalkSAT.
+</div></details>
+
+<h3>Ex 8.11 — SpeaksLanguage / Friend (sample Q2)</h3>
+<div class="bq"><span class="bql">📘 Book question</span><ol type='a'><li>Translate into good, natural English (no xs or ys!):<br><code>∀x, y, l SpeaksLanguage(x, l) ∧ SpeaksLanguage(y, l) ⇒ Understands(x, y) ∧ Understands(y, x)</code></li><li>Explain why this sentence is entailed by the sentence<br><code>∀x, y, l SpeaksLanguage(x, l) ∧ SpeaksLanguage(y, l) ⇒ Understands(x, y)</code></li><li>Translate into first-order logic the following sentences: (i) Understanding leads to friendship. (ii) Friendship is transitive.</li></ol>Remember to define all predicates, functions, and constants you use.</div>
+<details><summary>8.11 Full answer (a), (b), (c) — exactly as in the sample paper <span class="tag imp">sample jaisa</span></summary>
+<div class="ans">
+
+<p class="q">(a) Translate into natural English</p>
+<div class="ans"><b>"People who speak the same language understand each other."</b></div>
+
+<p class="q">(b) Why is it entailed by ∀x,y,l SpeaksLanguage(x,l) ∧ SpeaksLanguage(y,l) ⇒ Understands(x,y)?</p>
+<div class="ans">
+The given sentence holds for <b>all</b> x and y, so we can instantiate it with x and y swapped:<br>
+<code>SpeaksLanguage(y,l) ∧ SpeaksLanguage(x,l) ⇒ Understands(y,x)</code><br>
+∧ is commutative, so the premise is the same as <code>SpeaksLanguage(x,l) ∧ SpeaksLanguage(y,l)</code>.<br>
+So the same premise gives both Understands(x,y) (original) and Understands(y,x) (swapped). Putting them together gives
+<code>⇒ Understands(x,y) ∧ Understands(y,x)</code>. Every model of the given sentence is a model of the new one → entailed.
+</div>
+
+<p class="q">(c) Translate into FOL</p>
+<div class="ans">
+<b>Predicates:</b> <code>Understands(x,y)</code>: x understands y. <code>Friend(x,y)</code>: x is a friend of y. (No functions or constants are needed.)<br>
+(i) Understanding leads to friendship:<br>
+<code>∀x,y Understands(x,y) ∧ Understands(y,x) ⇒ Friend(x,y)</code><br>
+<span style="color:var(--muted);font-size:13.5px">(A one-way version, ∀x,y Understands(x,y) ⇒ Friend(x,y), is also acceptable if you state it.)</span><br>
+(ii) Friendship is transitive:<br>
+<code>∀x,y,z Friend(x,y) ∧ Friend(y,z) ⇒ Friend(x,z)</code>
+</div>
+
+</div></details>
+<details><summary>Twist: is the reverse also true? Does the two-way sentence entail the one-way sentence?</summary>
+<div class="ans">
+<b>Yes.</b> If the premise gives <code>Understands(x,y) ∧ Understands(y,x)</code>, then by ∧-elimination it gives <code>Understands(x,y)</code>. So each sentence entails the other: they are <b>logically equivalent</b>.
+</div></details>
+<details><summary>Twist: "Friendship is symmetric" (and what transitive means)</summary>
+<div class="ans">
+<b>Symmetric:</b> <code>∀x,y Friend(x,y) ⇒ Friend(y,x)</code> (if x is y's friend, y is x's friend).<br>
+<b>Transitive:</b> <code>∀x,y,z Friend(x,y) ∧ Friend(y,z) ⇒ Friend(x,z)</code> (friend of a friend is a friend).<br>
+Predicate: <code>Friend(x,y)</code>: x is a friend of y. Functions: none. Constants: none.
+</div></details>
+<div class="note"><b>Har FOL answer ke saath likho:</b> Predicates (har ek ka matlab), Functions: none / list, Constants: none / list. Sawal khud kehta hai "define all predicates, functions, and constants".</div>
+<h3>Ex 8.10 — Occupation / Customer / Boss</h3>
+<div class="bq"><span class="bql">📘 Book question</span>Consider a vocabulary with the following symbols:<br><code>Occupation(p, o)</code>: Person p has occupation o. &nbsp; <code>Customer(p1, p2)</code>: Person p1 is a customer of person p2. &nbsp; <code>Boss(p1, p2)</code>: Person p1 is a boss of person p2.<br><code>Doctor, Surgeon, Lawyer, Actor</code>: constants denoting occupations. &nbsp; <code>Emily, Joe</code>: constants denoting people.<br>Use these symbols to write the following assertions in first-order logic:<ol type='a'><li>Emily is either a surgeon or a lawyer.</li><li>Joe is an actor, but he also holds another job.</li><li>All surgeons are doctors.</li><li>Joe does not have a lawyer (i.e., is not a customer of any lawyer).</li><li>Emily has a boss who is a lawyer.</li><li>There exists a lawyer all of whose customers are doctors.</li><li>Every surgeon has a lawyer.</li></ol></div>
+<details><summary>8.10 All seven sentences (a)–(g) <span class="tag imp">likely</span></summary>
+<div class="ans">
+
+Vocabulary: <code>Occupation(p,o)</code>: p has occupation o; <code>Customer(p1,p2)</code>: p1 is a customer of p2; <code>Boss(p1,p2)</code>: p1 is a boss of p2. Constants: Doctor, Surgeon, Lawyer, Actor, Emily, Joe.
+<table>
+<tr><th>English</th><th>FOL</th></tr>
+<tr><td>a. Emily is either a surgeon or a lawyer.</td><td><code>Occupation(Emily,Surgeon) ∨ Occupation(Emily,Lawyer)</code></td></tr>
+<tr><td>b. Joe is an actor, but he also holds another job.</td><td><code>Occupation(Joe,Actor) ∧ ∃o [o≠Actor ∧ Occupation(Joe,o)]</code></td></tr>
+<tr><td>c. All surgeons are doctors.</td><td><code>∀p Occupation(p,Surgeon) ⇒ Occupation(p,Doctor)</code></td></tr>
+<tr><td>d. Joe does not have a lawyer.</td><td><code>¬∃p Customer(Joe,p) ∧ Occupation(p,Lawyer)</code></td></tr>
+<tr><td>e. Emily has a boss who is a lawyer.</td><td><code>∃p Boss(p,Emily) ∧ Occupation(p,Lawyer)</code></td></tr>
+<tr><td>f. There exists a lawyer all of whose customers are doctors.</td><td><code>∃p Occupation(p,Lawyer) ∧ ∀q [Customer(q,p) ⇒ Occupation(q,Doctor)]</code></td></tr>
+<tr><td>g. Every surgeon has a lawyer.</td><td><code>∀p Occupation(p,Surgeon) ⇒ ∃q [Customer(p,q) ∧ Occupation(q,Lawyer)]</code></td></tr>
+</table>
+(For a, an exclusive "either…or" can add <code>∧ ¬(Occupation(Emily,Surgeon) ∧ Occupation(Emily,Lawyer))</code>.)
+
+</div></details>
+<details><summary>Twist: translate back to English (like 8.11a)</summary>
+<div class="ans">
+<table><tr><th>FOL</th><th>English</th></tr>
+<tr><td><code>∀p Occupation(p,Surgeon) ⇒ ∃q [Customer(p,q) ∧ Occupation(q,Lawyer)]</code></td><td>Every surgeon has a lawyer.</td></tr>
+<tr><td><code>∃p Occupation(p,Lawyer) ∧ ∀q [Customer(q,p) ⇒ Occupation(q,Doctor)]</code></td><td>Some lawyer has only doctors as customers.</td></tr>
+<tr><td><code>¬∃p Customer(Joe,p) ∧ Occupation(p,Lawyer)</code></td><td>Joe does not have a lawyer.</td></tr></table>
+</div></details>
+<details><summary>Twist: spot the mistake (8.9 style) in wrong versions of 8.10</summary>
+<div class="ans">
+<table><tr><th>Wrong version</th><th>Problem</th></tr>
+<tr><td>c. <code>∀p Occupation(p,Surgeon) ∧ Occupation(p,Doctor)</code></td><td>∀ with ∧: says <b>everyone</b> is a surgeon and a doctor. Use ⇒.</td></tr>
+<tr><td>e. <code>∃p Boss(p,Emily) ⇒ Occupation(p,Lawyer)</code></td><td>∃ with ⇒: true as soon as someone is <b>not</b> Emily's boss. Use ∧.</td></tr>
+<tr><td>a. <code>Occupation(Emily, Surgeon ∨ Lawyer)</code></td><td>Syntactically invalid: ∨ cannot go inside a term.</td></tr>
+<tr><td>d. <code>∃p ¬Customer(Joe,p) ∧ Occupation(p,Lawyer)</code></td><td>Says "there is some lawyer Joe is not a customer of", not "Joe has no lawyer". The ¬ must be outside ∃.</td></tr></table>
+</div></details>
+
+<h3>Ex 8.9 — MapColor / In / Borders</h3>
+<div class="bq"><span class="bql">📘 Book question</span>This exercise uses the function MapColor and predicates In(x, y), Borders(x, y), and Country(x), whose arguments are geographical regions, along with constant symbols for various regions. For each logical expression, state whether it (1) correctly expresses the English sentence; (2) is syntactically invalid and therefore meaningless; or (3) is syntactically valid but does not express the meaning of the English sentence.<ol type='a'><li>Paris and Marseilles are both in France.<br>(i) <code>In(Paris ∧ Marseilles, France)</code> (ii) <code>In(Paris, France) ∧ In(Marseilles, France)</code> (iii) <code>In(Paris, France) ∨ In(Marseilles, France)</code></li><li>There is a country that borders both Iraq and Pakistan.<br>(i) <code>∃c Country(c) ∧ Border(c, Iraq) ∧ Border(c, Pakistan)</code> (ii) <code>∃c Country(c) ⇒ [Border(c, Iraq) ∧ Border(c, Pakistan)]</code> (iii) <code>[∃c Country(c)] ⇒ [Border(c, Iraq) ∧ Border(c, Pakistan)]</code> (iv) <code>∃c Border(Country(c), Iraq ∧ Pakistan)</code></li><li>All countries that border Ecuador are in South America.<br>(i) <code>∀c Country(c) ∧ Border(c, Ecuador) ⇒ In(c, SouthAmerica)</code> (ii) <code>∀c Country(c) ⇒ [Border(c, Ecuador) ⇒ In(c, SouthAmerica)]</code> (iii) <code>∀c [Country(c) ⇒ Border(c, Ecuador)] ⇒ In(c, SouthAmerica)</code> (iv) <code>∀c Country(c) ∧ Border(c, Ecuador) ∧ In(c, SouthAmerica)</code></li><li>No region in South America borders any region in Europe.<br>(i) <code>¬[∃c, d In(c, SouthAmerica) ∧ In(d, Europe) ∧ Borders(c, d)]</code> (ii) <code>∀c, d [In(c, SouthAmerica) ∧ In(d, Europe)] ⇒ ¬Borders(c, d)</code> (iii) <code>¬∀c In(c, SouthAmerica) ⇒ ∃d In(d, Europe) ∧ ¬Borders(c, d)</code> (iv) <code>∀c In(c, SouthAmerica) ⇒ ∀d In(d, Europe) ⇒ ¬Borders(c, d)</code></li><li>No two adjacent countries have the same map color.<br>(i) <code>∀x, y ¬Country(x) ∨ ¬Country(y) ∨ ¬Borders(x, y) ∨ ¬(MapColor(x) = MapColor(y))</code> (ii) <code>∀x, y (Country(x) ∧ Country(y) ∧ Borders(x, y) ∧ ¬(x = y)) ⇒ ¬(MapColor(x) = MapColor(y))</code> (iii) <code>∀x, y Country(x) ∧ Country(y) ∧ Borders(x, y) ∧ ¬(MapColor(x) = MapColor(y))</code> (iv) <code>∀x, y (Country(x) ∧ Country(y) ∧ Borders(x, y)) ⇒ MapColor(x ≠ y)</code></li></ol></div>
+<details><summary>8.9 Answer table: (1) correct / (2) syntactically invalid / (3) valid but wrong meaning <span class="tag imp">likely</span></summary>
+<div class="ans">
+
+<table>
+<tr><th>Sentence</th><th>(i)</th><th>(ii)</th><th>(iii)</th><th>(iv)</th></tr>
+<tr><td>a. Paris and Marseilles are both in France</td><td>2 (∧ inside a term)</td><td>1</td><td>3 (∨ is wrong)</td><td>—</td></tr>
+<tr><td>b. A country borders both Iraq and Pakistan</td><td>1</td><td>3 (∃ with ⇒: true if any non-country exists)</td><td>2 (c free outside its quantifier)</td><td>2 (predicate/∧ inside a term)</td></tr>
+<tr><td>c. All countries bordering Ecuador are in S. America</td><td>1</td><td>1 (equivalent)</td><td>3 (wrong grouping)</td><td>3 (∧ instead of ⇒)</td></tr>
+<tr><td>d. No S. American region borders a European one</td><td>1</td><td>1</td><td>3 (says some SA region borders every EU region)</td><td>1</td></tr>
+<tr><td>e. No two adjacent countries share a map colour</td><td>1</td><td>1 (x≠y is harmless)</td><td>3 (∧: says all pairs border)</td><td>2 (x≠y inside a term)</td></tr>
+</table>
+
+</div></details>
+<details><summary>How to decide 1, 2 or 3 (checklist)</summary>
+<div class="ans">
+<b>(2) Syntactically invalid</b> — look for:
+<ul><li>∧, ∨, ≠ or a predicate <b>inside a term</b>: <code>In(Paris ∧ Marseilles, France)</code>, <code>Border(Country(c), …)</code>, <code>MapColor(x ≠ y)</code></li>
+<li>a variable used <b>outside</b> its quantifier: <code>[∃c Country(c)] ⇒ Border(c, Iraq)</code> (c is free on the right)</li></ul>
+<b>(3) Valid but wrong meaning</b> — look for:
+<ul><li>∃ with ⇒, or ∀ with ∧ (the golden rules)</li>
+<li>∨ where the sentence says "both" (∧)</li>
+<li>wrong brackets / grouping, or ¬ in the wrong place</li></ul>
+<b>(1) Correct</b> — the meaning matches (an equivalent form also counts: <code>A ∧ B ⇒ C</code> = <code>A ⇒ (B ⇒ C)</code>, and <code>¬A ∨ ¬B ∨ C</code> = <code>A ∧ B ⇒ C</code>).<br>
+<span style="color:var(--muted);font-size:13.5px">b(iii) can be argued as 2 or 3; write the reason ("c is used outside the scope of ∃") and either answer is defensible.</span>
+</div></details>
+
+</section>
+
 <section class="tab" data-title="🎮 Step-by-Step">
 <p style="color:var(--muted);margin:6px 0 8px;font-size:13.5px">Book examples only: Figure 5.2/5.5, <b>Exercise 5.16 = Sample Q1</b>, Figure 5.12, and DPLL on Exercises 7.20 / 7.17 / 7.18. <a href="visual/index.html" target="_blank" rel="noopener" style="color:var(--accent)">Open full screen ↗</a></p>
 <iframe src="visual/index.html" title="Step-by-step visualiser" loading="lazy"
