@@ -681,7 +681,30 @@ Vocabulary: <code>Occupation(p,o)</code>: p has occupation o; <code>Customer(p1,
 </div></details>
 
 <details><summary>8.11 SpeaksLanguage / Understands / Friend <span class="tag imp">IMPORTANT</span> (came in sample)<div class="bq"><span class="bql">📘 Book question</span><ol type='a'><li>Translate into good, natural English (no xs or ys!):<br><code>∀x, y, l SpeaksLanguage(x, l) ∧ SpeaksLanguage(y, l) ⇒ Understands(x, y) ∧ Understands(y, x)</code></li><li>Explain why this sentence is entailed by the sentence<br><code>∀x, y, l SpeaksLanguage(x, l) ∧ SpeaksLanguage(y, l) ⇒ Understands(x, y)</code></li><li>Translate into first-order logic the following sentences: (i) Understanding leads to friendship. (ii) Friendship is transitive.</li></ol>Remember to define all predicates, functions, and constants you use.</div><span class="sa">Click to show / hide the answer</span></summary>
-<div class="ans">See the <b>Sample Paper</b> tab, Q2. Full answer is there.</div></details>
+<div class="ans">
+<p class="q">(a) Translate into natural English</p>
+<div class="ans"><b>"People who speak the same language understand each other."</b></div>
+
+<p class="q">(b) Why is it entailed by ∀x,y,l SpeaksLanguage(x,l) ∧ SpeaksLanguage(y,l) ⇒ Understands(x,y)?</p>
+<div class="ans">
+The given sentence holds for <b>all</b> x and y, so we can instantiate it with x and y swapped:<br>
+<code>SpeaksLanguage(y,l) ∧ SpeaksLanguage(x,l) ⇒ Understands(y,x)</code><br>
+∧ is commutative, so the premise is the same as <code>SpeaksLanguage(x,l) ∧ SpeaksLanguage(y,l)</code>.<br>
+So the same premise gives both Understands(x,y) (original) and Understands(y,x) (swapped). Putting them together gives
+<code>⇒ Understands(x,y) ∧ Understands(y,x)</code>. Every model of the given sentence is a model of the new one → entailed.
+</div>
+
+<p class="q">(c) Translate into FOL</p>
+<div class="ans">
+<b>Predicates:</b> <code>Understands(x,y)</code>: x understands y. <code>Friend(x,y)</code>: x is a friend of y. (No functions or constants are needed.)<br>
+(i) Understanding leads to friendship:<br>
+<code>∀x,y Understands(x,y) ∧ Understands(y,x) ⇒ Friend(x,y)</code><br>
+<span style="color:var(--muted);font-size:13.5px">(A one-way version, ∀x,y Understands(x,y) ⇒ Friend(x,y), is also acceptable if you state it.)</span><br>
+(ii) Friendship is transitive:<br>
+<code>∀x,y,z Friend(x,y) ∧ Friend(y,z) ⇒ Friend(x,z)</code>
+</div>
+</div>
+</div></details>
 
 <details><summary>8.9 MapColor / In / Borders: correct (1), syntactically invalid (2), or valid but wrong (3)?<div class="bq"><span class="bql">📘 Book question</span>This exercise uses the function MapColor and predicates In(x, y), Borders(x, y), and Country(x), whose arguments are geographical regions, along with constant symbols for various regions. For each logical expression, state whether it (1) correctly expresses the English sentence; (2) is syntactically invalid and therefore meaningless; or (3) is syntactically valid but does not express the meaning of the English sentence.<ol type='a'><li>Paris and Marseilles are both in France.<br>(i) <code>In(Paris ∧ Marseilles, France)</code> (ii) <code>In(Paris, France) ∧ In(Marseilles, France)</code> (iii) <code>In(Paris, France) ∨ In(Marseilles, France)</code></li><li>There is a country that borders both Iraq and Pakistan.<br>(i) <code>∃c Country(c) ∧ Border(c, Iraq) ∧ Border(c, Pakistan)</code> (ii) <code>∃c Country(c) ⇒ [Border(c, Iraq) ∧ Border(c, Pakistan)]</code> (iii) <code>[∃c Country(c)] ⇒ [Border(c, Iraq) ∧ Border(c, Pakistan)]</code> (iv) <code>∃c Border(Country(c), Iraq ∧ Pakistan)</code></li><li>All countries that border Ecuador are in South America.<br>(i) <code>∀c Country(c) ∧ Border(c, Ecuador) ⇒ In(c, SouthAmerica)</code> (ii) <code>∀c Country(c) ⇒ [Border(c, Ecuador) ⇒ In(c, SouthAmerica)]</code> (iii) <code>∀c [Country(c) ⇒ Border(c, Ecuador)] ⇒ In(c, SouthAmerica)</code> (iv) <code>∀c Country(c) ∧ Border(c, Ecuador) ∧ In(c, SouthAmerica)</code></li><li>No region in South America borders any region in Europe.<br>(i) <code>¬[∃c, d In(c, SouthAmerica) ∧ In(d, Europe) ∧ Borders(c, d)]</code> (ii) <code>∀c, d [In(c, SouthAmerica) ∧ In(d, Europe)] ⇒ ¬Borders(c, d)</code> (iii) <code>¬∀c In(c, SouthAmerica) ⇒ ∃d In(d, Europe) ∧ ¬Borders(c, d)</code> (iv) <code>∀c In(c, SouthAmerica) ⇒ ∀d In(d, Europe) ⇒ ¬Borders(c, d)</code></li><li>No two adjacent countries have the same map color.<br>(i) <code>∀x, y ¬Country(x) ∨ ¬Country(y) ∨ ¬Borders(x, y) ∨ ¬(MapColor(x) = MapColor(y))</code> (ii) <code>∀x, y (Country(x) ∧ Country(y) ∧ Borders(x, y) ∧ ¬(x = y)) ⇒ ¬(MapColor(x) = MapColor(y))</code> (iii) <code>∀x, y Country(x) ∧ Country(y) ∧ Borders(x, y) ∧ ¬(MapColor(x) = MapColor(y))</code> (iv) <code>∀x, y (Country(x) ∧ Country(y) ∧ Borders(x, y)) ⇒ MapColor(x ≠ y)</code></li></ol></div><span class="sa">Click to show / hide the answer</span></summary>
 <div class="ans">
