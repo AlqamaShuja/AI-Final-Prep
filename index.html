@@ -55,6 +55,8 @@
   .bql{display:block;color:var(--accent);font-weight:600;font-size:12.5px;margin-bottom:3px}
   .sa{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
   details[open] .sa{color:var(--good)}
+  .rev{cursor:pointer;display:inline-block} .rev .ra{display:none} .rev.show .ra{display:inline} .rev.show .rh{display:none}
+  .rh{color:var(--muted);border:1px dashed var(--border);border-radius:6px;padding:1px 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -630,20 +632,7 @@ S6: B⇒C     → (¬B∨C)</pre>
 </ol>
 </div>
 
-<details><summary>11. Self-test: try each one, then click to check</summary>
-<div class="ans">
-<table>
-<tr><th>English</th><th>FOL</th></tr>
-<tr><td>All kings are persons</td><td><code>∀x King(x) ⇒ Person(x)</code></td></tr>
-<tr><td>John has a crown on his head</td><td><code>∃x Crown(x) ∧ OnHead(x, John)</code></td></tr>
-<tr><td>Everybody loves somebody</td><td><code>∀x ∃y Loves(x, y)</code></td></tr>
-<tr><td>Someone is loved by everyone</td><td><code>∃y ∀x Loves(x, y)</code></td></tr>
-<tr><td>Nobody dislikes ice cream</td><td><code>¬∃x ¬Likes(x, IceCream)</code></td></tr>
-<tr><td>Richard has at least two brothers</td><td><code>∃x, y Brother(x, Richard) ∧ Brother(y, Richard) ∧ ¬(x = y)</code></td></tr>
-</table>
-<p>Next: open the <b>Ch 8 · FOL</b> tab and do Ex 8.10 and 8.11. They use exactly the method in point 10.</p>
-</div>
-</details>
+<div class="card"><b>11. Self-test: write the FOL on paper first, then click "Click to show" to check</b><table><tr><th>English</th><th>FOL</th></tr><tr><td>All kings are persons</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∀x King(x) ⇒ Person(x)</code></span></span></td></tr><tr><td>John has a crown on his head</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∃x Crown(x) ∧ OnHead(x, John)</code></span></span></td></tr><tr><td>Everybody loves somebody</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∀x ∃y Loves(x, y)</code></span></span></td></tr><tr><td>Someone is loved by everyone</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∃y ∀x Loves(x, y)</code></span></span></td></tr><tr><td>Nobody dislikes ice cream</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>¬∃x ¬Likes(x, IceCream)</code></span></span></td></tr><tr><td>Richard has at least two brothers</td><td><span class="rev" onclick="this.classList.toggle('show')"><span class="rh">👁 Click to show</span><span class="ra"><code>∃x, y Brother(x, Richard) ∧ Brother(y, Richard) ∧ ¬(x = y)</code></span></span></td></tr></table><p>Next: open the <b>Ch 8 · FOL</b> tab and do Ex 8.10 and 8.11. They use exactly the method in point 10.</p></div>
 </section>
 
 <section class="tab" data-title="Ch 8 · FOL">
